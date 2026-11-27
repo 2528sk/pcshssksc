@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สภานักเรียน จภ.สระแก้ว | PCSHSSK Student Council</title>
+<meta name="description" content="เว็บไซต์สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — ข่าวสาร กิจกรรม ฝ่ายงาน แหล่งข้อมูล และบริการออนไลน์สำหรับนักเรียน">
+<meta name="theme-color" content="#1d3461">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  วิธีแก้ไขเว็บไซต์ (ฉบับย่อ)
+  ------------------------------------------------------------
+  1) เนื้อหาเกือบทั้งหมด (ข่าว กิจกรรม รายชื่อคณะกรรมการ ฝ่ายงาน
+     แหล่งข้อมูล บริการออนไลน์ ลิงก์โซเชียล อีเมล) อยู่ในตัวแปร
+     const SITE = { ... } ในแท็ก <script> ท้ายไฟล์
+  2) ลิงก์ที่ยังเป็น '#' จะขึ้นป้าย "เร็ว ๆ นี้" อัตโนมัติ
+     ใส่ URL จริง (เช่น Google Drive / Google Form) แทนได้เลย
+  3) อยากใส่รูปจริง: ใส่ path หรือ URL รูปใน image/photo ของแต่ละรายการ
+  4) เปลี่ยนสีทั้งเว็บได้ที่ :root ด้านล่าง (--navy คือสีหลัก, --orange คือสีเน้น)
+  5) ระบบแก้ไขออนไลน์บน GitHub Pages: กดปุ่ม "แก้ไขเว็บไซต์" ท้ายหน้าเว็บ (ดู README.md)
+     เมื่อแก้ไขผ่านหน้าเว็บแล้ว เนื้อหาจะเก็บใน content.json ซึ่งจะใช้แทนค่า SITE ในไฟล์นี้
+  ============================================================
+-->
+<style>
+:root{
+  --navy:#1d3461; --navy-dk:#14264a; --navy-lt:#2f4f86; --blue:#5f7fb3;
+  --orange:#e57a2e; --orange-dk:#b5561a; --orange-lt:#f3a96b;
+  --peach:#f6dcc2; --peach-lt:#fbeee0;
+  --cream:#f3eee6; --cream-dk:#ebe3d6; --paper:#fbf8f3;
+  --ink:#1b2a44; --muted:#5a6476; --line:#ddd3c4;
+  --serif:"Noto Serif","Noto Serif Thai",Georgia,"Times New Roman",serif;
+  --sans:"Noto Sans Thai","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--serif);font-size:18px;line-height:1.75;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:700;line-height:1.3;margin:0;color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.container{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.narrow{max-width:900px}
+.center{text-align:center}
+.ic{flex:none}
+.page[hidden]{display:none!important}
+#main{outline:none}
+
+/* ---------- skip link ---------- */
+.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--paper);color:var(--navy);padding:10px 16px;font-family:var(--sans);font-size:15px;text-decoration:none;border:2px solid var(--navy);transition:top .15s}
+.skip:focus{top:12px}
+
+/* ---------- top banner (Donate-style bar) ---------- */
+.topbar{background:var(--peach);color:var(--navy-dk)}
+.topbar .container{display:flex;align-items:center;justify-content:center;gap:14px 30px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;text-align:center}
+.topbar p{font-size:18px;line-height:1.6}
+.btn-outline{display:inline-block;border:1.5px solid var(--navy-dk);padding:5px 24px;font-size:18px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.btn-outline:hover{background:var(--navy-dk);color:#fff}
+
+/* ---------- header / nav ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:var(--navy);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;gap:18px;height:86px}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto;text-decoration:none;color:#fff;flex:none}
+.brand-logo{width:52px;height:52px;flex:none;display:grid;place-items:center}
+.brand-logo svg,.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand-name{font-size:24px;line-height:1.25;white-space:nowrap}
+.brand-name small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);opacity:.85}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu .top{display:flex;align-items:center;gap:6px;padding:7px 13px;font-size:17px;line-height:1.5;color:#fff;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .15s}
+.menu .top:hover{background:rgba(255,255,255,.1)}
+.menu .top.active{background:var(--cream);color:var(--navy)}
+.menu .top .ic{transition:transform .2s}
+.has-dd.open>.top .ic{transform:rotate(180deg)}
+.dropdown{position:absolute;top:100%;left:0;min-width:250px;margin:0;padding:8px 0;list-style:none;background:var(--paper);color:var(--ink);box-shadow:0 18px 40px rgba(10,22,46,.22);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s,transform .16s,visibility .16s}
+.dropdown::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.has-dd.open>.dropdown{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){.has-dd:hover>.dropdown{opacity:1;visibility:visible;transform:none}}
+.dropdown a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 22px;font-size:16.5px;text-decoration:none;border-left:3px solid transparent}
+.dropdown a:hover,.dropdown a:focus-visible{background:var(--peach-lt);border-left-color:var(--orange);outline:none}
+.dropdown .ic{color:var(--muted)}
+.icon-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%;transition:background .15s}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+.burger{display:none}
+.site-header.collapsed .menu{display:none}
+.site-header.collapsed .burger{display:grid}
+@media (max-width:1320px){.menu .top{padding:7px 8px;font-size:16px}.nav{gap:10px}.brand-name{font-size:22px}.brand{gap:12px}}
+.nav-rule{height:6px;width:min(48%,600px);background:linear-gradient(90deg,var(--orange) 0%,var(--orange-lt) 55%,rgba(243,169,107,0) 100%);position:relative}
+.nav-rule::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 2px,transparent 2px 7px)}
+
+/* mobile nav */
+.mobile-nav{background:var(--navy-dk);border-top:1px solid rgba(255,255,255,.08);max-height:calc(100vh - 72px);overflow:auto}
+.mobile-nav[hidden]{display:none}
+.mobile-nav ul{list-style:none;margin:0;padding:0}
+.mobile-nav>.container>ul{padding:10px 0 22px}
+.mobile-nav a,.mobile-nav summary{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;font-size:19px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;list-style:none}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav details[open]>summary .ic{transform:rotate(180deg)}
+.mobile-nav details ul a{padding-left:22px;font-size:17px;color:#d6deeb}
+.mobile-nav a.active{color:var(--orange-lt)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 24px;background:var(--navy);color:#fff;border:0;font-family:var(--serif);font-size:17px;line-height:1.5;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--navy-lt)}
+.btn:active{transform:translateY(1px)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:var(--orange-dk)}
+.btn-light{background:var(--paper);color:var(--navy)}
+.btn-light:hover{background:#fff}
+.btn-ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.btn-block{display:flex;width:100%;font-size:20px;padding:12px 24px}
+.btn-lg{font-size:19px;padding:12px 30px}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-size:17px;text-decoration:none;border-bottom:1.5px solid var(--orange);padding-bottom:2px;white-space:nowrap}
+.link-arrow:hover{color:var(--orange-dk)}
+
+/* ---------- home hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:76px 0 92px}
+.hero-orbit{position:absolute;right:-140px;top:50%;width:min(680px,80vw);transform:translateY(-50%);pointer-events:none}
+.hero-inner{position:relative}
+.eyebrow{font-family:var(--sans);font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--peach)}
+.hero h1{font-size:clamp(52px,8.6vw,108px);line-height:1.15;margin:14px 0 8px;letter-spacing:-.01em}
+.hero-school{font-size:clamp(19px,2.4vw,28px);color:#dfe6f2}
+.hero-tag{display:inline-flex;align-items:center;gap:14px;margin-top:22px;font-size:clamp(20px,2.4vw,28px);color:var(--orange-lt)}
+.hero-tag::before{content:"";width:46px;height:2px;background:var(--orange)}
+
+.hello{padding:76px 0 70px}
+.hello h2{font-size:clamp(40px,5.4vw,66px);color:var(--navy)}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1s 2}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+.lead{font-size:clamp(19px,1.9vw,23px);line-height:1.8;color:var(--navy);margin-top:18px}
+
+.panorama-wrap{margin:0;line-height:0;background:#f6d6b6}
+.panorama{width:100%;height:clamp(230px,36vw,540px)}
+
+.quote-band{background:var(--navy-dk);color:#fff;padding:84px 0 88px;position:relative;overflow:hidden}
+.qmark{display:block;font-family:Georgia,serif;font-size:120px;line-height:.6;height:52px;color:var(--orange)}
+.quote-band blockquote{margin:14px auto 0;font-size:clamp(25px,3.3vw,42px);line-height:1.55;font-weight:500;max-width:980px}
+.quote-by{margin-top:30px;font-size:19px;color:var(--peach)}
+.quote-by small{display:block;font-family:var(--sans);font-size:15px;color:#a9b7cf;margin-top:4px}
+
+.mission{padding:96px 0}
+.mission-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:64px;align-items:center}
+.display{font-size:clamp(40px,5.6vw,72px);line-height:1.22;color:var(--navy)}
+.mission p{font-size:clamp(18px,1.7vw,21px);line-height:1.85;color:var(--navy);margin:30px 0 26px}
+.mission-figure{margin:0;box-shadow:0 24px 50px rgba(20,38,74,.18)}
+
+/* ---------- sections ---------- */
+.section{padding:84px 0}
+.section.alt{background:var(--paper)}
+.section.tint{background:var(--cream-dk)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:38px;flex-wrap:wrap}
+.kicker{font-family:var(--sans);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dk);margin-bottom:6px}
+.section-head h2,.h2{font-size:clamp(32px,4vw,48px);color:var(--navy)}
+.sub{color:var(--muted);font-size:18px;margin-top:8px;max-width:720px}
+
+/* ---------- news cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(20,38,74,.13)}
+.cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;overflow:hidden;background:var(--navy)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:18px 18px}
+.cover::after{content:"";position:absolute;height:62%;aspect-ratio:1/1;border-radius:50%;left:7%;bottom:-24%;background:var(--accent,#e57a2e);opacity:.92}
+.cover>.ic{position:relative;z-index:1;width:30%;height:auto;max-width:84px;opacity:.95}
+.cover.has-img::before,.cover.has-img::after{display:none}
+.tone-navy{background:linear-gradient(135deg,#1d3461,#2f4f86)}
+.tone-orange{background:linear-gradient(135deg,#e57a2e,#c45e1c);--accent:#1d3461}
+.tone-slate{background:linear-gradient(135deg,#2a3449,#4a5876);--accent:#f3a96b}
+.chip{position:absolute;z-index:2;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(251,248,243,.94);color:var(--navy);font-family:var(--sans);font-size:13.5px;line-height:1.5;white-space:nowrap}
+.card-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:22px 24px 26px}
+.meta{display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:14.5px;color:var(--muted)}
+.card h3{font-size:22px;line-height:1.5}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.card p.excerpt{color:var(--muted);font-size:16.5px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .btn{margin-top:auto;align-self:flex-start;font-size:16px;padding:8px 20px}
+.card-body>.btn{margin-top:auto}
+.card-body .spacer{flex:1}
+
+/* ---------- events ---------- */
+.events{display:grid;gap:16px}
+.event{display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:18px 22px 18px 18px}
+.date-block{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);color:#fff;aspect-ratio:1;line-height:1.1;text-align:center}
+.date-block .d{font-size:32px;font-weight:700}
+.date-block .m{font-family:var(--sans);font-size:13.5px;color:var(--peach);margin-top:5px}
+.event.past .date-block{background:#8592a8}
+.event h3{font-size:21px;line-height:1.45;color:var(--navy)}
+.event-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--sans);font-size:14.5px;color:var(--muted);margin-top:4px}
+.event-meta span{display:inline-flex;align-items:center;gap:6px}
+.event-desc{font-size:16.5px;color:var(--ink);margin-top:6px;line-height:1.7}
+.event-cal{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14.5px;color:var(--navy);text-decoration:none;padding:8px 14px;box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap;transition:box-shadow .15s,background .15s}
+.event-cal:hover{box-shadow:inset 0 0 0 1.5px var(--navy);background:#fff}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--cream-dk);margin-bottom:28px}
+.tab{border:0;background:none;padding:9px 20px;font-family:var(--sans);font-size:15.5px;cursor:pointer;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.empty{padding:36px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line)}
+
+/* ---------- help band ---------- */
+.help-band{background:var(--navy);color:#fff;padding:92px 0;text-align:center;position:relative;overflow:hidden}
+.help-band h2{font-size:clamp(38px,5vw,62px)}
+.help-band p{font-size:clamp(18px,1.8vw,21px);color:#dbe3f0;max-width:720px;margin:18px auto 32px;line-height:1.8}
+
+/* ---------- sub-page hero ---------- */
+.page-hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:58px 0 66px}
+.page-hero .hero-orbit{width:520px;right:-160px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--sans);font-size:14.5px;color:var(--peach)}
+.crumbs a{color:var(--peach);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.page-hero h1{position:relative;font-size:clamp(36px,5.4vw,64px);margin:10px 0 10px}
+.page-hero p{position:relative;max-width:760px;font-size:clamp(17px,1.7vw,20px);color:#dbe3f0;line-height:1.8}
+
+/* ---------- about ---------- */
+.split{display:grid;grid-template-columns:1fr 2fr;gap:56px}
+.split .label{font-family:var(--sans);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dk);padding-top:10px;border-top:2px solid var(--orange)}
+.statement{font-size:clamp(26px,3.2vw,40px);line-height:1.55;color:var(--navy);font-weight:500}
+.numbered{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:0}
+.numbered li{counter-increment:n;display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.75}
+.numbered li:last-child{border-bottom:1px solid var(--line)}
+.numbered li::before{content:counter(n,decimal-leading-zero);font-size:30px;font-weight:700;color:var(--orange);line-height:1.3}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.value{background:var(--paper);border:1px solid var(--line);padding:28px 24px}
+.value .vi{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;margin-bottom:18px}
+.value h3{font-size:21px;color:var(--navy);margin-bottom:8px}
+.value p{font-size:16.5px;color:var(--muted);line-height:1.75}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:26px 1fr;gap:10px;line-height:1.7}
+.ticks li .ic{color:var(--orange);margin-top:5px}
+.duties{grid-template-columns:1fr 1fr;column-gap:40px;font-size:18px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+
+/* ---------- leaders ---------- */
+.featured-leaders{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:28px}
+.person{background:var(--paper);border:1px solid var(--line);text-align:center;padding-bottom:20px}
+.person .photo{aspect-ratio:4/5;overflow:hidden;background:#dfe6f1;margin-bottom:16px}
+.person .photo img,.person .photo svg{width:100%;height:100%;object-fit:cover}
+.person h3{font-size:19px;color:var(--navy);padding:0 12px}
+.person .role{font-family:var(--sans);font-size:14.5px;color:var(--orange-dk);margin-top:4px;padding:0 12px}
+.person .grade{font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+.person.big{display:grid;grid-template-columns:200px 1fr;text-align:left;padding:0;align-items:stretch}
+.person.big .photo{margin:0;aspect-ratio:auto;min-height:240px}
+.person.big .info{padding:28px 28px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.person.big h3{font-size:26px;padding:0}
+.person.big .role{font-size:16px;padding:0}
+.people{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.leader-msg{margin-top:36px;background:var(--navy);color:#fff;padding:40px 44px;position:relative}
+.leader-msg p{font-size:clamp(19px,2vw,23px);line-height:1.85}
+.leader-msg .by{margin-top:18px;font-size:16px;color:var(--peach)}
+
+/* ---------- committees ---------- */
+.committees{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.committee{background:var(--paper);border:1px solid var(--line);padding:30px 30px 26px;display:flex;flex-direction:column;gap:14px;border-top:4px solid var(--navy);transition:border-color .2s}
+.committee:hover{border-top-color:var(--orange)}
+.committee-head{display:flex;align-items:center;gap:16px}
+.c-icon{display:grid;place-items:center;width:56px;height:56px;flex:none;background:var(--peach);color:var(--navy);border-radius:50%}
+.committee h3{font-size:23px;color:var(--navy)}
+.committee>p{color:var(--muted);font-size:17px;line-height:1.75}
+.committee .ticks{font-size:16.5px;gap:8px}
+.c-lead{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:14.5px;color:var(--muted)}
+.join{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--peach);padding:32px 36px}
+.join h3{font-size:26px;color:var(--navy)}
+.join p{color:var(--navy-dk);margin-top:4px}
+
+/* ---------- resources & apps ---------- */
+.res-group{padding:40px 0;border-top:1px solid var(--line);scroll-margin-top:110px}
+.res-group:first-child{border-top:0;padding-top:0}
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.res-head h2{font-size:clamp(26px,3vw,34px);color:var(--navy)}
+.res-head p{color:var(--muted);font-size:16.5px}
+.res-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.res-item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:18px 18px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.res-item:hover{border-color:var(--navy);box-shadow:0 10px 24px rgba(20,38,74,.1);transform:translateY(-2px)}
+.res-ic{display:grid;place-items:center;width:44px;height:44px;background:var(--cream-dk);color:var(--navy)}
+.res-text strong{display:block;font-size:17.5px;line-height:1.5;color:var(--navy)}
+.res-text small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+.tag{font-family:var(--sans);font-size:12px;letter-spacing:.04em;padding:3px 8px;background:var(--cream-dk);color:var(--muted);white-space:nowrap}
+.soon{font-family:var(--sans);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--peach);color:var(--orange-dk);white-space:nowrap}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.app{display:flex;flex-direction:column;gap:12px;padding:30px 28px 26px;background:var(--paper);border:1px solid var(--line);position:relative}
+.app .a-icon{display:grid;place-items:center;width:58px;height:58px;background:var(--navy);color:#fff}
+.app:nth-child(3n+2) .a-icon{background:var(--orange)}
+.app:nth-child(3n+3) .a-icon{background:var(--navy-lt)}
+.app h3{font-size:22px;color:var(--navy);margin-top:6px}
+.app p{color:var(--muted);font-size:16.5px;line-height:1.75}
+.app .btn{margin-top:auto;align-self:flex-start;font-size:16px;padding:9px 20px}
+.app .soon{position:absolute;top:22px;right:22px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:start}
+.form-card{background:var(--paper);border:1px solid var(--line);padding:36px}
+.form-card h2{font-size:30px;color:var(--navy);margin-bottom:6px}
+.form{display:grid;gap:18px;margin-top:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.field .opt{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);padding:11px 14px;border-radius:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231d3461' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.field textarea{resize:vertical;min-height:140px;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(229,122,46,.25)}
+.form-note{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.info-list{display:grid;gap:14px}
+.info{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:var(--paper);border:1px solid var(--line);padding:20px}
+.info .ii{display:grid;place-items:center;width:48px;height:48px;background:var(--navy);color:#fff}
+.info h3{font-size:18px;color:var(--navy)}
+.info p,.info a{font-family:var(--sans);font-size:15.5px;color:var(--muted);line-height:1.65;word-break:break-word}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.social{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;text-decoration:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .15s,color .15s}
+.info .social{color:var(--navy)}
+.info .social:hover{background:var(--navy);color:#fff}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filter{border:0;padding:8px 18px;font-family:var(--sans);font-size:15px;background:var(--paper);color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;border-radius:999px;transition:all .15s}
+.filter:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.filter[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+
+/* ---------- article ---------- */
+.article{max-width:820px;margin:0 auto}
+.article .cover{aspect-ratio:21/9;margin-bottom:34px}
+.article .cover>.ic{width:18%}
+.article-body{font-size:19px;line-height:1.95}
+.article-body p+p,.article-body p+ul,.article-body ul+p{margin-top:20px}
+.article-body ul{margin:0;padding-left:1.3em}
+.article-body li{margin:6px 0}
+.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--navy-dk);color:#cfd8e7;padding:70px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:40px}
+.foot-name{font-size:30px;color:#fff;line-height:1.3}
+.foot-school{font-family:var(--sans);font-size:15px;color:#a9b7cf;margin-top:8px}
+.site-footer .socials{margin-top:22px}
+.site-footer .social{color:#fff}
+.site-footer .social:hover{background:var(--orange);color:#fff;box-shadow:inset 0 0 0 1.5px var(--orange)}
+.site-footer h4{font-family:var(--sans);font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-lt);margin-bottom:14px;font-weight:600}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-links a{color:#e6ebf3;text-decoration:none;font-size:16.5px}
+.foot-links a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.foot-contact{font-family:var(--sans);font-size:15px;line-height:1.75}
+.foot-contact a{color:#e6ebf3}
+.foot-bottom{margin-top:52px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;color:#94a3bd}
+.foot-credit{font-family:var(--serif);font-size:17px;color:#dfe6f2}
+
+/* ---------- search ---------- */
+.search-modal{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}
+.search-modal[hidden]{display:none}
+.search-backdrop{position:absolute;inset:0;background:rgba(14,26,50,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.search-panel{position:relative;width:100%;max-width:680px;background:var(--paper);box-shadow:0 30px 70px rgba(0,0,0,.3);max-height:78vh;display:flex;flex-direction:column}
+.search-bar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line);color:var(--navy)}
+.search-bar input{flex:1;border:0;background:none;font-family:var(--sans);font-size:18px;padding:12px 0;color:var(--ink);outline:none;min-width:0}
+.search-bar .icon-btn:hover{background:var(--cream-dk)}
+.search-bar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search-results{overflow:auto;padding:8px}
+.result{display:block;padding:12px 14px;text-decoration:none;border-left:3px solid transparent}
+.result:hover,.result:focus-visible{background:var(--peach-lt);border-left-color:var(--orange);outline:none}
+.result .rt{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--navy)}
+.result .rtype{font-family:var(--sans);font-size:12px;padding:2px 8px;background:var(--cream-dk);color:var(--muted)}
+.result .rd{font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.result mark{background:var(--peach);color:inherit;padding:0 1px}
+.search-hint{padding:18px 14px;font-family:var(--sans);font-size:15px;color:var(--muted)}
+.search-hint button{border:0;background:var(--cream-dk);padding:4px 12px;margin:6px 6px 0 0;font-family:var(--sans);font-size:14px;cursor:pointer;color:var(--navy)}
+.search-hint button:hover{background:var(--peach)}
+
+/* ---------- toast & to-top ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:140;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 22px;font-family:var(--sans);font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:70;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(10px);transition:all .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--orange-dk)}
+
+.notfound{text-align:center;padding:120px 0}
+.notfound h1{font-size:clamp(60px,10vw,120px);color:var(--navy)}
+
+/* ---------- รูปภาพที่อัปโหลด ---------- */
+.mission-figure img.mission-img{width:100%;aspect-ratio:5/6;object-fit:cover}
+.panorama-wrap img.panorama{object-fit:cover}
+
+/* ---------- gallery & lightbox ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.g-item{margin:0;background:var(--paper);border:1px solid var(--line);position:relative}
+.g-open{display:block;width:100%;padding:0;border:0;background:var(--cream-dk);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.g-open img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.g-open:hover img{transform:scale(1.04)}
+.g-item figcaption{padding:12px 16px 14px;font-size:16px;line-height:1.6;color:var(--navy)}
+.g-item figcaption small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:2px}
+.article-gallery{margin-top:34px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.article-gallery .g-item{border:0;background:none}
+.lightbox{position:fixed;inset:0;z-index:130;background:rgba(8,14,28,.94);display:flex;align-items:center;justify-content:center;padding:60px 72px}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+#lbFig img{max-width:min(1400px,100%);max-height:calc(100vh - 170px);object-fit:contain}
+.lightbox figcaption{color:#e6ebf3;font-size:17px;text-align:center}
+.lb-btn{position:absolute;display:grid;place-items:center;width:50px;height:50px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.lb-btn:hover{background:rgba(255,255,255,.24)}
+.lb-close{top:14px;right:14px}
+.lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+.lb-next{right:14px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;top:26px;left:26px;color:#a9b7cf;font-family:var(--sans);font-size:14px}
+
+/* ---------- editor (CMS) ---------- */
+[hidden]{display:none!important}
+[data-edit]{white-space:pre-line}
+html.cms-loading main,html.cms-loading .topbar,html.cms-loading .brand{opacity:0}
+main,.topbar,.brand{transition:opacity .25s}
+.edit-site{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.25);background:none;color:#cfd8e7;padding:6px 15px;font-family:var(--sans);font-size:13.5px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.edit-site:hover{background:rgba(255,255,255,.1);color:#fff}
+.card,.event,.person,.committee,.res-head,.mission-figure,.panorama-wrap,.article{position:relative}
+.edit-chip{position:absolute;top:10px;right:10px;z-index:6;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-family:var(--sans);font-size:13px;line-height:1.3;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:background .15s,transform .15s}
+.edit-chip:hover{background:var(--orange-dk);transform:translateY(-1px)}
+.event>.edit-chip,.committee>.edit-chip,.res-head>.edit-chip{top:-13px;right:14px}
+.app>.edit-chip{top:auto;bottom:18px;right:18px}
+.article>.edit-chip{top:12px;right:12px}
+body.text-editing [data-edit]{outline:2px dashed rgba(229,122,46,.9);outline-offset:4px;cursor:text;border-radius:2px;transition:background .15s}
+body.text-editing [data-edit]:hover{background:rgba(229,122,46,.1)}
+body.text-editing [data-edit]:focus{outline-style:solid;background:rgba(229,122,46,.14)}
+body.cms-on{padding-bottom:92px}
+body.cms-on .to-top{bottom:100px}
+body.cms-on .toast{bottom:96px}
+body.cms-saving,body.cms-saving *{cursor:progress!important}
+.cms-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:6px;padding:8px;background:var(--ink);color:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.35);max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cms-bar::-webkit-scrollbar{display:none}
+.cms-who{display:flex;align-items:center;gap:6px;padding:0 12px 0 6px;font-family:var(--sans);font-size:13.5px;white-space:nowrap;color:var(--peach);border-right:1px solid rgba(255,255,255,.15)}
+.cms-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:0;border-radius:10px;background:rgba(255,255,255,.09);color:#fff;font-family:var(--sans);font-size:14px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.cms-btn:hover{background:rgba(255,255,255,.18)}
+.cms-btn[aria-pressed="true"]{background:var(--peach);color:var(--navy-dk)}
+.cms-btn.accent{background:var(--orange)}
+.cms-btn.accent:hover{background:var(--orange-dk)}
+.cms-btn.ghost{background:none;color:#c3cde0}
+.cms-hint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:95;background:var(--peach);color:var(--navy-dk);font-family:var(--sans);font-size:14px;padding:8px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18);white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(14,26,50,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-card{position:relative;width:100%;max-width:440px;background:var(--paper);padding:36px 32px 32px;box-shadow:0 30px 70px rgba(0,0,0,.35);max-height:90vh;overflow:auto}
+.modal-card h2{font-size:28px;color:var(--navy)}
+.modal-x{position:absolute;top:10px;right:10px;color:var(--navy)}
+.modal-x:hover{background:var(--cream-dk)}
+.login-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;margin-bottom:16px}
+.form-error{background:#fdecea;color:#a12c1c;font-family:var(--sans);font-size:14.5px;padding:10px 14px;border-left:3px solid #c0392b}
+.modal-card.wide{max-width:580px}
+.modal-card .d-h{font-size:17px;margin-top:4px}
+.form-note code,.d-note code{background:var(--cream-dk);padding:1px 6px;font-size:13px;word-break:break-all}
+.d-note a{color:var(--navy)}
+.drawer{position:fixed;inset:0;z-index:110}
+.drawer-backdrop{position:absolute;inset:0;background:rgba(14,26,50,.5)}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--cream);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25);animation:slideIn .22s ease}
+@keyframes slideIn{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;gap:6px;padding:12px 12px 12px 20px;background:var(--navy);color:#fff}
+.drawer-head h2{flex:1;font-size:21px;line-height:1.35}
+.drawer-body{flex:1;overflow:auto;padding:22px 22px 30px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.drawer-foot{display:flex;align-items:center;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.drawer-foot .spacer{flex:1}
+.d-note{font-family:var(--sans);font-size:14.5px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+.d-menu{display:grid;gap:10px}
+.d-menu-item{display:grid;grid-template-columns:46px 1fr auto auto;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 16px;background:var(--paper);border:1px solid var(--line);cursor:pointer;color:var(--navy);font:inherit;transition:border-color .15s,transform .15s}
+.d-menu-item:hover{border-color:var(--navy);transform:translateX(2px)}
+.d-mi{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--peach);color:var(--navy)}
+.d-menu-item b{display:block;font-size:17px;line-height:1.4}
+.d-menu-item small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.5}
+.d-count{font-family:var(--sans);font-size:13px;background:var(--cream-dk);padding:2px 10px;border-radius:999px;color:var(--muted)}
+.d-tip{display:grid;grid-template-columns:24px 1fr;gap:10px;margin:22px 0 18px;padding:14px 16px;background:var(--peach-lt);border-left:3px solid var(--orange);color:var(--navy-dk);font-family:var(--sans);font-size:14px;line-height:1.6}
+.d-tip b{color:var(--navy)}
+.d-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.d-list-head .d-note{margin:0;flex:1;min-width:200px}
+.d-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.d-row{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:8px}
+.d-thumb{width:50px;height:50px;display:grid;place-items:center;background:var(--cream-dk);color:var(--navy);overflow:hidden}
+.d-thumb img{width:100%;height:100%;object-fit:cover}
+.d-row-main{text-align:left;background:none;border:0;padding:0;cursor:pointer;min-width:0;font:inherit}
+.d-row-main b{display:block;font-size:16px;line-height:1.5;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-row-main small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-row-act{display:flex;gap:2px}
+.icon-btn.sm{width:36px;height:36px;color:var(--navy);border-radius:8px}
+.icon-btn.sm:hover{background:var(--cream-dk)}
+.icon-btn.sm:disabled{opacity:.28;cursor:default;background:none}
+.danger{color:#b3261e!important}
+.confirm{width:auto!important;padding:0 12px!important;background:#b3261e!important;color:#fff!important;font-family:var(--sans);font-size:13px;border-radius:8px;box-shadow:none!important}
+.btn-sm{font-family:var(--sans);font-size:14.5px;padding:7px 14px}
+.d-form{display:grid;gap:18px}
+.d-h{font-size:19px;color:var(--navy);padding-top:14px;border-top:1px solid var(--line)}
+.d-h:first-child{border-top:0;padding-top:0}
+.d-label{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.req{color:var(--orange-dk)}
+.d-hint{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}
+.d-field.invalid input,.d-field.invalid textarea,.d-field.invalid .img-prev{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
+.d-field.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:var(--peach)}100%{background:transparent}}
+.img-prev{border:1.5px dashed var(--line);background:#fff;min-height:150px;display:grid;place-items:center;overflow:hidden;padding:8px}
+.img-prev img{max-height:260px;width:auto;max-width:100%;object-fit:contain}
+.img-prev span{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-family:var(--sans);font-size:14px}
+.img-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.img-actions label{cursor:pointer}
+.d-field label.btn{display:inline-flex;margin:0;font-weight:400;font-size:14.5px;color:#fff}
+.d-field label.btn.btn-ghost{color:var(--navy)}
+.d-field label.btn.btn-ghost:hover{color:#fff}
+.d-field .icon-pick label,.d-field .sub-f{margin:0;font-weight:400}
+.img-url{margin-top:10px}
+.img-status{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:6px}
+.img-status:empty{display:none}
+.imgs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:10px}
+.imgs-grid:empty{display:none}
+.imgs-thumb{position:relative;aspect-ratio:1;background:#fff;border:1px solid var(--line);overflow:hidden}
+.imgs-thumb img{width:100%;height:100%;object-fit:cover}
+.imgs-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(20,30,50,.78);color:#fff;display:grid;place-items:center;cursor:pointer}
+.imgs-field>label{cursor:pointer}
+.icon-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.icon-pick label{cursor:pointer;position:relative}
+.icon-pick input{position:absolute;opacity:0;pointer-events:none}
+.icon-pick span{display:grid;place-items:center;height:46px;background:#fff;border:1.5px solid var(--line);color:var(--navy);transition:all .12s}
+.icon-pick input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.icon-pick input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.list-items{display:grid;gap:8px;margin-bottom:10px}
+.sub-item{position:relative;background:#fff;border:1px solid var(--line);padding:12px 50px 12px 12px}
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sub-f span{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.sub-f input,.sub-f select{width:100%;font-family:var(--sans);font-size:15px;padding:8px 10px;border:1.5px solid var(--line);background:#fff;border-radius:0;color:var(--ink)}
+.sub-f input:focus,.sub-f select:focus{outline:none;border-color:var(--navy)}
+.sub-x{position:absolute;top:8px;right:6px}
+@media (max-width:680px){
+  .lightbox{padding:64px 8px 80px}
+  .lb-prev,.lb-next{top:auto;bottom:16px;transform:none}
+  .lb-prev{left:calc(50% - 62px)}.lb-next{right:calc(50% - 62px)}
+  .gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .article-gallery{grid-template-columns:1fr 1fr}
+  .g-item figcaption{font-size:14.5px;padding:10px 12px}
+  .cms-bar{left:10px;right:10px;transform:none;max-width:none;bottom:10px}
+  .cms-hint{bottom:78px;font-size:13px}
+  .drawer-body{padding:18px 16px 26px}
+  .sub-grid{grid-template-columns:1fr}
+  .modal-card{padding:30px 22px 24px}
+  .d-row-act .icon-btn.sm[data-move]{display:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1140px){
+  .menu{display:none}
+  .burger{display:grid}
+  .nav{height:74px}
+  .people{grid-template-columns:repeat(4,1fr)}
+  .values{grid-template-columns:repeat(2,1fr)}
+  .res-list{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:960px){
+  .cards,.apps{grid-template-columns:repeat(2,1fr)}
+  .mission-grid{grid-template-columns:1fr;gap:44px}
+  .mission-figure{max-width:440px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .featured-leaders{grid-template-columns:1fr}
+  .people{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr;gap:20px}
+  .committees{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  body{font-size:17px}
+  .container{padding:0 20px}
+  .topbar p{font-size:16px}
+  .btn-outline{font-size:16px}
+  .nav{height:68px;gap:6px}
+  .brand-logo{width:42px;height:42px}
+  .brand{gap:10px}
+  .brand-name{font-size:19px}
+  .brand-name small{font-size:10.5px}
+  .hero{padding:56px 0 64px}
+  .hero-tag{display:block}
+  .hero-tag::before{display:block;margin-bottom:12px}
+  .hero-orbit{opacity:.55}
+  .event{align-items:start}
+  .hello,.mission{padding:60px 0}
+  .section{padding:60px 0}
+  .quote-band,.help-band{padding:64px 0}
+  .cards,.apps,.res-list,.values{grid-template-columns:1fr}
+  .people{grid-template-columns:repeat(2,1fr);gap:14px}
+  .event{grid-template-columns:72px 1fr;gap:16px;padding:16px}
+  .date-block .d{font-size:25px}
+  .date-block .m{font-size:12px}
+  .event-cal{grid-column:1/-1;justify-self:start}
+  .row2{grid-template-columns:1fr}
+  .form-card{padding:26px 20px}
+  .duties{grid-template-columns:1fr}
+  .person.big{grid-template-columns:130px 1fr}
+  .person.big .photo{min-height:170px}
+  .person.big .info{padding:20px}
+  .person.big h3{font-size:21px}
+  .foot-grid{grid-template-columns:1fr}
+  .numbered li{grid-template-columns:48px 1fr;font-size:17.5px}
+  .numbered li::before{font-size:24px}
+  .join{padding:26px 22px}
+  .leader-msg{padding:30px 24px}
+}
+@media (max-width:400px){
+  .brand-name{font-size:17px}
+  .brand-name small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skipLink">ข้ามไปยังเนื้อหาหลัก</a>
+
+<!-- ===== แถบประกาศด้านบน ===== -->
+<div class="topbar" role="region" aria-label="ประกาศ">
+  <div class="container">
+    <p id="bannerText"></p>
+    <a class="btn-outline" id="bannerBtn" href="#/contact"></a>
+  </div>
+</div>
+
+<!-- ===== ส่วนหัว / เมนู ===== -->
+<header class="site-header">
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="#/" aria-label="สภานักเรียน จภ.สระแก้ว — หน้าแรก">
+        <span class="brand-logo" id="brandLogo"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="32" cy="32" r="25.5" fill="none" stroke="#f3a96b" stroke-width="1"/>
+          <text x="32" y="37.5" text-anchor="middle" font-family="Noto Serif, Georgia, serif" font-size="21" fill="#fff">SC</text>
+          <text x="32" y="48.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.4" letter-spacing=".8" fill="#f6dcc2">PCSHSSK</text>
+        </svg></span>
+        <span class="brand-name"><span id="brandTitle">สภานักเรียน จภ.สระแก้ว</span><small id="brandSub">PCSHSSK Student Council</small></span>
+      </a>
+      <nav aria-label="เมนูหลัก"><ul class="menu" id="menu"></ul></nav>
+      <button class="icon-btn" id="searchBtn" aria-label="ค้นหาในเว็บไซต์ (กด /)"><i data-icon="search" data-size="22"></i></button>
+      <button class="icon-btn burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileNav"><i data-icon="menu" data-size="24"></i></button>
+    </div>
+    <div class="nav-rule" aria-hidden="true"></div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="เมนูหลัก (มือถือ)" hidden><div class="container"><ul id="mobileMenu"></ul></div></nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- =========================================================
+     หน้าแรก
+     ========================================================= -->
+<section class="page" data-page="home" data-title="หน้าแรก">
+  <section class="hero">
+    <svg class="hero-orbit" viewBox="0 0 600 600" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2">
+        <ellipse cx="300" cy="300" rx="285" ry="104"/>
+        <ellipse cx="300" cy="300" rx="285" ry="104" transform="rotate(60 300 300)"/>
+        <ellipse cx="300" cy="300" rx="285" ry="104" transform="rotate(120 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="26" fill="rgba(229,122,46,.55)"/>
+      <circle cx="585" cy="300" r="10" fill="rgba(246,220,194,.55)"/>
+      <circle cx="157" cy="53" r="8" fill="rgba(246,220,194,.4)"/>
+      <circle cx="158" cy="548" r="7" fill="rgba(243,169,107,.5)"/>
+    </svg>
+    <div class="container hero-inner">
+      <p class="eyebrow" data-edit="home.eyebrow">PCSHSSK Student Council</p>
+      <h1 data-edit="home.title">สภานักเรียน</h1>
+      <p class="hero-school" data-edit="home.school">โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว</p>
+      <p class="hero-tag" data-edit="home.tagline">เชื่อมทุกเสียง สู่ทุกการเปลี่ยนแปลง</p>
+    </div>
+  </section>
+
+  <section class="hello">
+    <div class="container narrow">
+      <h2><span data-edit="home.helloTitle">สวัสดี!</span> <span class="wave" aria-hidden="true">👋</span></h2>
+      <p class="lead" data-edit="home.helloText">ยินดีต้อนรับสู่เว็บไซต์สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — พื้นที่กลางที่รวบรวมข่าวสาร กิจกรรม และบริการต่าง ๆ สำหรับนักเรียนทุกคน สภานักเรียนคือองค์กรตัวแทนนักเรียน ที่ทำหน้าที่รับฟังความคิดเห็น ประสานงานกับคุณครูและฝ่ายบริหาร และร่วมกันทำให้ชีวิตในโรงเรียนของเราดีขึ้นทุกวัน</p>
+    </div>
+  </section>
+
+  <!-- ภาพประกอบ: เปลี่ยนเป็นรูปจริงได้ เช่น <img src="school.jpg" alt="..." style="width:100%;height:clamp(230px,36vw,540px);object-fit:cover"> -->
+  <figure class="panorama-wrap">
+    <svg class="panorama" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ภาพประกอบอาคารเรียนของโรงเรียน">
+      <defs>
+        <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c9d7ea"/><stop offset=".62" stop-color="#eee3d6"/><stop offset="1" stop-color="#f6d6b6"/>
+        </linearGradient>
+        <linearGradient id="pLawn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a3bd8e"/><stop offset="1" stop-color="#7d9f6f"/>
+        </linearGradient>
+        <pattern id="pWinL" x="318" y="286" width="46" height="54" patternUnits="userSpaceOnUse">
+          <rect x="9" y="8" width="28" height="34" rx="2" fill="#2f4f86"/><rect x="9" y="8" width="28" height="10" rx="2" fill="#5f7fb3"/><rect x="7" y="42" width="32" height="3" fill="#d6c8b2"/>
+        </pattern>
+        <pattern id="pWinR" x="914" y="286" width="46" height="54" patternUnits="userSpaceOnUse">
+          <rect x="9" y="8" width="28" height="34" rx="2" fill="#2f4f86"/><rect x="9" y="8" width="28" height="10" rx="2" fill="#5f7fb3"/><rect x="7" y="42" width="32" height="3" fill="#d6c8b2"/>
+        </pattern>
+        <pattern id="pWinC" x="716" y="198" width="42" height="48" patternUnits="userSpaceOnUse">
+          <rect x="8" y="7" width="26" height="32" rx="2" fill="#2f4f86"/><rect x="8" y="7" width="26" height="9" rx="2" fill="#5f7fb3"/>
+        </pattern>
+      </defs>
+      <rect width="1600" height="560" fill="url(#pSky)"/>
+      <circle cx="1300" cy="150" r="124" fill="#f8c99c" opacity=".45"/>
+      <circle cx="1300" cy="150" r="70" fill="#e57a2e"/>
+      <g fill="#fff" opacity=".75">
+        <ellipse cx="250" cy="122" rx="96" ry="22"/><ellipse cx="312" cy="104" rx="62" ry="25"/>
+        <ellipse cx="1010" cy="92" rx="112" ry="20"/><ellipse cx="1068" cy="77" rx="56" ry="20"/>
+        <ellipse cx="560" cy="64" rx="70" ry="14"/>
+      </g>
+      <g fill="none" stroke="#1d3461" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="M1110 222q8-9 16 0q8-9 16 0"/><path d="M1166 252q6-7 12 0q6-7 12 0"/><path d="M1060 262q5-6 10 0q5-6 10 0"/>
+      </g>
+      <path d="M0 362C180 318 360 342 540 316S900 300 1100 328S1440 304 1600 334V560H0Z" fill="#b6c6dd"/>
+      <path d="M0 414C240 386 520 406 780 394S1260 384 1600 402V560H0Z" fill="#9fb3cf"/>
+      <rect y="452" width="1600" height="108" fill="url(#pLawn)"/>
+      <!-- left wing -->
+      <rect x="300" y="268" width="420" height="184" fill="#efe5d6"/>
+      <rect x="318" y="286" width="368" height="162" fill="url(#pWinL)"/>
+      <rect x="292" y="256" width="436" height="16" fill="#1d3461"/>
+      <!-- right wing -->
+      <rect x="880" y="268" width="420" height="184" fill="#efe5d6"/>
+      <rect x="914" y="286" width="368" height="162" fill="url(#pWinR)"/>
+      <rect x="872" y="256" width="436" height="16" fill="#1d3461"/>
+      <!-- central block -->
+      <rect x="700" y="180" width="200" height="272" fill="#f6efe4"/>
+      <polygon points="680,184 800,110 920,184" fill="#e57a2e"/>
+      <polygon points="714,180 800,128 886,180" fill="#f6efe4"/>
+      <circle cx="800" cy="158" r="14" fill="none" stroke="#1d3461" stroke-width="3"/>
+      <circle cx="800" cy="158" r="5" fill="#e57a2e"/>
+      <rect x="690" y="178" width="220" height="10" fill="#1d3461"/>
+      <rect x="716" y="198" width="168" height="96" fill="url(#pWinC)"/>
+      <rect x="712" y="302" width="176" height="34" fill="#1d3461"/>
+      <text x="800" y="325" text-anchor="middle" fill="#f6dcc2" font-family="Noto Serif, Georgia, serif" font-size="17" letter-spacing="6">PCSHSSK</text>
+      <rect x="724" y="348" width="152" height="104" fill="#14264a"/>
+      <rect x="766" y="372" width="32" height="80" fill="#2f4f86"/><rect x="802" y="372" width="32" height="80" fill="#2f4f86"/>
+      <rect x="766" y="372" width="68" height="14" fill="#5f7fb3"/>
+      <g fill="#fbf8f3">
+        <rect x="704" y="340" width="192" height="9"/>
+        <rect x="712" y="349" width="14" height="103"/><rect x="744" y="349" width="14" height="103"/>
+        <rect x="842" y="349" width="14" height="103"/><rect x="874" y="349" width="14" height="103"/>
+      </g>
+      <rect x="696" y="452" width="208" height="8" fill="#d9ccb8"/>
+      <rect x="686" y="460" width="228" height="8" fill="#e8ddcb"/>
+      <polygon points="742,468 858,468 1010,560 590,560" fill="#efe4d2"/>
+      <!-- flagpole -->
+      <rect x="642" y="150" width="4" height="302" fill="#1d3461"/>
+      <circle cx="644" cy="148" r="5" fill="#e57a2e"/>
+      <g transform="translate(646 157)">
+        <rect width="48" height="5" fill="#c8102e"/><rect y="5" width="48" height="5" fill="#fff"/><rect y="10" width="48" height="10" fill="#241d4f"/><rect y="20" width="48" height="5" fill="#fff"/><rect y="25" width="48" height="5" fill="#c8102e"/>
+      </g>
+      <!-- hedges -->
+      <g fill="#5e8f69">
+        <ellipse cx="360" cy="452" rx="66" ry="17"/><ellipse cx="500" cy="454" rx="74" ry="16"/><ellipse cx="630" cy="453" rx="40" ry="14"/>
+        <ellipse cx="970" cy="453" rx="44" ry="15"/><ellipse cx="1100" cy="454" rx="76" ry="16"/><ellipse cx="1240" cy="452" rx="66" ry="17"/>
+      </g>
+      <!-- trees left -->
+      <rect x="150" y="372" width="11" height="86" fill="#6b4f3a"/>
+      <circle cx="156" cy="350" r="54" fill="#4f7d5c"/><circle cx="118" cy="380" r="38" fill="#3e6a4b"/><circle cx="196" cy="378" r="40" fill="#5e8f69"/>
+      <rect x="252" y="402" width="9" height="56" fill="#6b4f3a"/>
+      <circle cx="256" cy="388" r="34" fill="#5e8f69"/><circle cx="232" cy="408" r="22" fill="#4f7d5c"/>
+      <rect x="40" y="398" width="9" height="60" fill="#6b4f3a"/>
+      <circle cx="44" cy="384" r="36" fill="#5e8f69"/>
+      <!-- trees right -->
+      <rect x="1442" y="372" width="11" height="86" fill="#6b4f3a"/>
+      <circle cx="1448" cy="350" r="54" fill="#4f7d5c"/><circle cx="1410" cy="380" r="40" fill="#5e8f69"/><circle cx="1488" cy="380" r="38" fill="#3e6a4b"/>
+      <rect x="1340" y="402" width="9" height="56" fill="#6b4f3a"/>
+      <circle cx="1344" cy="388" r="34" fill="#5e8f69"/><circle cx="1368" cy="408" r="22" fill="#4f7d5c"/>
+      <rect x="1552" y="398" width="9" height="60" fill="#6b4f3a"/>
+      <circle cx="1556" cy="384" r="36" fill="#5e8f69"/>
+    </svg>
+  </figure>
+
+  <section class="quote-band">
+    <div class="container center">
+      <span class="qmark" aria-hidden="true">“</span>
+      <blockquote id="homeQuote"></blockquote>
+      <p class="quote-by" id="homeQuoteBy"></p>
+    </div>
+  </section>
+
+  <section class="mission">
+    <div class="container mission-grid">
+      <div>
+        <h2 class="display" data-edit="home.missionTitle">ทุกคนมีที่ยืน<br>ที่ จภ.สระแก้ว</h2>
+        <p data-edit="home.missionText">สภานักเรียนมุ่งมั่นที่จะเสริมพลังให้นักเรียนทุกคน ด้วยการเคารพเสียงและบทบาทที่แตกต่างของแต่ละคน เราตั้งใจสร้างสภาพแวดล้อมที่อบอุ่นและเกื้อกูลกัน ทั้งในห้องเรียนและในหอพัก ให้ทุกคนได้ค้นพบสิ่งที่ตัวเองรักผ่านชุมนุม โครงการ และกิจกรรมที่หลากหลาย และร่วมกันสร้างชุมชนที่ทุกคนสามารถสร้างการเปลี่ยนแปลงที่มีความหมายได้</p>
+        <a class="btn btn-block" href="#/about"><span data-edit="home.missionBtn">รู้จักเรามากขึ้น</span></a>
+      </div>
+      <!-- ภาพประกอบ: เปลี่ยนเป็นรูปจริงได้ -->
+      <figure class="mission-figure">
+        <svg viewBox="0 0 600 720" role="img" aria-label="ภาพประกอบหน้าอาคารเรียน">
+          <defs>
+            <linearGradient id="qSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8d6ea"/><stop offset="1" stop-color="#f1e4d4"/></linearGradient>
+            <pattern id="qWin" x="70" y="118" width="92" height="76" patternUnits="userSpaceOnUse">
+              <rect x="14" y="10" width="64" height="52" fill="#2f4f86"/><rect x="14" y="10" width="64" height="16" fill="#5f7fb3"/>
+              <rect x="45" y="10" width="2" height="52" fill="#e8dcc8"/><rect x="10" y="62" width="72" height="5" fill="#d3c2a6"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="720" fill="url(#qSky)"/>
+          <rect x="40" y="70" width="520" height="590" fill="#e6d5ba"/>
+          <rect x="28" y="58" width="544" height="18" fill="#cbb796"/>
+          <rect x="70" y="118" width="460" height="304" fill="url(#qWin)"/>
+          <rect x="180" y="18" width="3" height="52" fill="#1d3461"/><rect x="183" y="20" width="30" height="18" fill="#e57a2e"/>
+          <rect x="417" y="18" width="3" height="52" fill="#1d3461"/><rect x="420" y="20" width="30" height="18" fill="#2f4f86"/>
+          <rect x="40" y="436" width="520" height="58" fill="#1d3461"/>
+          <text x="300" y="474" text-anchor="middle" fill="#f6dcc2" font-family="Noto Serif, Georgia, serif" font-size="25" letter-spacing="13">PCSHSSK</text>
+          <rect x="40" y="494" width="520" height="156" fill="#14264a"/>
+          <g fill="#2f4f86">
+            <rect x="96" y="514" width="48" height="136"/><rect x="186" y="514" width="48" height="136"/>
+            <rect x="366" y="514" width="48" height="136"/><rect x="456" y="514" width="48" height="136"/>
+          </g>
+          <g fill="#5f7fb3"><rect x="96" y="514" width="48" height="26"/><rect x="186" y="514" width="48" height="26"/><rect x="366" y="514" width="48" height="26"/><rect x="456" y="514" width="48" height="26"/></g>
+          <rect x="276" y="530" width="48" height="120" fill="#0e1c38"/><rect x="298" y="530" width="4" height="120" fill="#2f4f86"/>
+          <g fill="#f7f2ea">
+            <rect x="60" y="494" width="30" height="156"/><rect x="150" y="494" width="30" height="156"/><rect x="240" y="494" width="30" height="156"/>
+            <rect x="330" y="494" width="30" height="156"/><rect x="420" y="494" width="30" height="156"/><rect x="510" y="494" width="30" height="156"/>
+          </g>
+          <rect x="32" y="650" width="536" height="12" fill="#cdbfa8"/>
+          <rect y="662" width="600" height="58" fill="#d9d2c6"/>
+          <circle cx="14" cy="600" r="74" fill="#4f7d5c"/><circle cx="64" cy="640" r="44" fill="#5e8f69"/>
+          <circle cx="594" cy="620" r="62" fill="#5e8f69"/><circle cx="560" cy="664" r="34" fill="#4f7d5c"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="kicker" data-edit="home.newsKicker">ล่าสุดจากสภานักเรียน</p><h2 data-edit="home.newsTitle">ข่าวสารและกิจกรรม</h2></div>
+        <a class="link-arrow" href="#/news">ดูข่าวทั้งหมด <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+      <div class="cards" id="homeNews"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="kicker" data-edit="home.eventsKicker">อย่าพลาด!</p><h2 data-edit="home.eventsTitle">กิจกรรมที่กำลังจะมาถึง</h2></div>
+        <a class="link-arrow" href="#/events">ดูปฏิทินทั้งหมด <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+      <div class="events" id="homeEvents"></div>
+    </div>
+  </section>
+
+  <section class="help-band">
+    <svg class="hero-orbit" viewBox="0 0 600 600" aria-hidden="true" style="right:auto;left:-220px;width:560px">
+      <g fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2">
+        <ellipse cx="300" cy="300" rx="285" ry="104"/><ellipse cx="300" cy="300" rx="285" ry="104" transform="rotate(60 300 300)"/><ellipse cx="300" cy="300" rx="285" ry="104" transform="rotate(120 300 300)"/>
+      </g>
+    </svg>
+    <div class="container" style="position:relative">
+      <h2 data-edit="home.helpTitle">เราพร้อมช่วยเหลือ!</h2>
+      <p data-edit="home.helpText">มีคำถาม ข้อเสนอแนะ หรือไอเดียดี ๆ ที่อยากให้สภานักเรียนช่วยผลักดัน? ติดต่อเราได้ทุกช่องทาง เรายินดีรับฟังทุกเสียง</p>
+      <a class="btn btn-orange btn-lg" href="#/contact">ติดต่อเรา <i data-icon="arrow" data-size="20"></i></a>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
+     เกี่ยวกับเรา — พันธกิจและเป้าหมาย
+     ========================================================= -->
+<section class="page" data-page="about" data-title="พันธกิจและเป้าหมาย" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>เกี่ยวกับเรา</span></nav>
+      <h1>พันธกิจและเป้าหมาย</h1>
+      <p data-edit="about.intro">สภานักเรียนคือเสียงของนักเรียนทุกคน เราทำงานเพื่อเชื่อมความคิดเห็นของนักเรียนเข้ากับการพัฒนาโรงเรียน อย่างสร้างสรรค์ โปร่งใส และเป็นประชาธิปไตย</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container split">
+      <p class="label">วิสัยทัศน์</p>
+      <p class="statement" data-edit="about.vision">สภานักเรียนที่เป็นสะพานเชื่อมเสียงของนักเรียนทุกคน สู่โรงเรียนที่ทุกคนได้เรียนรู้ เติบโต และมีความสุขร่วมกัน</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container split">
+      <p class="label">พันธกิจ</p>
+      <ol class="numbered">
+        <li data-edit="about.m1">รับฟังและเป็นตัวแทนความคิดเห็นของนักเรียนอย่างเท่าเทียม และนำเสนอต่อโรงเรียนอย่างสร้างสรรค์</li>
+        <li data-edit="about.m2">จัดกิจกรรมที่ส่งเสริมความสามัคคี ความคิดสร้างสรรค์ และจิตวิญญาณของนักวิทยาศาสตร์</li>
+        <li data-edit="about.m3">ส่งเสริมวิถีประชาธิปไตยในโรงเรียน ผ่านการเลือกตั้ง การประชุม และการมีส่วนร่วมของทุกคน</li>
+        <li data-edit="about.m4">ดูแลคุณภาพชีวิตของนักเรียน ทั้งในห้องเรียน ในหอพัก และในทุกพื้นที่ของโรงเรียน</li>
+        <li data-edit="about.m5">ทำงานอย่างโปร่งใส สื่อสารชัดเจน และพร้อมให้ทุกคนตรวจสอบได้</li>
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="kicker">สิ่งที่เรายึดถือ</p><h2>ค่านิยมของเรา</h2></div></div>
+      <div class="values">
+        <article class="value"><div class="vi"><i data-icon="message" data-size="24"></i></div><h3 data-edit="about.v1t">รับฟังทุกเสียง</h3><p data-edit="about.v1d">ทุกความคิดเห็นมีค่า ไม่ว่าจะมาจากนักเรียนชั้นไหน เราเปิดช่องทางให้ทุกคนพูดได้อย่างปลอดภัย</p></article>
+        <article class="value"><div class="vi"><i data-icon="clipboard" data-size="24"></i></div><h3 data-edit="about.v2t">โปร่งใส ตรวจสอบได้</h3><p data-edit="about.v2d">เผยแพร่ผลการประชุม การใช้งบประมาณ และความคืบหน้าของโครงการอย่างสม่ำเสมอ</p></article>
+        <article class="value"><div class="vi"><i data-icon="users" data-size="24"></i></div><h3 data-edit="about.v3t">ร่วมมือกันสร้าง</h3><p data-edit="about.v3d">ทำงานร่วมกับนักเรียน คุณครู และชุมชน เพราะการเปลี่ยนแปลงที่ยั่งยืนเกิดจากทุกคน</p></article>
+        <article class="value"><div class="vi"><i data-icon="bulb" data-size="24"></i></div><h3 data-edit="about.v4t">คิดอย่างนักวิทยาศาสตร์</h3><p data-edit="about.v4d">ตั้งคำถาม ใช้ข้อมูลประกอบการตัดสินใจ และกล้าทดลองสิ่งใหม่ ๆ เพื่อหาทางออกที่ดีที่สุด</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="container split">
+      <p class="label">บทบาทหน้าที่</p>
+      <div>
+        <ul class="ticks duties">
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d1">ประชุมสภานักเรียนอย่างสม่ำเสมอ และเผยแพร่สรุปผลการประชุมให้ทุกคนรับทราบ</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d2">ประสานงานระหว่างนักเรียน ครูที่ปรึกษา และฝ่ายบริหารโรงเรียน</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d3">วางแผนและดำเนินกิจกรรมตามปฏิทินของโรงเรียน</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d4">บริหารงบประมาณกิจกรรมอย่างคุ้มค่าและเปิดเผย</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d5">รับเรื่องร้องเรียนและข้อเสนอแนะ พร้อมติดตามผลอย่างเป็นระบบ</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d6">จัดการเลือกตั้งคณะกรรมการสภานักเรียนประจำปีการศึกษา</span></li>
+        </ul>
+        <div class="cta-row" style="margin-top:34px">
+          <a class="btn" href="#/leaders">ทำความรู้จักคณะกรรมการ</a>
+          <a class="btn btn-ghost" id="constitutionBtn" href="#">อ่านธรรมนูญสภานักเรียน</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
+     เกี่ยวกับเรา — ทำความรู้จักคณะกรรมการ
+     ========================================================= -->
+<section class="page" data-page="leaders" data-title="ทำความรู้จักคณะกรรมการ" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/about">เกี่ยวกับเรา</a><span>/</span><span>คณะกรรมการ</span></nav>
+      <h1>ทำความรู้จักคณะกรรมการ</h1>
+      <p id="leadersSub"></p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="featured-leaders" id="featuredLeaders"></div>
+      <div class="people" id="people"></div>
+      <div class="leader-msg" id="leaderMsg"></div>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
+     ข่าวสภานักเรียน
+     ========================================================= -->
+<section class="page" data-page="news" data-title="ข่าวสภานักเรียน" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าวและกิจกรรม</span></nav>
+      <h1>ข่าวสภานักเรียน</h1>
+      <p data-edit="news.intro">ประกาศ ความเคลื่อนไหว และสรุปการประชุมล่าสุดจากสภานักเรียน</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="filters" id="newsFilters" role="group" aria-label="กรองตามหมวดหมู่"></div>
+      <div class="cards" id="newsList"></div>
+    </div>
+  </section>
+</section>
+
+<!-- อ่านข่าว -->
+<section class="page" data-page="article" data-title="ข่าว" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/news">ข่าวสภานักเรียน</a></nav>
+      <h1 id="articleTitle"></h1>
+      <p class="meta" id="articleMeta" style="color:#dbe3f0"></p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <article class="article" id="article"></article>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="container">
+      <div class="section-head"><div><h2>ข่าวอื่น ๆ</h2></div><a class="link-arrow" href="#/news">ดูข่าวทั้งหมด <i data-icon="arrow" data-size="18"></i></a></div>
+      <div class="cards" id="moreNews"></div>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
+     ปฏิทินกิจกรรม
+     ========================================================= -->
+<section class="page" data-page="events" data-title="ปฏิทินกิจกรรม" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าวและกิจกรรม</span></nav>
+      <h1>ปฏิทินกิจกรรม</h1>
+      <p data-edit="events.intro">กิจกรรมทั้งหมดของสภานักเรียนตลอดปีการศึกษา กด “เพิ่มลงปฏิทิน” เพื่อบันทึกลง Google Calendar ของคุณได้เลย</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="tabs" role="tablist" aria-label="ช่วงเวลา">
+        <button class="tab" role="tab" aria-selected="true" data-when="upcoming">กำลังจะมาถึง</button>
+        <button class="tab" role="tab" aria-selected="false" data-when="past">ที่ผ่านมา</button>
+      </div>
+      <div class="events" id="eventList"></div>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
+     ฝ่ายงาน
+     ========================================================= -->
+<section class="page" data-page="committees" data-title="ฝ่ายงาน" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ฝ่ายงาน</span></nav>
+      <h1>ฝ่ายงานในสภานักเรียน</h1>
+      <p data-edit="committees.intro">สภานักเรียนแบ่งการทำงานออกเป็นฝ่ายต่าง ๆ แต่ละฝ่ายมีหน้าที่ชัดเจน และพร้อมเปิดรับเพื่อนที่อยากเข้ามาร่วมทีม</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="committees" id="committeeList"></div>
+      <div class="join">
+        <div><h3 data-edit="committees.joinTitle">อยากเข้าร่วมฝ่ายไหน?</h3><p data-edit="committees.joinText">เราเปิดรับสมัครทีมงานทุกภาคเรียน ไม่ต้องมีประสบการณ์ ขอแค่มีใจอยากช่วย</p></div>
+        <a class="btn" href="#/contact/join">สมัครเป็นทีมงาน <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
+     แหล่งข้อมูล
+     ========================================================= -->
+<section class="page" data-page="resources" data-title="แหล่งข้อมูลโรงเรียน" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>แหล่งข้อมูล</span></nav>
+      <h1>แหล่งข้อมูลโรงเรียน</h1>
+      <p data-edit="resources.intro">รวมเอกสาร ตาราง ระเบียบ แบบฟอร์ม และคู่มือที่นักเรียนใช้บ่อย ไว้ในที่เดียว</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container" id="resourceGroups"></div>
+  </section>
+</section>
+
+<!-- =========================================================
+     บริการออนไลน์
+     ========================================================= -->
+<section class="page" data-page="apps" data-title="บริการออนไลน์" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>บริการออนไลน์</span></nav>
+      <h1>บริการออนไลน์</h1>
+      <p data-edit="apps.intro">เว็บแอปและแบบฟอร์มที่สภานักเรียนทำขึ้นเพื่อให้ชีวิตในโรงเรียนสะดวกขึ้น</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container"><div class="apps" id="appList"></div></div>
+  </section>
+</section>
+
+<!-- =========================================================
+     ติดต่อเรา
+     ========================================================= -->
+<section class="page" data-page="contact" data-title="ติดต่อเรา" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ติดต่อเรา</span></nav>
+      <h1>ติดต่อเรา</h1>
+      <p data-edit="contact.intro">ส่งคำถาม ข้อเสนอแนะ หรือไอเดียกิจกรรมถึงสภานักเรียนได้เลย เราจะตอบกลับโดยเร็วที่สุด</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="form-card">
+        <h2>ส่งข้อความถึงเรา</h2>
+        <p class="form-note">ช่องที่ไม่ได้เขียนว่า “ไม่บังคับ” ต้องกรอกทุกช่อง</p>
+        <form class="form" id="contactForm" novalidate>
+          <div class="row2">
+            <div class="field"><label for="cf-name">ชื่อ–นามสกุล</label><input id="cf-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="cf-class">ชั้น/ห้อง <span class="opt">(ไม่บังคับ)</span></label><input id="cf-class" name="cls" placeholder="เช่น ม.2/1"></div>
+          </div>
+          <div class="field"><label for="cf-email">อีเมล</label><input id="cf-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="cf-topic">เรื่อง</label>
+            <select id="cf-topic" name="topic">
+              <option value="idea">เสนอไอเดียกิจกรรม</option>
+              <option value="feedback">ข้อเสนอแนะทั่วไป</option>
+              <option value="issue">แจ้งปัญหา / ร้องเรียน</option>
+              <option value="join">สมัครเป็นทีมงานสภานักเรียน</option>
+              <option value="help">ขอความช่วยเหลือ</option>
+              <option value="other">อื่น ๆ</option>
+            </select>
+          </div>
+          <div class="field"><label for="cf-msg">ข้อความ</label><textarea id="cf-msg" name="msg" rows="6" required></textarea></div>
+          <div><button class="btn btn-lg" type="submit">ส่งข้อความ <i data-icon="arrow" data-size="20"></i></button></div>
+          <p class="form-note">เมื่อกดส่ง ระบบจะเปิดแอปอีเมลของคุณพร้อมข้อความที่กรอกไว้ หากต้องการส่งแบบไม่ระบุตัวตน ใช้ <a href="#/apps">กล่องข้อเสนอแนะออนไลน์</a> แทนได้</p>
+        </form>
+      </div>
+      <div class="info-list" id="contactInfo"></div>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
+     ภาพกิจกรรม
+     ========================================================= -->
+<section class="page" data-page="gallery" data-title="ภาพกิจกรรม" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าวและกิจกรรม</span></nav>
+      <h1 data-edit="gallery.title">ภาพกิจกรรม</h1>
+      <p data-edit="gallery.intro">ภาพบรรยากาศกิจกรรมต่าง ๆ ของสภานักเรียน แตะที่รูปเพื่อดูภาพขนาดใหญ่</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container"><div class="gallery" id="galleryGrid"></div></div>
+  </section>
+</section>
+
+<!-- 404 -->
+<section class="page" data-page="notfound" data-title="ไม่พบหน้า" hidden>
+  <div class="container notfound">
+    <h1>404</h1>
+    <p style="font-size:22px;color:var(--navy);margin:10px 0 28px">ไม่พบหน้าที่คุณกำลังมองหา</p>
+    <a class="btn" href="#/">กลับหน้าแรก</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== ส่วนท้าย ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-name">สภานักเรียน</p>
+        <p class="foot-school">โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว<br>Princess Chulabhorn Science High School Sa Kaeo</p>
+        <div class="socials" id="footSocials"></div>
+      </div>
+      <div><h4>เกี่ยวกับเรา</h4><ul class="foot-links">
+        <li><a href="#/about">พันธกิจและเป้าหมาย</a></li><li><a href="#/leaders">คณะกรรมการ</a></li><li><a href="#/committees">ฝ่ายงาน</a></li><li><a href="#" id="footConstitution">ธรรมนูญสภานักเรียน</a></li>
+      </ul></div>
+      <div><h4>สำหรับนักเรียน</h4><ul class="foot-links">
+        <li><a href="#/news">ข่าวสภานักเรียน</a></li><li><a href="#/events">ปฏิทินกิจกรรม</a></li><li><a href="#/gallery">ภาพกิจกรรม</a></li><li><a href="#/resources">แหล่งข้อมูล</a></li><li><a href="#/apps">บริการออนไลน์</a></li>
+      </ul></div>
+      <div><h4>ติดต่อ</h4><div class="foot-contact" id="footContact"></div></div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-credit" id="footCredit"></p>
+      <p id="footCopy"></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ค้นหา -->
+<div class="search-modal" id="search" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="ค้นหาในเว็บไซต์">
+    <div class="search-bar">
+      <i data-icon="search" data-size="22"></i>
+      <label class="sr-only" for="searchInput">ค้นหาในเว็บไซต์</label>
+      <input id="searchInput" type="search" placeholder="ค้นหาข่าว กิจกรรม ฝ่ายงาน แหล่งข้อมูล…" autocomplete="off">
+      <button class="icon-btn" data-close aria-label="ปิดการค้นหา"><i data-icon="x" data-size="22"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ดูภาพ" hidden>
+  <span class="lb-count" id="lbCount"></span>
+  <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="ปิด"><i data-icon="x" data-size="24"></i></button>
+  <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="ภาพก่อนหน้า"><i data-icon="left" data-size="26"></i></button>
+  <figure><div id="lbFig"></div><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="ภาพถัดไป"><i data-icon="right" data-size="26"></i></button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="กลับขึ้นด้านบน"><i data-icon="up" data-size="22"></i></button>
+
+<script>
+/* =====================================================================
+   ข้อมูลเว็บไซต์ — แก้ไขเนื้อหาทั้งหมดได้ที่นี่
+   · url: '#'  = ยังไม่มีลิงก์ (จะแสดงป้าย "เร็ว ๆ นี้")
+   · วันที่ใช้รูปแบบ ค.ศ. 'YYYY-MM-DD' ระบบจะแสดงเป็น พ.ศ. ให้อัตโนมัติ
+   · image / photo: ใส่ชื่อไฟล์รูปหรือ URL ได้ ถ้าเว้นว่างจะใช้ภาพกราฟิกแทน
+   ===================================================================== */
+const SITE = {
+  shortName: 'สภานักเรียน จภ.สระแก้ว',
+  school: 'โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว',
+  academicYear: '2569',
+
+  /* โลโก้ ชื่อเว็บ และรูปหน้าแรก (เว้นว่าง = ใช้แบบเดิมในไฟล์) */
+  brandTitle: 'สภานักเรียน จภ.สระแก้ว',
+  brandSub: 'PCSHSSK Student Council',
+  logo: '',
+  heroImage: '',
+  missionImage: '',
+  text: {},      /* ข้อความบนหน้าเว็บที่แก้ผ่านโหมดแก้ไข */
+  gallery: [],   /* ภาพกิจกรรม: { image, caption, date } */
+
+  banner: {
+    text: 'ส่งไอเดียกิจกรรมภาคเรียนที่ 2/2569 ถึงสภานักเรียน — ทุกเสียงมีความหมาย!',
+    button: 'ส่งไอเดียเลย',
+    href: '#/contact/idea'
+  },
+
+  contact: {
+    email: 'studentcouncil@example.com',
+    room: 'ห้องสภานักเรียน',
+    hours: 'วันจันทร์–ศุกร์ ช่วงพักกลางวัน',
+    address: 'โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว จังหวัดสระแก้ว'
+  },
+
+  social: [
+    { name: 'Instagram', icon: 'instagram', url: '#' },
+    { name: 'Facebook',  icon: 'facebook',  url: '#' },
+    { name: 'TikTok',    icon: 'tiktok',    url: '#' },
+    { name: 'LINE OpenChat', icon: 'line',  url: '#' }
+  ],
+
+  links: { constitution: '#' },
+
+  credit: 'ขอขอบคุณฝ่ายสารสนเทศและเทคโนโลยี สภานักเรียน ที่ดูแลเว็บไซต์นี้',
+
+  /* คณะกรรมการ — 2 คนแรกจะแสดงเป็นประธานและรองประธาน */
+  leaders: [
+    { name: 'ชื่อ–นามสกุล', role: 'ประธานสภานักเรียน', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'รองประธานสภานักเรียน', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'เลขานุการ', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'เหรัญญิก', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายกิจกรรม', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายวิชาการ', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายหอพักและสวัสดิการ', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายประชาสัมพันธ์', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายสารสนเทศฯ', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายระเบียบวินัยฯ', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายจิตอาสาฯ', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'ผู้ช่วยเลขานุการ', grade: 'ชั้น ม.__', photo: '' }
+  ],
+  leaderQuote: 'เรารู้สึกเป็นเกียรติและภาคภูมิใจที่ได้เป็นตัวแทนของนักเรียนทุกคน ในโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว',
+  leaderMessage: 'ตลอดปีการศึกษานี้ เราตั้งใจจะเป็นสภานักเรียนที่ “ฟังมากกว่าพูด” ทุกข้อเสนอแนะที่ส่งมาจะถูกนำเข้าที่ประชุม และเราจะรายงานความคืบหน้ากลับมาให้ทุกคนรู้ เพราะโรงเรียนนี้เป็นของพวกเราทุกคน',
+
+  committees: [
+    { name: 'ฝ่ายบริหารและเลขานุการ', icon: 'clipboard', desc: 'หัวใจของการประสานงาน ดูแลการประชุม เอกสาร และการติดต่อกับครูที่ปรึกษาและฝ่ายบริหารโรงเรียน', tasks: ['จัดเตรียมวาระและบันทึกการประชุม', 'เผยแพร่สรุปผลการประชุม', 'ดูแลงบประมาณร่วมกับเหรัญญิก'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายกิจกรรม', icon: 'star', desc: 'วางแผนและจัดกิจกรรมสำคัญตลอดปี ตั้งแต่วันสำคัญทางศาสนาและชาติ ไปจนถึงกีฬาสีและงานส่งท้ายปี', tasks: ['กีฬาสีภายใน', 'กิจกรรมวันสำคัญ', 'งานส่งท้ายปีเก่า ต้อนรับปีใหม่'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายวิชาการ', icon: 'book', desc: 'สนับสนุนการเรียนของเพื่อน ๆ ผ่านโครงการพี่สอนน้อง คลังสรุปบทเรียน และกิจกรรมเตรียมสอบ', tasks: ['โครงการติวพี่สอนน้อง', 'คลังสรุปบทเรียนและข้อสอบเก่า', 'สนับสนุนการแข่งขันวิชาการและโครงงาน'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายหอพักและสวัสดิการ', icon: 'home', desc: 'ดูแลคุณภาพชีวิตในโรงเรียนประจำ เป็นตัวกลางรับฟังเรื่องหอพัก อาหาร และสิ่งอำนวยความสะดวก', tasks: ['รับเรื่องและติดตามปัญหาในหอพัก', 'สำรวจความพึงพอใจด้านอาหาร', 'กิจกรรมผ่อนคลายช่วงสอบ'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายประชาสัมพันธ์', icon: 'megaphone', desc: 'สื่อสารข่าวสารของสภานักเรียนให้ถึงทุกคน ทั้งประกาศตอนเช้า โซเชียลมีเดีย และบอร์ดประชาสัมพันธ์', tasks: ['ประกาศหน้าเสาธงตอนเช้า', 'ดูแลเพจและบัญชีโซเชียล', 'ออกแบบสื่อประชาสัมพันธ์'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายสารสนเทศและเทคโนโลยี', icon: 'code', desc: 'ดูแลเว็บไซต์ ระบบออนไลน์ และข้อมูลของสภานักเรียน ให้ใช้งานง่ายและปลอดภัย', tasks: ['ดูแลเว็บไซต์สภานักเรียน', 'พัฒนาเว็บแอปบริการนักเรียน', 'จัดระบบเลือกตั้งออนไลน์'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายระเบียบวินัยและความปลอดภัย', icon: 'shield', desc: 'ร่วมสร้างบรรยากาศที่ปลอดภัยและเคารพกัน ผ่านการรณรงค์และการทำงานร่วมกับคุณครู', tasks: ['รณรงค์ต่อต้านการกลั่นแกล้ง', 'ดูแลความเรียบร้อยในกิจกรรม', 'เสนอแนะการปรับปรุงระเบียบ'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายจิตอาสาและสิ่งแวดล้อม', icon: 'leaf', desc: 'ชวนกันทำสิ่งดี ๆ ให้โรงเรียนและชุมชน พร้อมขับเคลื่อนโรงเรียนสีเขียวที่ใส่ใจสิ่งแวดล้อม', tasks: ['กิจกรรมจิตอาสาในชุมชน', 'โครงการคัดแยกขยะ', 'ปลูกและดูแลพื้นที่สีเขียว'], lead: 'ชื่อ–นามสกุล' }
+  ],
+
+  /* หมวดหมู่ข่าว: ประกาศ / กิจกรรม / รายงานการประชุม  (link = ปุ่มเพิ่มเติมท้ายข่าว) */
+  news: [
+    { id: 'recruit-2-2569', date: '2026-11-20', category: 'ประกาศ', image: '',
+      title: 'เปิดรับสมัครทีมงานสภานักเรียน ภาคเรียนที่ 2/2569',
+      excerpt: 'อยากมีส่วนร่วมพัฒนาโรงเรียนของเรา? มาเป็นทีมงานสภานักเรียนกัน! เปิดรับนักเรียนทุกระดับชั้น ทุกฝ่ายงาน ไม่ต้องมีประสบการณ์',
+      body: ['สภานักเรียนเปิดรับสมัครทีมงานเพิ่มเติมสำหรับภาคเรียนที่ 2 ปีการศึกษา 2569 เพื่อร่วมกันวางแผนและขับเคลื่อนกิจกรรมต่าง ๆ ภายในโรงเรียน ไม่ว่าคุณจะถนัดงานออกแบบ งานเขียน งานเทคโนโลยี หรือชอบประสานงาน ก็มีที่ให้คุณได้แสดงศักยภาพ',
+             ['ฝ่ายกิจกรรม', 'ฝ่ายประชาสัมพันธ์', 'ฝ่ายสารสนเทศและเทคโนโลยี', 'ฝ่ายจิตอาสาและสิ่งแวดล้อม'],
+             'สมัครได้ผ่านหน้าติดต่อเรา (เลือกหัวข้อ “สมัครเป็นทีมงานสภานักเรียน”) หรือแวะมาคุยกับเราที่ห้องสภานักเรียนในช่วงพักกลางวัน'],
+      link: { label: 'สมัครเลย', href: '#/contact/join' } },
+    { id: 'meeting-3-2569', date: '2026-11-13', category: 'รายงานการประชุม', image: '',
+      title: 'สรุปการประชุมสภานักเรียน ครั้งที่ 3/2569',
+      excerpt: 'สรุปประเด็นสำคัญจากการประชุม ทั้งข้อเสนอเรื่องพื้นที่อ่านหนังสือช่วงสอบ การเตรียมงานกีฬาสี และกล่องรับความคิดเห็น',
+      body: ['การประชุมสภานักเรียนครั้งที่ 3 ประจำปีการศึกษา 2569 มีคณะกรรมการเข้าร่วมประชุมพร้อมครูที่ปรึกษา โดยมีประเด็นหลักดังนี้',
+             ['พิจารณาข้อเสนอเรื่องการขยายเวลาใช้พื้นที่อ่านหนังสือในช่วงสอบ', 'วางแผนเบื้องต้นสำหรับกีฬาสีภายใน', 'ทบทวนข้อเสนอแนะจากกล่องรับความคิดเห็นออนไลน์'],
+             'รายละเอียดฉบับเต็มสามารถขอดูได้ที่ห้องสภานักเรียน และจะแจ้งความคืบหน้าของแต่ละประเด็นในการประชุมครั้งถัดไป'] },
+    { id: 'sports-2569', date: '2026-11-06', category: 'กิจกรรม', image: '',
+      title: 'เตรียมพร้อมกีฬาสีภายใน ปีการศึกษา 2569',
+      excerpt: 'เปิดรับสมัครสตาฟ ผู้นำเชียร์ และทีมออกแบบสแตนด์ มาร่วมสร้างความทรงจำครั้งสำคัญของปีนี้ด้วยกัน',
+      body: ['กีฬาสีภายในกำลังจะกลับมาอีกครั้ง! ฝ่ายกิจกรรมเปิดรับสมัครเพื่อน ๆ ที่อยากร่วมเป็นส่วนหนึ่งของงาน ทั้งสตาฟประจำสนาม ผู้นำเชียร์ และทีมออกแบบสแตนด์',
+             'รายละเอียดการแบ่งสี ตารางการแข่งขัน และกติกาจะประกาศให้ทราบผ่านเว็บไซต์และโซเชียลมีเดียของสภานักเรียน'],
+      link: { label: 'ดูปฏิทินกิจกรรม', href: '#/events' } },
+    { id: 'idea-box', date: '2026-07-03', category: 'กิจกรรม', image: '',
+      title: 'เปิดตัวกล่องไอเดียออนไลน์ ส่งข้อเสนอแนะได้ตลอดเวลา',
+      excerpt: 'ไม่ต้องรอประชุม! ส่งไอเดียหรือข้อเสนอแนะถึงสภานักเรียนได้ทุกเมื่อ เลือกได้ว่าจะระบุตัวตนหรือไม่',
+      body: ['สภานักเรียนเปิดช่องทางรับความคิดเห็นแบบออนไลน์ เพื่อให้ทุกคนส่งไอเดียหรือข้อเสนอแนะได้ง่ายขึ้น โดยสามารถเลือกส่งแบบไม่ระบุตัวตนได้',
+             'ทุกข้อเสนอจะถูกรวบรวมและนำเข้าพิจารณาในที่ประชุมสภานักเรียน พร้อมแจ้งผลกลับผ่านช่องทางประชาสัมพันธ์'],
+      link: { label: 'ไปที่บริการออนไลน์', href: '#/apps' } },
+    { id: 'cabinet-2569', date: '2026-05-29', category: 'ประกาศ', image: '',
+      title: 'แนะนำคณะกรรมการสภานักเรียน ปีการศึกษา 2569',
+      excerpt: 'ทำความรู้จักทีมงานผู้ทำหน้าที่เป็นตัวแทนของนักเรียนทุกคนในปีการศึกษานี้',
+      body: ['ขอแนะนำคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569 ที่จะทำหน้าที่เป็นตัวแทนและเป็นกระบอกเสียงให้กับนักเรียนทุกคน',
+             'ดูรายชื่อและบทบาทของคณะกรรมการแต่ละคนได้ที่หน้า “ทำความรู้จักคณะกรรมการ”'],
+      link: { label: 'ดูรายชื่อคณะกรรมการ', href: '#/leaders' } },
+    { id: 'election-2569', date: '2026-03-06', category: 'ประกาศ', image: '',
+      title: 'ประกาศผลการเลือกตั้งประธานสภานักเรียน ปีการศึกษา 2569',
+      excerpt: 'ขอบคุณนักเรียนทุกคนที่ออกมาใช้สิทธิ์ ร่วมเป็นส่วนหนึ่งของประชาธิปไตยในโรงเรียนของเรา',
+      body: ['ขอบคุณนักเรียนทุกคนที่ออกมาใช้สิทธิ์เลือกตั้ง และขอบคุณผู้สมัครทุกทีมที่ร่วมนำเสนอนโยบายอย่างสร้างสรรค์',
+             'รายชื่อประธาน รองประธาน และคณะกรรมการชุดใหม่ ดูได้ที่หน้า “ทำความรู้จักคณะกรรมการ”'],
+      link: { label: 'ดูคณะกรรมการชุดใหม่', href: '#/leaders' } }
+  ],
+
+  /* กิจกรรม — end ใส่เมื่อเป็นกิจกรรมหลายวัน */
+  events: [
+    { date: '2026-12-04', title: 'กิจกรรมเนื่องในวันพ่อแห่งชาติ', time: '07:30–09:00 น.', place: 'ลานกิจกรรมหน้าเสาธง', desc: 'ร่วมแสดงความกตัญญูและรำลึกถึงพระคุณของพ่อ' },
+    { date: '2026-12-24', title: 'งานส่งท้ายปีเก่า ต้อนรับปีใหม่ 2570', time: '16:00–20:00 น.', place: 'หอประชุมโรงเรียน', desc: 'การแสดงจากนักเรียน กิจกรรมจับสลากแลกของขวัญ และซุ้มอาหาร' },
+    { date: '2027-01-08', title: 'กิจกรรมวันเด็กแห่งชาติ', time: '08:30–15:30 น.', place: 'ภายในโรงเรียน', desc: 'ฐานกิจกรรมวิทยาศาสตร์และเกมสนุก ๆ ที่พี่ ๆ สภานักเรียนเตรียมไว้' },
+    { date: '2027-01-21', end: '2027-01-22', title: 'กีฬาสีภายใน ปีการศึกษา 2569', time: 'ทั้งวัน', place: 'สนามกีฬาโรงเรียน', desc: 'การแข่งขันกีฬา ขบวนพาเหรด และการแสดงสแตนด์เชียร์' },
+    { date: '2027-02-12', title: 'Valentine’s Post — ส่งการ์ดถึงเพื่อน', time: 'ตลอดวัน', place: 'หน้าห้องสภานักเรียน', desc: 'เขียนการ์ดขอบคุณหรือให้กำลังใจเพื่อนและคุณครู แล้วให้ทีมงานไปส่งให้' },
+    { date: '2027-02-24', title: 'เลือกตั้งประธานสภานักเรียน ปีการศึกษา 2570', time: '08:00–16:00 น.', place: 'หน่วยเลือกตั้งภายในโรงเรียน', desc: 'ออกมาใช้สิทธิ์ เลือกผู้แทนที่ใช่สำหรับปีหน้า' },
+    { date: '2026-11-12', title: 'ประชุมสภานักเรียน ครั้งที่ 3/2569', time: '16:30–18:00 น.', place: 'ห้องสภานักเรียน', desc: 'ประชุมคณะกรรมการประจำเดือน' },
+    { date: '2026-08-18', end: '2026-08-21', title: 'สัปดาห์วิทยาศาสตร์แห่งชาติ', time: 'ทั้งวัน', place: 'อาคารเรียน', desc: 'นิทรรศการและการแข่งขันทักษะวิทยาศาสตร์' },
+    { date: '2026-06-11', title: 'พิธีไหว้ครู ปีการศึกษา 2569', time: '08:30–11:00 น.', place: 'หอประชุมโรงเรียน', desc: 'พิธีแสดงความเคารพและขอบคุณคุณครู' }
+  ],
+
+  /* แหล่งข้อมูล — type: PDF / Google Form / ลิงก์ */
+  resources: [
+    { id: 'study', title: 'การเรียน', icon: 'cap', desc: 'ตารางเรียน ปฏิทินการศึกษา และตารางสอบ', items: [
+      { title: 'ตารางเรียนรายห้อง', desc: 'ภาคเรียนที่ 2/2569', type: 'PDF', icon: 'calendar', url: '#' },
+      { title: 'ปฏิทินการศึกษา', desc: 'ปีการศึกษา 2569', type: 'PDF', icon: 'calendar', url: '#' },
+      { title: 'ตารางสอบกลางภาคและปลายภาค', desc: 'อัปเดตก่อนช่วงสอบ', type: 'PDF', icon: 'file', url: '#' }
+    ]},
+    { id: 'dorm', title: 'ชีวิตในหอพัก', icon: 'bed', desc: 'ข้อมูลสำหรับชีวิตในโรงเรียนประจำ', items: [
+      { title: 'ระเบียบหอพัก', desc: 'ฉบับปรับปรุงล่าสุด', type: 'PDF', icon: 'file', url: '#' },
+      { title: 'ตารางกิจวัตรประจำวัน', desc: 'เวลาตื่น เรียน กิจกรรม และพักผ่อน', type: 'PDF', icon: 'clock', url: '#' },
+      { title: 'เมนูอาหารประจำสัปดาห์', desc: 'อัปเดตทุกวันจันทร์', type: 'ลิงก์', icon: 'utensils', url: '#' }
+    ]},
+    { id: 'forms', title: 'ระเบียบและแบบฟอร์ม', icon: 'form', desc: 'แบบฟอร์มที่นักเรียนใช้บ่อย', items: [
+      { title: 'ระเบียบการแต่งกาย', desc: 'เครื่องแบบนักเรียนและชุดกิจกรรม', type: 'PDF', icon: 'file', url: '#' },
+      { title: 'แบบฟอร์มขอใช้สถานที่', desc: 'สำหรับจัดกิจกรรมของชุมนุมและห้องเรียน', type: 'Google Form', icon: 'form', url: '#' },
+      { title: 'แบบเสนอโครงการกิจกรรม', desc: 'เสนอโครงการให้สภานักเรียนพิจารณา', type: 'Google Form', icon: 'form', url: '#' }
+    ]},
+    { id: 'guides', title: 'คู่มือ', icon: 'book', desc: 'คู่มือสำหรับนักเรียนใหม่และพี่รหัส', items: [
+      { title: 'คู่มือนักเรียนใหม่', desc: 'ทุกอย่างที่ควรรู้ในปีแรก', type: 'PDF', icon: 'book', url: '#' },
+      { title: 'คู่มือพี่รหัส–น้องรหัส', desc: 'แนวทางการดูแลน้อง ๆ', type: 'PDF', icon: 'users', url: '#' },
+      { title: 'ธรรมนูญสภานักเรียน', desc: 'โครงสร้างและข้อบังคับของสภานักเรียน', type: 'PDF', icon: 'clipboard', url: '#' }
+    ]}
+  ],
+
+  apps: [
+    { title: 'จองห้องและสถานที่', icon: 'door', desc: 'จองห้องประชุม ห้องกิจกรรม และพื้นที่ต่าง ๆ ในโรงเรียนผ่านระบบออนไลน์', url: '#' },
+    { title: 'กล่องข้อเสนอแนะ', icon: 'message', desc: 'ส่งไอเดียหรือแจ้งปัญหาถึงสภานักเรียน เลือกส่งแบบไม่ระบุตัวตนได้', url: '#' },
+    { title: 'เรื่องประกาศตอนเช้า', icon: 'megaphone', desc: 'ย้อนดูเรื่องที่ประกาศหน้าเสาธงในแต่ละวัน เผื่อพลาดไป', url: '#' },
+    { title: 'ยืม–คืนอุปกรณ์', icon: 'box', desc: 'ยืมอุปกรณ์ของสภานักเรียน เช่น ลำโพง ไมโครโฟน และอุปกรณ์กีฬา', url: '#' },
+    { title: 'ของหาย ได้คืน', icon: 'search', desc: 'แจ้งของหาย หรือตามหาเจ้าของของที่เก็บได้', url: '#' },
+    { title: 'แบบสำรวจความคิดเห็น', icon: 'chart', desc: 'ร่วมโหวตและตอบแบบสำรวจ เพื่อให้สภานักเรียนตัดสินใจจากเสียงของทุกคน', url: '#' }
+  ]
+};
+
+/* =====================================================================
+   โค้ดด้านล่างนี้ไม่จำเป็นต้องแก้ไข
+   ===================================================================== */
+const ICONS = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.3-4.3"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  arrow:'<path d="M5 12h14M13 5l7 7-7 7"/>',
+  back:'<path d="M19 12H5M11 19l-7-7 7-7"/>',
+  up:'<path d="m18 15-6-6-6 6"/>',
+  left:'<path d="m15 18-6-6 6-6"/>',
+  right:'<path d="m9 18 6-6-6-6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  code:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+  clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>',
+  mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+  form:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+  external:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+  door:'<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01"/><path d="M13 4.56v16.16a1 1 0 0 1-1.24.97L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56Z"/>',
+  box:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>',
+  chart:'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',
+  cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  bed:'<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+  utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  instagram:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+  facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.3 4.6 5 4.9"/>',
+  line:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  pencil:'<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>'
+};
+const CAT = {
+  'ประกาศ': { icon: 'megaphone', tone: 'navy' },
+  'กิจกรรม': { icon: 'star', tone: 'orange' },
+  'รายงานการประชุม': { icon: 'clipboard', tone: 'slate' }
+};
+const TYPE_ICON = { 'PDF': 'file', 'Google Form': 'form', 'ลิงก์': 'link', 'รูปภาพ': 'image' };
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const cleanUrl = u => /^\s*(javascript|vbscript|data):/i.test(String(u || '')) ? '#' : String(u || '').trim();
+const hasLink = u => !!u && cleanUrl(u) !== '#';
+const isInternal = u => /^#\//.test(u);
+function linkAttrs(u) {
+  u = cleanUrl(u);
+  if (!hasLink(u)) return 'href="#" data-soon';
+  if (isInternal(u)) return `href="${esc(u)}"`;
+  return `href="${esc(u)}" target="_blank" rel="noopener"`;
+}
+const soonBadge = u => hasLink(u) ? '' : '<span class="soon">เร็ว ๆ นี้</span>';
+
+/* ---------- รูปภาพ ---------- */
+const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const LOCAL_IMAGES = {};   /* รูปที่เพิ่งอัปโหลด — แสดงจากเครื่องไปก่อนจนกว่า GitHub Pages จะอัปเดต */
+function imgAttrs(ref, alt = '') {
+  ref = String(ref || '').trim();
+  if (LOCAL_IMAGES[ref]) return `src="${LOCAL_IMAGES[ref]}" alt="${esc(alt)}"`;
+  if (/^\s*(javascript|vbscript):/i.test(ref) || (/^data:/i.test(ref) && !/^data:image\//i.test(ref))) return `src="${PIXEL}" alt=""`;
+  return `src="${esc(ref)}" alt="${esc(alt)}" loading="lazy"`;
+}
+/* GitHub Pages ใช้เวลาราว 1 นาทีหลังบันทึก ถ้ารูปใหม่ยังโหลดไม่ได้ ระบบจะลองใหม่อัตโนมัติ */
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const src = img.getAttribute('src') || '';
+  if (!/^uploads\//.test(src)) return;
+  const n = +(img.dataset.retry || 0);
+  if (n >= 8) return;
+  img.dataset.retry = n + 1;
+  setTimeout(() => { img.src = src.split('?')[0] + '?r=' + Date.now(); }, 15000);
+}, true);
+
+/* ---------- โหมดแก้ไข ---------- */
+let EDITING = false;
+const TEXT_DIRTY = new Set();
+const editChip = (sec, key, label = 'แก้ไข') => EDITING
+  ? `<button type="button" class="edit-chip" data-edit-open="${sec}" data-edit-key="${esc(key)}">${icon('pencil', 14)}${esc(label)}</button>` : '';
+
+/* ---------- dates (แสดงเป็น พ.ศ.) ---------- */
+function parseDate(iso) { const [y, m, d] = String(iso || '').split('-').map(Number); return new Date(y || 2000, (m || 1) - 1, d || 1); }
+const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const TH_MONTHS_LONG = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const TH_DAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+const be = d => d.getFullYear() + 543;
+const fmtLong = iso => { const d = parseDate(iso); return `${d.getDate()} ${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`; };
+const fmtShort = iso => { const d = parseDate(iso); return `${d.getDate()} ${TH_MONTHS[d.getMonth()]} ${be(d)}`; };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+const todayISO = () => { const d = today(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const newsSorted = () => [...SITE.news].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+/* ---------- เนื้อหาข่าว: ย่อหน้า / รายการ ---------- */
+function bodyBlocks(body) {
+  if (Array.isArray(body)) return body;
+  return String(body || '').replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {
+    const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
+    return lines.every(l => /^[-•*]/.test(l)) ? lines.map(l => l.replace(/^[-•*]\s*/, '')) : lines.join('\n');
+  });
+}
+const bodyToText = body => bodyBlocks(body).map(b => Array.isArray(b) ? b.map(x => '- ' + x).join('\n') : b).join('\n\n');
+
+/* ---------- navigation ---------- */
+function navItems() {
+  return [
+    { label: 'หน้าแรก', href: '#/', group: 'home' },
+    { label: 'เกี่ยวกับเรา', group: 'about', items: [
+      { label: 'พันธกิจและเป้าหมาย', href: '#/about' },
+      { label: 'ทำความรู้จักคณะกรรมการ', href: '#/leaders' },
+      { label: 'ธรรมนูญสภานักเรียน', href: (SITE.links || {}).constitution, ext: true }
+    ]},
+    { label: 'ข่าวและกิจกรรม', group: 'news', items: [
+      { label: 'ข่าวสภานักเรียน', href: '#/news' },
+      { label: 'ปฏิทินกิจกรรม', href: '#/events' },
+      { label: 'ภาพกิจกรรม', href: '#/gallery' }
+    ]},
+    { label: 'ฝ่ายงาน', href: '#/committees', group: 'committees' },
+    { label: 'แหล่งข้อมูล', group: 'resources', items: [
+      ...SITE.resources.map(g => ({ label: g.title, href: '#/resources/' + g.id })),
+      { label: 'ดูทั้งหมด', href: '#/resources' }
+    ]},
+    { label: 'บริการออนไลน์', href: '#/apps', group: 'apps' },
+    { label: 'ติดต่อเรา', href: '#/contact', group: 'contact' }
+  ];
+}
+const navLink = it => `<a ${linkAttrs(it.href)}>${esc(it.label)}${it.ext && hasLink(it.href) && !isInternal(it.href) ? icon('external', 14) : ''}</a>`;
+
+function renderNav() {
+  const nav = navItems();
+  $('#menu').innerHTML = nav.map((n, i) => n.items
+    ? `<li class="has-dd" data-group="${n.group}"><button class="top" aria-expanded="false" aria-controls="dd${i}">${esc(n.label)}${icon('chevron', 16)}</button>
+         <ul class="dropdown" id="dd${i}">${n.items.map(it => `<li>${navLink(it)}</li>`).join('')}</ul></li>`
+    : `<li data-group="${n.group}"><a class="top" href="${n.href}">${esc(n.label)}</a></li>`).join('');
+  $('#mobileMenu').innerHTML = nav.map(n => n.items
+    ? `<li data-group="${n.group}"><details><summary>${esc(n.label)}${icon('chevron', 18)}</summary><ul>${n.items.map(it => `<li>${navLink(it)}</li>`).join('')}</ul></details></li>`
+    : `<li data-group="${n.group}"><a href="${n.href}">${esc(n.label)}</a></li>`).join('');
+  $$('#menu .has-dd').forEach(li => li.addEventListener('mouseleave', () => { if (matchMedia('(hover:hover)').matches) closeDropdowns(); }));
+}
+function closeDropdowns() {
+  $$('.has-dd.open').forEach(li => { li.classList.remove('open'); $('.top', li).setAttribute('aria-expanded', 'false'); });
+}
+function setMobileNav(open) {
+  $('#mobileNav').hidden = !open;
+  const b = $('#burger');
+  b.setAttribute('aria-expanded', String(open));
+  b.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  b.innerHTML = icon(open ? 'x' : 'menu', 24);
+}
+function setActive(group) {
+  $$('#menu > li').forEach(li => $('.top', li).classList.toggle('active', li.dataset.group === group));
+  $$('#mobileMenu > li').forEach(li => { $('a, summary', li).classList.toggle('active', li.dataset.group === group); });
+}
+function fitNav() {
+  const header = $('.site-header'), nav = $('.nav'), menu = $('#menu');
+  header.classList.remove('collapsed');
+  if (getComputedStyle(menu).display === 'none') return;
+  const brandR = $('.brand').getBoundingClientRect().right;
+  const menuL = menu.getBoundingClientRect().left;
+  const overflow = nav.scrollWidth > nav.clientWidth + 1 || $('#searchBtn').getBoundingClientRect().right > nav.getBoundingClientRect().right + 1;
+  if (brandR + 8 > menuL || overflow) header.classList.add('collapsed');
+  else setMobileNav(false);
+}
+
+/* ---------- renderers ---------- */
+const chip = n => `<span class="chip">${icon((CAT[n.category] || CAT['ประกาศ']).icon, 14)}${esc(n.category)}</span>`;
+function cover(n, big) {
+  const c = CAT[n.category] || CAT['ประกาศ'];
+  const ch = big ? '' : chip(n);
+  if (n.image) return `<div class="cover has-img"><img ${imgAttrs(n.image)}>${ch}</div>`;
+  return `<div class="cover tone-${c.tone}">${icon(c.icon, 64)}${ch}</div>`;
+}
+function newsCard(n) {
+  const href = '#/news/' + encodeURIComponent(n.id);
+  return `<article class="card">${editChip('news', n.id)}${cover(n)}
+    <div class="card-body">
+      <p class="meta">${icon('calendar', 15)}<time datetime="${esc(n.date)}">${fmtLong(n.date)}</time></p>
+      <h3><a href="${href}">${esc(n.title)}</a></h3>
+      <p class="excerpt">${esc(n.excerpt)}</p>
+      <span class="spacer"></span>
+      <a class="btn" href="${href}" aria-label="อ่านต่อ: ${esc(n.title)}">อ่านต่อ ${icon('arrow', 16)}</a>
+    </div></article>`;
+}
+function gcalUrl(e) {
+  const end = parseDate(e.end || e.date); end.setDate(end.getDate() + 1);
+  const p = new URLSearchParams({
+    action: 'TEMPLATE', text: e.title, dates: `${ymd(parseDate(e.date))}/${ymd(end)}`,
+    details: [e.desc, e.time && e.time !== 'ทั้งวัน' ? 'เวลา ' + e.time : ''].filter(Boolean).join('\n'),
+    location: [e.place, SITE.school].filter(Boolean).join(', ')
+  });
+  return 'https://calendar.google.com/calendar/render?' + p.toString();
+}
+function eventRow(e, past) {
+  const s = parseDate(e.date), en = e.end ? parseDate(e.end) : null;
+  let day = String(s.getDate()), mon = `${TH_MONTHS[s.getMonth()]} ${String(be(s)).slice(2)}`;
+  if (en && en.getMonth() === s.getMonth()) day = `${s.getDate()}–${en.getDate()}`;
+  else if (en) mon = `${TH_MONTHS[s.getMonth()]}–${TH_MONTHS[en.getMonth()]}`;
+  const when = en ? `${fmtLong(e.date)} – ${fmtLong(e.end)}` : `วัน${TH_DAYS[s.getDay()]}ที่ ${fmtLong(e.date)}`;
+  return `<article class="event${past ? ' past' : ''}">${editChip('events', SITE.events.indexOf(e))}
+    <div class="date-block" aria-hidden="true"><span class="d"${day.length > 3 ? ' style="font-size:22px"' : ''}>${day}</span><span class="m">${mon}</span></div>
+    <div class="event-body">
+      <h3>${esc(e.title)}</h3>
+      <p class="event-meta"><span>${icon('calendar', 15)}${when}</span>${e.time ? `<span>${icon('clock', 15)}${esc(e.time)}</span>` : ''}${e.place ? `<span>${icon('pin', 15)}${esc(e.place)}</span>` : ''}</p>
+      ${e.desc ? `<p class="event-desc">${esc(e.desc)}</p>` : ''}
+    </div>
+    ${past ? '' : `<a class="event-cal" href="${gcalUrl(e)}" target="_blank" rel="noopener">${icon('calendar', 16)}เพิ่มลงปฏิทิน</a>`}
+  </article>`;
+}
+function splitEvents() {
+  const t = today();
+  const up = [], past = [];
+  SITE.events.forEach(e => (parseDate(e.end || e.date) >= t ? up : past).push(e));
+  up.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  past.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return { up, past };
+}
+const silhouette = big => `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="125" fill="${big ? '#f6dcc2' : '#dfe6f1'}"/><circle cx="50" cy="50" r="20" fill="${big ? '#e9b98d' : '#a9bcd6'}"/><path d="M12 125c0-25 17-42 38-42s38 17 38 42z" fill="${big ? '#e9b98d' : '#a9bcd6'}"/></svg>`;
+function person(p, big, idx) {
+  const photo = p.photo ? `<img ${imgAttrs(p.photo, p.name)}>` : silhouette(big);
+  const ch = editChip('leaders', idx);
+  return big
+    ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="info"><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="grade">${esc(p.grade)}</p></div></article>`
+    : `<article class="person">${ch}<div class="photo">${photo}</div><h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p><p class="grade">${esc(p.grade)}</p></article>`;
+}
+function galleryHTML(items, source, chips) {
+  return items.map((it, i) => `<figure class="g-item">
+      <button type="button" class="g-open" data-lightbox="${esc(source)}" data-index="${i}" aria-label="ดูภาพขนาดใหญ่${it.caption ? ': ' + esc(it.caption) : ''}"><img ${imgAttrs(it.image, it.caption || '')}></button>
+      ${it.caption || it.date ? `<figcaption>${esc(it.caption || '')}${it.date ? `<small>${fmtLong(it.date)}</small>` : ''}</figcaption>` : ''}
+      ${chips ? editChip('gallery', i) : ''}
+    </figure>`).join('');
+}
+
+/* โลโก้ ชื่อเว็บ ข้อความ และรูปหน้าแรก */
+let DEFAULT_LOGO = null;
+function applyBrand() {
+  const box = $('#brandLogo');
+  if (DEFAULT_LOGO === null) DEFAULT_LOGO = box.innerHTML;
+  box.innerHTML = SITE.logo ? `<img ${imgAttrs(SITE.logo, '')}>` : DEFAULT_LOGO;
+  $('#brandTitle').textContent = SITE.brandTitle || SITE.shortName;
+  $('#brandSub').textContent = SITE.brandSub || '';
+  $('.brand').setAttribute('aria-label', `${SITE.brandTitle || SITE.shortName} — หน้าแรก`);
+}
+const TEXT_DEFAULTS = {};
+function applyTexts() {
+  const t = SITE.text || {};
+  $$('[data-edit]').forEach(el => {
+    const k = el.dataset.edit;
+    if (!(k in TEXT_DEFAULTS)) TEXT_DEFAULTS[k] = el.innerHTML;
+    if (TEXT_DIRTY.has(k)) return;
+    if (typeof t[k] === 'string') el.textContent = t[k]; else el.innerHTML = TEXT_DEFAULTS[k];
+  });
+}
+const HOME_FIG = {};
+function applyHomeImages() {
+  [['heroImage', '.panorama-wrap', 'panorama'], ['missionImage', '.mission-figure', 'mission-img']].forEach(([k, sel, cls]) => {
+    const el = $(sel);
+    if (!(k in HOME_FIG)) HOME_FIG[k] = el.innerHTML;
+    el.innerHTML = (SITE[k] ? `<img class="${cls}" ${imgAttrs(SITE[k], '')}>` : HOME_FIG[k]) + editChip('settings', k, 'เปลี่ยนรูป');
+  });
+}
+
+function renderStatic() {
+  applyBrand();
+  applyTexts();
+  applyHomeImages();
+  const b = SITE.banner || {};
+  $('#bannerText').textContent = b.text || '';
+  const bb = $('#bannerBtn'); bb.textContent = b.button || ''; bb.hidden = !b.button;
+  bb.removeAttribute('data-soon'); bb.removeAttribute('target');
+  const bh = cleanUrl(b.href);
+  if (!hasLink(bh)) { bb.setAttribute('href', '#'); bb.setAttribute('data-soon', ''); }
+  else { bb.setAttribute('href', bh); if (!isInternal(bh)) { bb.target = '_blank'; bb.rel = 'noopener'; } }
+  $('.topbar').hidden = !b.text && !b.button;
+
+  // home
+  $('#homeNews').innerHTML = newsSorted().slice(0, 3).map(newsCard).join('') || '<p class="empty">ยังไม่มีข่าว</p>';
+  const { up } = splitEvents();
+  $('#homeEvents').innerHTML = up.length ? up.slice(0, 3).map(e => eventRow(e)).join('') : '<p class="empty">ยังไม่มีกิจกรรมที่กำลังจะมาถึง ติดตามประกาศได้เร็ว ๆ นี้</p>';
+  const [pres, vp] = SITE.leaders;
+  $('#homeQuote').textContent = SITE.leaderQuote || '';
+  $('#homeQuoteBy').innerHTML = pres ? `${esc(pres.name)}${vp ? ' และ ' + esc(vp.name) : ''}<small>${esc(pres.role)}${vp ? 'และ' + esc(vp.role) : ''} ปีการศึกษา ${esc(SITE.academicYear)}</small>` : '';
+
+  // leaders
+  $('#leadersSub').textContent = `คณะกรรมการสภานักเรียน ปีการศึกษา ${SITE.academicYear} ผู้ทำหน้าที่เป็นตัวแทนและกระบอกเสียงของนักเรียนทุกคน`;
+  $('#featuredLeaders').innerHTML = SITE.leaders.slice(0, 2).map((p, i) => person(p, true, i)).join('');
+  $('#people').innerHTML = SITE.leaders.slice(2).map((p, i) => person(p, false, i + 2)).join('');
+  $('#leaderMsg').innerHTML = SITE.leaderMessage ? `<span class="qmark" aria-hidden="true" style="font-size:90px;height:36px">“</span><p>${esc(SITE.leaderMessage)}</p>${pres ? `<p class="by">— ${esc(pres.name)}, ${esc(pres.role)}</p>` : ''}` : '';
+  $('#leaderMsg').hidden = !SITE.leaderMessage;
+
+  // news filters
+  const cats = ['ทั้งหมด', ...new Set(SITE.news.map(n => n.category))];
+  $('#newsFilters').innerHTML = cats.map((c, i) => `<button class="filter" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  renderNewsList('ทั้งหมด');
+  renderEventList('upcoming');
+
+  // committees
+  $('#committeeList').innerHTML = SITE.committees.map((c, i) => `<article class="committee">${editChip('committees', i)}
+      <div class="committee-head"><div class="c-icon">${icon(c.icon, 26)}</div><h3>${esc(c.name)}</h3></div>
+      <p>${esc(c.desc)}</p>
+      <ul class="ticks">${(c.tasks || []).map(t => `<li>${icon('check', 18)}<span>${esc(t)}</span></li>`).join('')}</ul>
+      ${c.lead ? `<p class="c-lead">หัวหน้าฝ่าย: ${esc(c.lead)}</p>` : ''}
+    </article>`).join('');
+
+  // resources
+  $('#resourceGroups').innerHTML = SITE.resources.map((g, gi) => `<section class="res-group" id="res-${esc(g.id)}">
+      <div class="res-head">${editChip('resources', gi)}<div class="c-icon">${icon(g.icon, 26)}</div><div><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></div></div>
+      <div class="res-list">${(g.items || []).map(it => `<a class="res-item" ${linkAttrs(it.url)}>
+          <span class="res-ic">${icon(it.icon || TYPE_ICON[it.type] || 'file', 22)}</span>
+          <span class="res-text"><strong>${esc(it.title)}</strong><small>${esc(it.desc)}</small></span>
+          ${hasLink(it.url) ? `<span class="tag">${esc(it.type)}</span>` : soonBadge(it.url)}
+        </a>`).join('')}</div>
+    </section>`).join('');
+
+  // apps
+  $('#appList').innerHTML = SITE.apps.map((a, i) => `<article class="app">${soonBadge(a.url)}${editChip('apps', i)}
+      <div class="a-icon">${icon(a.icon, 28)}</div>
+      <h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p>
+      <a class="btn" ${linkAttrs(a.url)}>เปิดใช้งาน ${icon('arrow', 16)}</a>
+    </article>`).join('');
+
+  // gallery
+  const gal = SITE.gallery || [];
+  $('#galleryGrid').innerHTML = gal.length ? galleryHTML(gal, 'gallery', true) : '<p class="empty">ยังไม่มีรูปภาพ ติดตามภาพบรรยากาศกิจกรรมได้เร็ว ๆ นี้</p>';
+
+  // contact & footer
+  const c = SITE.contact || {};
+  const socials = (SITE.social || []).map(s => `<a class="social" ${linkAttrs(s.url)} aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon, 20)}</a>`).join('');
+  $('#contactInfo').innerHTML = `
+    <div class="info"><div class="ii">${icon('mail', 22)}</div><div><h3>อีเมล</h3><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></div>
+    <div class="info"><div class="ii">${icon('pin', 22)}</div><div><h3>${esc(c.room)}</h3><p>${esc(c.address)}</p></div></div>
+    <div class="info"><div class="ii">${icon('clock', 22)}</div><div><h3>เวลาที่พบเราได้</h3><p>${esc(c.hours)}</p></div></div>
+    <div class="info"><div class="ii">${icon('users', 22)}</div><div><h3>ติดตามเรา</h3><div class="socials">${socials}</div></div></div>`;
+  $('#footSocials').innerHTML = socials;
+  $('#footContact').innerHTML = `<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p><p style="margin-top:8px">${esc(c.room)}<br>${esc(c.hours)}</p>`;
+  $('#footCredit').textContent = SITE.credit || '';
+  $('#footCopy').textContent = `© ${new Date().getFullYear() + 543} สภานักเรียน ${SITE.school} · สงวนลิขสิทธิ์`;
+  ['#constitutionBtn', '#footConstitution'].forEach(sel => {
+    const a = $(sel), u = cleanUrl((SITE.links || {}).constitution);
+    a.removeAttribute('data-soon'); a.removeAttribute('target');
+    if (hasLink(u)) { a.href = u; if (!isInternal(u)) { a.target = '_blank'; a.rel = 'noopener'; } } else { a.href = '#'; a.setAttribute('data-soon', ''); }
+  });
+}
+
+function renderNewsList(cat) {
+  const list = newsSorted().filter(n => cat === 'ทั้งหมด' || n.category === cat);
+  $('#newsList').innerHTML = list.length ? list.map(newsCard).join('') : '<p class="empty">ยังไม่มีข่าวในหมวดนี้</p>';
+  $$('#newsFilters .filter').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+}
+function renderEventList(when) {
+  const { up, past } = splitEvents();
+  const list = when === 'past' ? past : up;
+  $('#eventList').innerHTML = list.length ? list.map(e => eventRow(e, when === 'past')).join('') : `<p class="empty">${when === 'past' ? 'ยังไม่มีกิจกรรมที่ผ่านมา' : 'ยังไม่มีกิจกรรมที่กำลังจะมาถึง'}</p>`;
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.when === when)));
+}
+function renderArticle(id) {
+  const n = SITE.news.find(x => x.id === decodeURIComponent(id || ''));
+  if (!n) return false;
+  $('#articleTitle').textContent = n.title;
+  $('#articleMeta').innerHTML = `${icon('calendar', 16)}<time datetime="${esc(n.date)}">${fmtLong(n.date)}</time><span aria-hidden="true">·</span>${esc(n.category)}`;
+  const body = bodyBlocks(n.body).map(b => Array.isArray(b) ? `<ul>${b.map(li => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(b).replace(/\n/g, '<br>')}</p>`).join('');
+  const gal = (n.gallery || []).length ? `<div class="gallery article-gallery">${galleryHTML(n.gallery.map(image => ({ image })), 'news:' + n.id)}</div>` : '';
+  const link = n.link && n.link.label ? `<a class="btn btn-orange" ${linkAttrs(n.link.href)}>${esc(n.link.label)} ${icon('arrow', 16)}</a>` : '';
+  $('#article').innerHTML = `${editChip('news', n.id, 'แก้ไขข่าวนี้')}${cover(n, true)}<div class="article-body">${body}</div>${gal}
+    <div class="article-actions">${link}
+      <button class="btn btn-ghost" id="shareBtn">${icon('share', 16)} แชร์ข่าวนี้</button>
+      <a class="btn btn-ghost" href="#/news">${icon('back', 16)} กลับไปหน้าข่าว</a>
+    </div>`;
+  $('#moreNews').innerHTML = newsSorted().filter(x => x.id !== n.id).slice(0, 3).map(newsCard).join('');
+  return n.title;
+}
+function presetContact(param) {
+  const sel = $('#cf-topic');
+  if (param && [...sel.options].some(o => o.value === param)) sel.value = param;
+}
+
+/* ---------- lightbox ---------- */
+const LB = { items: [], i: 0, last: null };
+function lightboxItems(source) {
+  if (source === 'gallery') return SITE.gallery || [];
+  const n = SITE.news.find(x => 'news:' + x.id === source);
+  return n ? (n.gallery || []).map(image => ({ image })) : [];
+}
+function openLightbox(source, i) {
+  LB.items = lightboxItems(source); if (!LB.items.length) return;
+  LB.i = Math.max(0, Math.min(i || 0, LB.items.length - 1)); LB.last = document.activeElement;
+  $('#lightbox').hidden = false; document.body.style.overflow = 'hidden';
+  showLightbox(); $('#lightbox [data-lb="close"]').focus();
+}
+function showLightbox() {
+  const it = LB.items[LB.i];
+  $('#lbFig').innerHTML = `<img ${imgAttrs(it.image, it.caption || '')}>`;
+  $('#lbCap').textContent = it.caption || '';
+  $('#lbCount').textContent = LB.items.length > 1 ? `${LB.i + 1} / ${LB.items.length}` : '';
+  $$('#lightbox .lb-prev, #lightbox .lb-next').forEach(b => { b.hidden = LB.items.length < 2; });
+}
+function stepLightbox(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length; showLightbox(); }
+function closeLightbox() { $('#lightbox').hidden = true; document.body.style.overflow = ''; if (LB.last) LB.last.focus({ preventScroll: true }); }
+
+/* ---------- router ---------- */
+const GROUP = { home: 'home', about: 'about', leaders: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', committees: 'committees', resources: 'resources', apps: 'apps', contact: 'contact' };
+function currentRoute() {
+  const h = location.hash.startsWith('#/') ? location.hash : '#/';
+  const [p = '', param] = h.replace(/^#\/?/, '').split('/');
+  return { page: p === 'news' && param ? 'article' : (p || 'home'), param };
+}
+function route() {
+  const h = location.hash;
+  if (h && !h.startsWith('#/')) return;
+  let { page, param } = currentRoute(), title;
+  if (page === 'article') { title = renderArticle(param); if (!title) page = 'notfound'; }
+  if (!$(`.page[data-page="${page}"]`)) page = 'notfound';
+  $$('.page').forEach(el => { el.hidden = el.dataset.page !== page; });
+  if (page === 'contact') presetContact(param);
+  setActive(GROUP[page]);
+  closeDropdowns(); setMobileNav(false);
+  title = title || $(`.page[data-page="${page}"]`).dataset.title;
+  document.title = page === 'home' ? `${SITE.brandTitle || SITE.shortName} | PCSHSSK Student Council` : `${title} | ${SITE.brandTitle || SITE.shortName}`;
+  const target = page === 'resources' && param ? document.getElementById('res-' + param) : null;
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  else window.scrollTo(0, 0);
+  $('#main').focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('pagechange', { detail: { page, param } }));
+}
+/* วาดทุกส่วนใหม่หลังข้อมูลเปลี่ยน (ไม่เลื่อนหน้าจอ) */
+function refresh() {
+  renderNav(); renderStatic(); buildIndex();
+  const { page, param } = currentRoute();
+  if (page === 'article' && !renderArticle(param)) { location.hash = '#/news'; return; }
+  setActive(GROUP[page]);
+  fitNav();
+}
+
+/* ---------- search ---------- */
+let INDEX = [];
+function buildIndex() {
+  const pages = [
+    ['หน้าแรก', 'ยินดีต้อนรับ สภานักเรียน', '#/'],
+    ['พันธกิจและเป้าหมาย', 'วิสัยทัศน์ พันธกิจ ค่านิยม บทบาทหน้าที่ ประชาธิปไตย', '#/about'],
+    ['ทำความรู้จักคณะกรรมการ', 'ประธาน รองประธาน เลขานุการ เหรัญญิก', '#/leaders'],
+    ['ข่าวสภานักเรียน', 'ประกาศ ข่าว รายงานการประชุม', '#/news'],
+    ['ปฏิทินกิจกรรม', 'กิจกรรม วันสำคัญ ตาราง', '#/events'],
+    ['ภาพกิจกรรม', 'รูปภาพ แกลเลอรี บรรยากาศ', '#/gallery'],
+    ['ฝ่ายงาน', 'ฝ่ายต่าง ๆ ในสภานักเรียน สมัครทีมงาน', '#/committees'],
+    ['แหล่งข้อมูลโรงเรียน', 'ตาราง ระเบียบ แบบฟอร์ม คู่มือ', '#/resources'],
+    ['บริการออนไลน์', 'เว็บแอป จองห้อง ข้อเสนอแนะ', '#/apps'],
+    ['ติดต่อเรา', 'อีเมล ห้องสภานักเรียน โซเชียล ส่งข้อความ', '#/contact']
+  ].map(([t, d, h]) => ({ t, d, h, type: 'หน้า' }));
+  INDEX = [
+    ...pages,
+    ...SITE.news.map(n => ({ t: n.title, d: `${fmtShort(n.date)} · ${n.excerpt}`, h: '#/news/' + n.id, type: 'ข่าว' })),
+    ...SITE.events.map(e => ({ t: e.title, d: `${fmtShort(e.date)} · ${e.place || ''} ${e.desc || ''}`, h: '#/events', type: 'กิจกรรม' })),
+    ...(SITE.gallery || []).filter(g => g.caption).map(g => ({ t: g.caption, d: g.date ? fmtShort(g.date) : 'ภาพกิจกรรม', h: '#/gallery', type: 'รูปภาพ' })),
+    ...SITE.committees.map(c => ({ t: c.name, d: c.desc + ' ' + (c.tasks || []).join(' '), h: '#/committees', type: 'ฝ่ายงาน' })),
+    ...SITE.resources.flatMap(g => (g.items || []).map(it => ({ t: it.title, d: `${g.title} · ${it.desc}`, h: hasLink(it.url) ? cleanUrl(it.url) : '#/resources/' + g.id, type: 'แหล่งข้อมูล' }))),
+    ...SITE.apps.map(a => ({ t: a.title, d: a.desc, h: hasLink(a.url) ? cleanUrl(a.url) : '#/apps', type: 'บริการ' }))
+  ];
+}
+const mark = (s, q) => { const e = esc(s); if (!q) return e; const qe = esc(q); const i = e.toLowerCase().indexOf(qe.toLowerCase()); return i < 0 ? e : e.slice(0, i) + '<mark>' + e.slice(i, i + qe.length) + '</mark>' + e.slice(i + qe.length); };
+function runSearch(q) {
+  q = q.trim();
+  const box = $('#searchResults');
+  if (!q) {
+    box.innerHTML = `<div class="search-hint">ลองค้นหา:<br>${['กีฬาสี', 'หอพัก', 'เลือกตั้ง', 'ตารางเรียน', 'จองห้อง'].map(s => `<button type="button" data-q="${s}">${s}</button>`).join('')}</div>`;
+    return;
+  }
+  const ql = q.toLowerCase();
+  const res = INDEX.filter(r => (r.t + ' ' + r.d).toLowerCase().includes(ql))
+    .sort((a, b) => (b.t.toLowerCase().includes(ql) - a.t.toLowerCase().includes(ql)));
+  box.innerHTML = res.length
+    ? res.slice(0, 12).map(r => `<a class="result" ${isInternal(r.h) ? `href="${esc(r.h)}"` : `href="${esc(r.h)}" target="_blank" rel="noopener"`}><span class="rt"><span class="rtype">${r.type}</span>${mark(r.t, q)}</span><span class="rd">${mark(r.d, q)}</span></a>`).join('')
+    : `<div class="search-hint">ไม่พบผลลัพธ์สำหรับ “${esc(q)}”</div>`;
+}
+let lastFocus = null;
+function openSearch() {
+  lastFocus = document.activeElement;
+  $('#search').hidden = false; document.body.style.overflow = 'hidden';
+  const i = $('#searchInput'); i.value = ''; runSearch(''); setTimeout(() => i.focus(), 20);
+}
+function closeSearch() {
+  $('#search').hidden = true; document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
+
+/* ---------- events ---------- */
+function bind() {
+  document.addEventListener('click', e => {
+    const ddBtn = e.target.closest('.has-dd > .top');
+    if (ddBtn) {
+      const li = ddBtn.parentElement, open = !li.classList.contains('open');
+      closeDropdowns(); li.classList.toggle('open', open); ddBtn.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    if (!e.target.closest('.has-dd')) closeDropdowns();
+    const soon = e.target.closest('a[data-soon]');
+    if (soon) { e.preventDefault(); toast('ลิงก์นี้จะเปิดให้ใช้งานเร็ว ๆ นี้'); return; }
+    if (e.target.closest('#search [data-close]')) { closeSearch(); return; }
+    const hint = e.target.closest('[data-q]');
+    if (hint) { $('#searchInput').value = hint.dataset.q; runSearch(hint.dataset.q); $('#searchInput').focus(); return; }
+    const res = e.target.closest('.result');
+    if (res && isInternal(res.getAttribute('href'))) { closeSearch(); lastFocus = null; }
+    const lbOpen = e.target.closest('[data-lightbox]');
+    if (lbOpen) { openLightbox(lbOpen.dataset.lightbox, +lbOpen.dataset.index); return; }
+    const lbBtn = e.target.closest('[data-lb]');
+    if (lbBtn) { const a = lbBtn.dataset.lb; if (a === 'close') closeLightbox(); else stepLightbox(a === 'next' ? 1 : -1); return; }
+    if (e.target.id === 'lightbox') { closeLightbox(); return; }
+    const filt = e.target.closest('.filter');
+    if (filt) renderNewsList(filt.dataset.cat);
+    const tab = e.target.closest('.tab');
+    if (tab) renderEventList(tab.dataset.when);
+    if (e.target.closest('#shareBtn')) share();
+  });
+  $('#burger').addEventListener('click', () => setMobileNav($('#mobileNav').hidden));
+  $('#searchBtn').addEventListener('click', openSearch);
+  $('#searchInput').addEventListener('input', e => runSearch(e.target.value));
+  $('#searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') { const f = $('.result'); if (f) f.click(); } });
+  $('#skipLink').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
+  document.addEventListener('keydown', e => {
+    const ae = document.activeElement;
+    const typing = ae && (/input|textarea|select/i.test(ae.tagName) || ae.isContentEditable);
+    if (!$('#lightbox').hidden) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      return;
+    }
+    if (e.key === 'Escape') { if (!$('#search').hidden) closeSearch(); closeDropdowns(); setMobileNav(false); }
+    if (e.key === '/' && !typing && $('#search').hidden) { e.preventDefault(); openSearch(); }
+    if (e.key === 'Tab' && !$('#search').hidden) {
+      const f = $$('#search input, #search button, #search a'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('scroll', () => $('#toTop').classList.toggle('show', scrollY > 700), { passive: true });
+  $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const bad = [...f.querySelectorAll('[required]')].find(el => !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+    if (bad) { bad.focus(); toast(bad.type === 'email' && bad.value ? 'รูปแบบอีเมลไม่ถูกต้อง' : 'กรุณากรอกข้อมูลให้ครบ'); return; }
+    const d = Object.fromEntries(new FormData(f));
+    const topic = f.topic.options[f.topic.selectedIndex].text;
+    const body = `ชื่อ: ${d.name}\nชั้น/ห้อง: ${d.cls || '-'}\nอีเมลติดต่อกลับ: ${d.email}\n\n${d.msg}`;
+    location.href = `mailto:${(SITE.contact || {}).email}?subject=${encodeURIComponent('[เว็บไซต์สภานักเรียน] ' + topic)}&body=${encodeURIComponent(body)}`;
+    toast('กำลังเปิดแอปอีเมล… ขอบคุณที่ส่งข้อความถึงเรา!');
+  });
+}
+async function share() {
+  const data = { title: document.title, url: location.href };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(location.href); toast('คัดลอกลิงก์แล้ว');
+  } catch (err) { if (err && err.name !== 'AbortError') toast('คัดลอกลิงก์ไม่สำเร็จ'); }
+}
+
+/* ---------- init ---------- */
+renderNav();
+renderStatic();
+$$('i[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, +el.dataset.size || 20); });
+setMobileNav(false);
+buildIndex();
+bind();
+window.addEventListener('hashchange', route);
+route();
+fitNav();
+let fitRaf; window.addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitNav); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+</script>
+<script>
+/* =====================================================================
+   ระบบแก้ไขเว็บไซต์บน GitHub Pages  (ไม่ต้องใช้ Firebase)
+   ---------------------------------------------------------------------
+   · เนื้อหาเก็บในไฟล์ content.json และรูปเก็บในโฟลเดอร์ uploads/ ของ repo เดียวกับเว็บ
+   · กด "บันทึก" = ระบบสร้าง commit ใน repo ให้ผ่าน GitHub API แล้ว GitHub Pages
+     จะอัปเดตเว็บจริงภายในประมาณ 1 นาที (ย้อนดู/กู้คืนได้จากประวัติ commit)
+   · ใช้ GitHub fine-grained token (สิทธิ์ Contents: Read and write เฉพาะ repo นี้)
+     โทเคนถูกเข้ารหัสด้วยรหัสผ่านผู้ดูแล (PBKDF2 + AES-GCM) แล้วเก็บในไฟล์ cms-auth.json
+     รหัสผ่านไม่ได้ถูกเก็บไว้ที่ใด และไม่มีใครถอดรหัสโทเคนได้ถ้าไม่รู้รหัสผ่าน
+   · ตั้งค่าครั้งแรก: เปิดเว็บบน GitHub Pages แล้วกด "แก้ไขเว็บไซต์" ท้ายหน้า
+   · ลืมรหัสผ่าน: ลบไฟล์ cms-auth.json ใน repo แล้วตั้งค่าใหม่
+   ===================================================================== */
+const CMS = {
+  contentFile: 'content.json',
+  authFile: 'cms-auth.json',
+  uploadDir: 'uploads/',
+  iterations: 600000,
+  defaultUser: 'pcshssk67'
+};
+
+(() => {
+'use strict';
+const CACHE_KEY = 'pcshssk-site-cache-v2';
+const SESSION_KEY = 'pcshssk-gh-session';
+const AUTH_CACHE = 'pcshssk-auth-cache';
+const code = c => Object.assign(new Error(c), { code: c });
+const enc = new TextEncoder(), dec = new TextDecoder();
+
+/* ---------- base64 ---------- */
+function bytesToB64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+const b64ToBytes = str => Uint8Array.from(atob(str), ch => ch.charCodeAt(0));
+
+/* ---------- GitHub API ---------- */
+const segs = p => String(p).split('/').map(encodeURIComponent).join('/');
+const normDir = d => String(d || '').trim().replace(/^\/+|\/+$/g, '');
+function makeGH(s) {
+  const base = `https://api.github.com/repos/${encodeURIComponent(s.owner)}/${encodeURIComponent(s.repo)}`;
+  const repoPath = p => (normDir(s.dir) ? normDir(s.dir) + '/' : '') + p;
+  async function api(path, opts = {}) {
+    let res;
+    try {
+      res = await fetch(base + path, {
+        method: opts.method || 'GET', cache: 'no-store',
+        headers: Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + s.token, 'X-GitHub-Api-Version': '2022-11-28' },
+          opts.body ? { 'Content-Type': 'application/json' } : {}, opts.headers || {}),
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
+    } catch (e) { throw code('network'); }
+    if (!res.ok) { const e = code('github-' + res.status); e.status = res.status; try { e.detail = (await res.json()).message; } catch (x) { /* ignore */ } throw e; }
+    if (opts.raw) return res.text();
+    return res.status === 204 ? null : res.json();
+  }
+  const refPath = b => `/git/refs/heads/${segs(b)}`;
+  return {
+    verify: () => api('').then(r => { if (r.permissions && r.permissions.push === false) { const e = code('github-403'); e.status = 403; throw e; } return r; }),
+    async branchExists(b) { try { await api(`/git/ref/heads/${segs(b)}`); return true; } catch (e) { if (e.status === 404 || e.status === 409) return false; throw e; } },
+    async readText(p) {
+      try { return await api(`/contents/${segs(repoPath(p))}?ref=${encodeURIComponent(s.branch)}`, { raw: true, headers: { 'Accept': 'application/vnd.github.raw+json' } }); }
+      catch (e) { if (e.status === 404) return null; throw e; }
+    },
+    /* files: [{path, text}] | [{path, base64}] | [{path, delete:true}] — ทั้งหมดรวมเป็น commit เดียว */
+    async commit(message, files) {
+      for (let attempt = 0; ; attempt++) {
+        const ref = await api(`/git/ref/heads/${segs(s.branch)}`);
+        const head = ref.object.sha;
+        const c = await api(`/git/commits/${head}`);
+        const tree = [];
+        for (const f of files) {
+          const path = repoPath(f.path);
+          if (f.delete) tree.push({ path, mode: '100644', type: 'blob', sha: null });
+          else if (f.base64 != null) { const b = await api('/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } }); tree.push({ path, mode: '100644', type: 'blob', sha: b.sha }); }
+          else tree.push({ path, mode: '100644', type: 'blob', content: f.text });
+        }
+        let t;
+        try { t = await api('/git/trees', { method: 'POST', body: { base_tree: c.tree.sha, tree } }); }
+        catch (e) {
+          if (e.status !== 422 || !tree.some(x => x.sha === null)) throw e;
+          t = await api('/git/trees', { method: 'POST', body: { base_tree: c.tree.sha, tree: tree.filter(x => x.sha !== null) } });
+        }
+        const nc = await api('/git/commits', { method: 'POST', body: { message, tree: t.sha, parents: [head] } });
+        try { await api(refPath(s.branch), { method: 'PATCH', body: { sha: nc.sha } }); return nc.sha; }
+        catch (e) { if ((e.status === 422 || e.status === 409) && attempt < 2) continue; throw e; }
+      }
+    }
+  };
+}
+
+/* ---------- เข้ารหัสโทเคนด้วยรหัสผ่าน ---------- */
+async function deriveKey(password, salt, iter) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function sealAuth(user, password, s) {
+  user = user.trim().toLowerCase();
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(password, salt, CMS.iterations);
+  const payload = { token: s.token, owner: s.owner, repo: s.repo, branch: s.branch, dir: normDir(s.dir) };
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(user) }, key, enc.encode(JSON.stringify(payload))));
+  return { v: 1, note: 'โทเคน GitHub ที่เข้ารหัสด้วยรหัสผ่านผู้ดูแล — อย่าแก้ไขไฟล์นี้', user, kdf: 'PBKDF2-SHA256', iter: CMS.iterations, salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(ct), at: Date.now() };
+}
+async function openAuth(auth, user, password) {
+  user = user.trim().toLowerCase();
+  const key = await deriveKey(password, b64ToBytes(auth.salt), auth.iter || CMS.iterations);
+  if (user !== auth.user) throw code('bad-login');
+  try {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(auth.iv), additionalData: enc.encode(auth.user) }, key, b64ToBytes(auth.data));
+    return JSON.parse(dec.decode(pt));
+  } catch (e) { throw code('bad-login'); }
+}
+async function loadAuth() {
+  let remote = null, local = null;
+  try { const r = await fetch(CMS.authFile + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) remote = await r.json(); } catch (e) { /* ignore */ }
+  try { local = JSON.parse(localStorage.getItem(AUTH_CACHE) || 'null'); } catch (e) { /* ignore */ }
+  if (remote && local && (local.at || 0) > (remote.at || 0)) return local;   // ไฟล์บน Pages อาจยังไม่อัปเดต
+  return remote || local;
+}
+function guessRepo() {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if (!m) return { owner: '', repo: '' };
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return { owner: m[1], repo: seg && !/\.html?$/i.test(seg) ? seg : `${m[1]}.github.io` };
+}
+
+/* ---------- helpers ---------- */
+const clone = o => JSON.parse(JSON.stringify(o));
+function getPath(o, p) { return p.split('.').reduce((c, k) => c == null ? undefined : c[k], o); }
+function setPath(o, p, v) {
+  const ks = p.split('.'); let c = o;
+  ks.slice(0, -1).forEach((k, i) => { if (c[k] == null || typeof c[k] !== 'object') c[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; c = c[k]; });
+  c[ks[ks.length - 1]] = v;
+}
+function collectRefs(o) { const s = new Set(); JSON.stringify(o, (k, v) => { if (typeof v === 'string' && v.startsWith(CMS.uploadDir)) s.add(v); return v; }); return s; }
+function errMsg(e) {
+  const c = String((e && (e.code || e.message)) || e || ''), st = e && e.status;
+  if (/bad-login/.test(c)) return 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+  if (/insecure/.test(c)) return 'ต้องเปิดเว็บผ่าน https:// (เช่น GitHub Pages) จึงจะเข้าสู่ระบบได้';
+  if (/missing/.test(c)) return 'กรุณากรอกข้อมูลให้ครบทุกช่อง';
+  if (/weak-password/.test(c)) return 'รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร';
+  if (/mismatch/.test(c)) return 'รหัสผ่านทั้งสองช่องไม่ตรงกัน';
+  if (st === 401) return 'โทเคน GitHub ไม่ถูกต้อง หมดอายุ หรือถูกยกเลิกแล้ว';
+  if (st === 403) return /rate limit/i.test((e && e.detail) || '') ? 'เรียกใช้ GitHub บ่อยเกินไป กรุณารอสักครู่' : 'โทเคนไม่มีสิทธิ์เขียนไฟล์ใน repo นี้ (ต้องให้สิทธิ์ Contents: Read and write)';
+  if (st === 404) return 'ไม่พบ repository หรือ branch นี้ หรือโทเคนไม่ได้รับสิทธิ์เข้าถึง repo นี้';
+  if (st === 409 || st === 422) return 'ข้อมูลบน GitHub เพิ่งเปลี่ยน กรุณากดบันทึกอีกครั้ง';
+  if (/content-too-large/.test(c)) return 'ข้อมูลเว็บไซต์ใหญ่เกินไป ลองลบข่าวเก่าบางส่วน';
+  if (/image-too-large/.test(c)) return 'รูปนี้ใหญ่เกินไป ลองใช้รูปที่เล็กลง';
+  if (/image-decode/.test(c)) return 'เปิดไฟล์รูปนี้ไม่ได้ ลองบันทึกเป็น JPG หรือ PNG ก่อน';
+  if (/network|Failed to fetch|Load failed|NetworkError/i.test(c)) return 'เชื่อมต่อ GitHub ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
+  return 'เกิดข้อผิดพลาด: ' + ((e && e.detail) || c);
+}
+const PT = (() => { const d = document.createElement('div'); d.setAttribute('contenteditable', 'plaintext-only'); return d.contentEditable === 'plaintext-only'; })();
+
+/* ---------- ย่อรูปก่อนอัปโหลด ---------- */
+async function compressImage(file, max, keepPng) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(code('image-decode')); i.src = url; });
+    const png = keepPng && /png|gif|webp|svg/.test(file.type);
+    let scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    for (let a = 0; a < 9; a++) {
+      const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      if (!png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', Math.max(0.55, 0.84 - a * 0.06));
+      if (data.length < 850000) return data;
+      if (png || a >= 3) scale *= 0.8;
+    }
+    throw code('image-too-large');
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- schemas: ส่วนต่าง ๆ ที่แก้ไขได้ ---------- */
+const ICON_CHOICES = ['megaphone', 'star', 'clipboard', 'book', 'cap', 'home', 'bed', 'utensils', 'code', 'shield', 'leaf', 'users', 'calendar', 'clock', 'file', 'form', 'link', 'image', 'door', 'box', 'message', 'search', 'chart', 'bulb', 'mail', 'pin', 'heart', 'sliders'];
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const SECTIONS = {
+  settings: { title: 'โลโก้และข้อมูลเว็บไซต์', icon: 'sliders', desc: 'โลโก้ ชื่อเว็บ รูปหน้าแรก แถบประกาศ ข้อมูลติดต่อ', single: true,
+    fields: () => [
+      { h: 'โลโก้และชื่อเว็บไซต์' },
+      { k: 'logo', label: 'โลโก้', type: 'image', max: 512, png: true, hint: 'แนะนำรูปสี่เหลี่ยมจัตุรัส พื้นหลังโปร่งใส (PNG) · เว้นว่าง = ใช้โลโก้วงกลม SC เดิม' },
+      { k: 'brandTitle', label: 'ชื่อเว็บไซต์ (บนแถบเมนู)', type: 'text', required: true },
+      { k: 'brandSub', label: 'ชื่อรองใต้ชื่อเว็บ', type: 'text' },
+      { k: 'academicYear', label: 'ปีการศึกษาปัจจุบัน', type: 'text' },
+      { h: 'รูปภาพหน้าแรก' },
+      { k: 'heroImage', label: 'ภาพกว้างใต้คำทักทาย', type: 'image', max: 2000, hint: 'แนะนำภาพแนวนอน · เว้นว่าง = ใช้ภาพวาดอาคารเรียนเดิม' },
+      { k: 'missionImage', label: 'ภาพข้างข้อความ “ทุกคนมีที่ยืน”', type: 'image', max: 1100, hint: 'แนะนำภาพแนวตั้ง' },
+      { h: 'แถบประกาศด้านบนสุด' },
+      { k: 'banner.text', label: 'ข้อความประกาศ', type: 'text', hint: 'เว้นว่างทั้งข้อความและปุ่ม = ซ่อนแถบประกาศ' },
+      { k: 'banner.button', label: 'ข้อความบนปุ่ม', type: 'text' },
+      { k: 'banner.href', label: 'ลิงก์ของปุ่ม', type: 'url', hint: 'หน้าในเว็บ เช่น #/contact หรือ #/news หรือ URL เต็ม' },
+      { h: 'คำกล่าวของประธาน' },
+      { k: 'leaderQuote', label: 'คำกล่าวในหน้าแรก', type: 'textarea', rows: 3 },
+      { k: 'leaderMessage', label: 'สารจากประธาน (หน้าคณะกรรมการ)', type: 'textarea', rows: 4 },
+      { h: 'ข้อมูลติดต่อ' },
+      { k: 'contact.email', label: 'อีเมล', type: 'text' },
+      { k: 'contact.room', label: 'ชื่อสถานที่', type: 'text' },
+      { k: 'contact.address', label: 'ที่อยู่', type: 'text' },
+      { k: 'contact.hours', label: 'เวลาที่พบได้', type: 'text' },
+      { h: 'โซเชียลมีเดียและลิงก์' },
+      ...(SITE.social || []).map((s, i) => ({ k: `social.${i}.url`, label: s.name, type: 'url' })),
+      { k: 'links.constitution', label: 'ลิงก์ธรรมนูญสภานักเรียน', type: 'url' },
+      { k: 'credit', label: 'ข้อความขอบคุณท้ายเว็บ', type: 'text' }
+    ] },
+  news: { title: 'ข่าว', icon: 'megaphone', desc: 'เพิ่ม แก้ไข ลบข่าว พร้อมรูปภาพ', list: 'news', addLabel: 'เพิ่มข่าว',
+    label: n => n.title, sub: n => `${fmtShort(n.date)} · ${n.category}`, thumb: n => n.image || '',
+    sort: (a, b) => String(b.date).localeCompare(String(a.date)),
+    blank: () => ({ id: '', date: todayISO(), category: 'ประกาศ', title: '', excerpt: '', body: '', image: '', gallery: [], link: null }),
+    after: n => { if (!n.id) n.id = newId('n'); if (!n.link || !n.link.label) n.link = null; },
+    fields: [
+      { k: 'title', label: 'หัวข้อข่าว', type: 'text', required: true },
+      { k: 'date', label: 'วันที่', type: 'date', required: true },
+      { k: 'category', label: 'หมวดหมู่', type: 'select', options: ['ประกาศ', 'กิจกรรม', 'รายงานการประชุม'] },
+      { k: 'image', label: 'ภาพปก', type: 'image', max: 1600, hint: 'เว้นว่าง = ใช้ภาพกราฟิกตามหมวดหมู่' },
+      { k: 'excerpt', label: 'คำโปรย (แสดงบนการ์ดข่าว)', type: 'textarea', rows: 3, required: true },
+      { k: 'body', label: 'เนื้อหาข่าว', type: 'body', rows: 10, hint: 'เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่ · ขึ้นต้นบรรทัดด้วย - เพื่อทำรายการหัวข้อย่อย' },
+      { k: 'gallery', label: 'รูปภาพประกอบในข่าว', type: 'images', max: 1600, hint: 'เลือกได้หลายรูปพร้อมกัน แสดงท้ายข่าว แตะเพื่อดูภาพใหญ่' },
+      { k: 'link.label', label: 'ปุ่มท้ายข่าว: ข้อความ (ไม่บังคับ)', type: 'text' },
+      { k: 'link.href', label: 'ปุ่มท้ายข่าว: ลิงก์', type: 'url' }
+    ] },
+  events: { title: 'ปฏิทินกิจกรรม', icon: 'calendar', desc: 'กิจกรรมที่จะแสดงในปฏิทินและหน้าแรก', list: 'events', addLabel: 'เพิ่มกิจกรรม',
+    label: e => e.title, sub: e => fmtShort(e.date) + (e.end ? ' – ' + fmtShort(e.end) : ''),
+    sort: (a, b) => String(b.date).localeCompare(String(a.date)),
+    blank: () => ({ date: todayISO(), end: '', title: '', time: '', place: '', desc: '' }),
+    after: e => { if (e.end && e.end <= e.date) e.end = ''; },
+    fields: [
+      { k: 'title', label: 'ชื่อกิจกรรม', type: 'text', required: true },
+      { k: 'date', label: 'วันที่เริ่ม', type: 'date', required: true },
+      { k: 'end', label: 'วันที่สิ้นสุด (ถ้ามีหลายวัน)', type: 'date' },
+      { k: 'time', label: 'เวลา', type: 'text', hint: 'เช่น 08:30–15:30 น. หรือ ทั้งวัน' },
+      { k: 'place', label: 'สถานที่', type: 'text' },
+      { k: 'desc', label: 'รายละเอียด', type: 'textarea', rows: 3 }
+    ] },
+  gallery: { title: 'ภาพกิจกรรม', icon: 'image', desc: 'อัลบั้มรูปบรรยากาศกิจกรรม', list: 'gallery', addLabel: 'เพิ่มรูป', sortable: true, addTop: true,
+    label: g => g.caption || '(ไม่มีคำบรรยาย)', sub: g => g.date ? fmtShort(g.date) : '', thumb: g => g.image || '',
+    blank: () => ({ image: '', caption: '', date: todayISO() }),
+    fields: [
+      { k: 'image', label: 'รูปภาพ', type: 'image', max: 1800, required: true },
+      { k: 'caption', label: 'คำบรรยายภาพ', type: 'text' },
+      { k: 'date', label: 'วันที่', type: 'date' }
+    ] },
+  leaders: { title: 'คณะกรรมการ', icon: 'users', desc: 'รายชื่อ ตำแหน่ง และรูปกรรมการ', list: 'leaders', addLabel: 'เพิ่มกรรมการ', sortable: true,
+    hint: '2 คนแรกในรายการจะแสดงเป็นประธานและรองประธาน', label: p => p.name, sub: p => p.role, thumb: p => p.photo || '',
+    blank: () => ({ name: '', role: '', grade: '', photo: '' }),
+    fields: [
+      { k: 'photo', label: 'รูปถ่าย', type: 'image', max: 800, hint: 'แนะนำภาพแนวตั้งสัดส่วน 4:5' },
+      { k: 'name', label: 'ชื่อ–นามสกุล', type: 'text', required: true },
+      { k: 'role', label: 'ตำแหน่ง', type: 'text', required: true },
+      { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ชั้น ม.5/1' }
+    ] },
+  committees: { title: 'ฝ่ายงาน', icon: 'clipboard', desc: 'ฝ่ายต่าง ๆ และหน้าที่', list: 'committees', addLabel: 'เพิ่มฝ่าย', sortable: true,
+    label: c => c.name, sub: c => c.lead ? 'หัวหน้าฝ่าย: ' + c.lead : '',
+    blank: () => ({ name: '', icon: 'star', desc: '', tasks: [], lead: '' }),
+    fields: [
+      { k: 'name', label: 'ชื่อฝ่าย', type: 'text', required: true },
+      { k: 'icon', label: 'ไอคอน', type: 'icon' },
+      { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
+      { k: 'tasks', label: 'งานที่รับผิดชอบ', type: 'lines', rows: 4, hint: 'หนึ่งบรรทัดต่อหนึ่งงาน' },
+      { k: 'lead', label: 'หัวหน้าฝ่าย', type: 'text' }
+    ] },
+  resources: { title: 'แหล่งข้อมูล', icon: 'file', desc: 'เอกสาร ตาราง แบบฟอร์ม คู่มือ', list: 'resources', addLabel: 'เพิ่มหมวด', sortable: true,
+    label: g => g.title, sub: g => `${(g.items || []).length} รายการ`,
+    blank: () => ({ id: '', title: '', icon: 'file', desc: '', items: [] }),
+    after: g => { if (!g.id) g.id = newId('g'); },
+    fields: [
+      { k: 'title', label: 'ชื่อหมวด', type: 'text', required: true },
+      { k: 'icon', label: 'ไอคอน', type: 'icon' },
+      { k: 'desc', label: 'คำอธิบายหมวด', type: 'text' },
+      { k: 'items', label: 'รายการในหมวดนี้', type: 'list', addLabel: 'เพิ่มรายการ', fields: [
+        { k: 'title', label: 'ชื่อ' }, { k: 'desc', label: 'คำอธิบาย' },
+        { k: 'type', label: 'ประเภท', type: 'select', options: ['PDF', 'Google Form', 'ลิงก์', 'รูปภาพ'] },
+        { k: 'url', label: 'ลิงก์', type: 'url' }
+      ] }
+    ] },
+  apps: { title: 'บริการออนไลน์', icon: 'box', desc: 'ลิงก์เว็บแอปและแบบฟอร์ม', list: 'apps', addLabel: 'เพิ่มบริการ', sortable: true,
+    label: a => a.title, sub: a => hasLink(a.url) ? a.url : 'ยังไม่มีลิงก์',
+    blank: () => ({ title: '', icon: 'box', desc: '', url: '' }),
+    fields: [
+      { k: 'title', label: 'ชื่อบริการ', type: 'text', required: true },
+      { k: 'icon', label: 'ไอคอน', type: 'icon' },
+      { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
+      { k: 'url', label: 'ลิงก์', type: 'url', hint: 'เช่น ลิงก์ Google Form, Glide หรือเว็บแอปอื่น' }
+    ] }
+};
+const MENU = ['settings', 'news', 'events', 'gallery', 'leaders', 'committees', 'resources', 'apps'];
+
+/* ---------- UI ---------- */
+const g0 = guessRepo();
+document.body.insertAdjacentHTML('beforeend', `
+<div class="modal" id="loginModal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button type="button" class="icon-btn modal-x" data-modal-close aria-label="ปิด">${icon('x', 22)}</button>
+    <div class="login-ic">${icon('lock', 26)}</div>
+    <h2 id="loginTitle">เข้าสู่ระบบผู้ดูแล</h2>
+    <p class="form-note" style="margin-top:6px">สำหรับคณะกรรมการสภานักเรียนที่ได้รับสิทธิ์แก้ไขเว็บไซต์</p>
+    <form class="form" id="loginForm" novalidate>
+      <div class="field"><label for="lgUser">ชื่อผู้ใช้</label><input id="lgUser" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></div>
+      <div class="field"><label for="lgPass">รหัสผ่าน</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
+      <p class="form-error" id="loginError" role="alert" hidden></p>
+      <button class="btn btn-lg btn-block" type="submit" id="loginBtn">เข้าสู่ระบบ</button>
+      <p class="form-note">ลืมรหัสผ่าน? ลบไฟล์ <code>${CMS.authFile}</code> ใน repo บน GitHub แล้วกด “แก้ไขเว็บไซต์” อีกครั้งเพื่อตั้งค่าใหม่</p>
+    </form>
+  </div>
+</div>
+<div class="modal" id="setupModal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <button type="button" class="icon-btn modal-x" data-modal-close aria-label="ปิด">${icon('x', 22)}</button>
+    <div class="login-ic">${icon('sliders', 26)}</div>
+    <h2 id="setupTitle">ตั้งค่าระบบแก้ไขครั้งแรก</h2>
+    <p class="form-note" style="margin-top:6px">เชื่อมเว็บนี้กับ repository บน GitHub ทำเพียงครั้งเดียว วิธีสร้างโทเคนอยู่ในไฟล์ README.md</p>
+    <form class="form" id="setupForm" novalidate>
+      <h3 class="d-h">1. Repository ของเว็บนี้</h3>
+      <div class="row2">
+        <div class="field"><label for="suOwner">ชื่อบัญชี GitHub</label><input id="suOwner" value="${esc(g0.owner)}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div class="field"><label for="suRepo">ชื่อ repository</label><input id="suRepo" value="${esc(g0.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="suBranch">Branch</label><input id="suBranch" value="main" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="suDir">โฟลเดอร์ของเว็บ <span class="opt">(ไม่บังคับ)</span></label><input id="suDir" placeholder="ว่าง = ราก repo" autocapitalize="off" spellcheck="false"></div>
+      </div>
+      <div class="field"><label for="suToken">GitHub token</label><input id="suToken" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
+        <p class="d-hint">Fine-grained token ที่เลือกเฉพาะ repo นี้ และให้สิทธิ์ Contents: Read and write</p></div>
+      <h3 class="d-h">2. บัญชีผู้ดูแลเว็บ</h3>
+      <div class="field"><label for="suUser">ชื่อผู้ใช้</label><input id="suUser" value="${esc(CMS.defaultUser)}" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+      <div class="row2">
+        <div class="field"><label for="suPass">รหัสผ่าน</label><input id="suPass" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="suPass2">ยืนยันรหัสผ่าน</label><input id="suPass2" type="password" autocomplete="new-password"></div>
+      </div>
+      <p class="form-error" id="setupError" role="alert" hidden></p>
+      <button class="btn btn-lg btn-block" type="submit" id="setupBtn">เชื่อมต่อและบันทึก</button>
+    </form>
+  </div>
+</div>
+<p class="cms-hint" id="cmsHint" hidden>แตะข้อความที่มีเส้นประเพื่อแก้ไข แล้วกด “บันทึกข้อความ”</p>
+<div class="cms-bar" id="cmsBar" role="toolbar" aria-label="เครื่องมือผู้ดูแล" hidden>
+  <span class="cms-who">${icon('pencil', 15)}<span id="cmsWho">ผู้ดูแล</span></span>
+  <button type="button" class="cms-btn" id="cmsText" aria-pressed="false">${icon('type', 16)}<span>แก้ไขข้อความ</span></button>
+  <button type="button" class="cms-btn accent" id="cmsSaveText" hidden>${icon('save', 16)}<span>บันทึกข้อความ</span></button>
+  <button type="button" class="cms-btn" data-cms-add="news">${icon('plus', 16)}ข่าว</button>
+  <button type="button" class="cms-btn" data-cms-add="gallery">${icon('image', 16)}รูป</button>
+  <button type="button" class="cms-btn" id="cmsManage">${icon('sliders', 16)}จัดการเว็บไซต์</button>
+  <button type="button" class="cms-btn ghost" id="cmsLogout" aria-label="ออกจากระบบ">${icon('logout', 16)}ออก</button>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-backdrop" data-drawer-close></div>
+  <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <header class="drawer-head">
+      <button type="button" class="icon-btn" id="drawerBack" aria-label="ย้อนกลับ" hidden>${icon('left', 22)}</button>
+      <h2 id="drawerTitle">จัดการเว็บไซต์</h2>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="ปิด">${icon('x', 22)}</button>
+    </header>
+    <div class="drawer-body" id="drawerBody"></div>
+    <footer class="drawer-foot" id="drawerFoot" hidden></footer>
+  </section>
+</div>`);
+$('.foot-bottom').insertAdjacentHTML('beforeend', `<button type="button" class="edit-site" id="editSiteBtn">${icon('pencil', 15)}<span>แก้ไขเว็บไซต์</span></button>`);
+
+/* ---------- state ---------- */
+let USER = null, SESSION = null, GH = null, AUTH = null;
+let textMode = false, saving = false, form = null, stack = [];
+const pendingText = {};
+const PENDING = new Set();   /* รูปที่อัปโหลดแล้วแต่ยังไม่ได้บันทึกขึ้น GitHub */
+const cacheContent = () => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(SITE)); } catch (e) { /* ignore */ } };
+
+/* ---------- modals ---------- */
+function openModal(id) { $(id).hidden = false; document.body.style.overflow = 'hidden'; const f = $(`${id} input:not([value]), ${id} input[value=""]`) || $(`${id} input`); if (f) setTimeout(() => f.focus(), 30); }
+function closeModal(id) { $(id).hidden = true; if ($('#drawer').hidden) document.body.style.overflow = ''; }
+$$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target.closest('[data-modal-close]')) closeModal('#' + m.id); }));
+function showErr(id, e) { const el = $(id); el.textContent = typeof e === 'string' ? e : errMsg(e); el.hidden = false; }
+
+$('#editSiteBtn').addEventListener('click', async () => {
+  if (USER) return openDrawer({ type: 'home' });
+  if (!window.isSecureContext || !(window.crypto && crypto.subtle)) return toast(errMsg(code('insecure')));
+  const btn = $('#editSiteBtn'); btn.disabled = true;
+  AUTH = await loadAuth();
+  btn.disabled = false;
+  if (AUTH) { $('#loginError').hidden = true; openModal('#loginModal'); }
+  else { $('#setupError').hidden = true; openModal('#setupModal'); }
+});
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const u = $('#lgUser').value.trim(), p = $('#lgPass').value, btn = $('#loginBtn');
+  if (!u || !p) return showErr('#loginError', code('missing'));
+  btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ…'; $('#loginError').hidden = true;
+  try {
+    const payload = await openAuth(AUTH, u, p);
+    $('#lgPass').value = ''; closeModal('#loginModal');
+    startSession(Object.assign({}, payload, { user: AUTH.user }));
+    toast('เข้าสู่ระบบแล้ว ✓');
+  } catch (ex) { showErr('#loginError', ex); $('#lgPass').select(); }
+  finally { btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ'; }
+});
+$('#setupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const s = { owner: v('#suOwner'), repo: v('#suRepo'), branch: v('#suBranch') || 'main', dir: normDir(v('#suDir')), token: v('#suToken') };
+  const user = v('#suUser'), pass = $('#suPass').value, pass2 = $('#suPass2').value;
+  const btn = $('#setupBtn'); $('#setupError').hidden = true;
+  try {
+    if (!s.owner || !s.repo || !s.token || !user || !pass) throw code('missing');
+    if (pass.length < 8) throw code('weak-password');
+    if (pass !== pass2) throw code('mismatch');
+    btn.disabled = true; btn.textContent = 'กำลังตรวจสอบโทเคน…';
+    const gh = makeGH(s);
+    const info = await gh.verify();
+    if (!(await gh.branchExists(s.branch))) {
+      if (info.default_branch && info.default_branch !== s.branch && await gh.branchExists(info.default_branch)) s.branch = info.default_branch;
+      else { const er = code('github-404'); er.status = 404; throw er; }
+    }
+    btn.textContent = 'กำลังเข้ารหัสและบันทึก…';
+    const auth = await sealAuth(user, pass, s);
+    const files = [{ path: CMS.authFile, text: JSON.stringify(auth, null, 2) + '\n' }];
+    if ((await gh.readText(CMS.contentFile)) === null) { SITE._updated = Date.now(); files.push({ path: CMS.contentFile, text: JSON.stringify(SITE, null, 2) + '\n' }); }
+    if ((await gh.readText('.nojekyll')) === null) files.push({ path: '.nojekyll', text: '\n' });
+    await makeGH(s).commit('ตั้งค่าระบบแก้ไขเว็บไซต์', files);
+    try { localStorage.setItem(AUTH_CACHE, JSON.stringify(auth)); } catch (x) { /* ignore */ }
+    AUTH = auth; $('#suPass').value = $('#suPass2').value = $('#suToken').value = '';
+    closeModal('#setupModal');
+    startSession(Object.assign({}, s, { user: auth.user }));
+    toast('ตั้งค่าเสร็จแล้ว ✓ เข้าสู่ระบบเรียบร้อย');
+  } catch (ex) { showErr('#setupError', ex); if (!ex.status && !/missing|weak-password|mismatch/.test(ex.code || '')) console.error(ex); }
+  finally { btn.disabled = false; btn.textContent = 'เชื่อมต่อและบันทึก'; }
+});
+
+function startSession(s) {
+  SESSION = s; GH = makeGH(s);
+  try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
+  setUser({ name: s.user });
+  syncFromRepo();
+}
+/* ดึงเนื้อหาล่าสุดจาก GitHub โดยตรง (ไฟล์บน Pages อาจช้ากว่าราว 1 นาที) */
+async function syncFromRepo() {
+  if (!GH) return;
+  try {
+    const txt = await GH.readText(CMS.contentFile);
+    if (!txt) return;
+    const d = JSON.parse(txt);
+    if ((d._updated || 0) > (SITE._updated || 0)) { applyData(d); cacheContent(); refresh(); }
+  } catch (e) {
+    if (e.status === 401) toast('โทเคน GitHub หมดอายุหรือถูกยกเลิก — ไปที่ จัดการเว็บไซต์ → บัญชีผู้ดูแล เพื่อใส่โทเคนใหม่');
+    else console.warn('ดึงข้อมูลจาก GitHub ไม่สำเร็จ', e);
+  }
+}
+
+function setUser(u) {
+  const was = !!USER;
+  USER = u; EDITING = !!u;
+  document.body.classList.toggle('cms-on', !!u);
+  $('#cmsBar').hidden = !u;
+  $('#cmsWho').textContent = u ? u.name : '';
+  $('#editSiteBtn span').textContent = u ? 'จัดการเว็บไซต์' : 'แก้ไขเว็บไซต์';
+  if (!u) {
+    setTextMode(false); closeDrawer();
+    if (TEXT_DIRTY.size) { TEXT_DIRTY.clear(); Object.keys(pendingText).forEach(k => delete pendingText[k]); updateDirty(); }
+  }
+  if (was !== !!u) refresh();
+}
+
+/* ---------- บันทึกขึ้น GitHub (หนึ่งครั้ง = หนึ่ง commit) ---------- */
+async function commit(mutate, okMsg = 'บันทึกแล้ว ✓', message = 'อัปเดตเนื้อหาเว็บไซต์') {
+  if (saving) { toast('กำลังบันทึกอยู่ กรุณารอสักครู่'); return false; }
+  if (!GH) { toast('กรุณาเข้าสู่ระบบอีกครั้ง'); return false; }
+  saving = true; document.body.classList.add('cms-saving');
+  const backup = JSON.stringify(SITE), before = collectRefs(SITE);
+  toast('กำลังบันทึกขึ้น GitHub…');
+  try {
+    mutate();
+    SITE._updated = Date.now();
+    const json = JSON.stringify(SITE, null, 2) + '\n';
+    if (json.length > 4000000) throw code('content-too-large');
+    const after = collectRefs(SITE);
+    const files = [{ path: CMS.contentFile, text: json }];
+    PENDING.forEach(p => { if (after.has(p) && LOCAL_IMAGES[p]) files.push({ path: p, base64: LOCAL_IMAGES[p].split(',')[1] }); });
+    before.forEach(p => { if (!after.has(p) && !PENDING.has(p)) files.push({ path: p, delete: true }); });
+    await GH.commit(`${message} — แก้ผ่านหน้าเว็บโดย ${SESSION.user}`, files);
+    files.forEach(f => { if (f.base64) PENDING.delete(f.path); });
+    cacheContent();
+    refresh(); toast(okMsg + ' · เว็บจริงจะอัปเดตภายในประมาณ 1 นาที');
+    return true;
+  } catch (e) {
+    const old = JSON.parse(backup); Object.keys(SITE).forEach(k => delete SITE[k]); Object.assign(SITE, old);
+    refresh(); toast(errMsg(e)); console.error(e);
+    return false;
+  } finally { saving = false; document.body.classList.remove('cms-saving'); }
+}
+
+/* ---------- แก้ไขข้อความบนหน้าเว็บ ---------- */
+function setTextMode(on) {
+  textMode = on;
+  document.body.classList.toggle('text-editing', on);
+  $$('[data-edit]').forEach(el => {
+    if (on) { el.setAttribute('contenteditable', PT ? 'plaintext-only' : 'true'); el.spellcheck = false; }
+    else el.removeAttribute('contenteditable');
+  });
+  $('#cmsText').setAttribute('aria-pressed', String(on));
+  $('#cmsText span').textContent = on ? 'เลิกแก้ข้อความ' : 'แก้ไขข้อความ';
+  $('#cmsHint').hidden = !on;
+}
+function updateDirty() {
+  const n = TEXT_DIRTY.size;
+  $('#cmsSaveText').hidden = !n;
+  $('#cmsSaveText span').textContent = `บันทึกข้อความ (${n})`;
+}
+document.addEventListener('input', e => {
+  const el = e.target.closest && e.target.closest('[data-edit]');
+  if (!el || !textMode) return;
+  const k = el.dataset.edit;
+  TEXT_DIRTY.add(k);
+  pendingText[k] = el.innerText.replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  updateDirty();
+});
+document.addEventListener('paste', e => {
+  if (PT || !textMode || !e.target.closest || !e.target.closest('[data-edit]')) return;
+  e.preventDefault();
+  document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+});
+document.addEventListener('click', e => {
+  if (textMode && e.target.closest('[data-edit]') && e.target.closest('a')) e.preventDefault();
+}, true);
+async function saveTexts() {
+  const vals = {};
+  TEXT_DIRTY.forEach(k => { if (k in pendingText) vals[k] = pendingText[k]; });
+  const ok = await commit(() => { SITE.text = Object.assign({}, SITE.text || {}, vals); }, 'บันทึกข้อความแล้ว ✓', 'แก้ไขข้อความบนหน้าเว็บ');
+  if (ok) { TEXT_DIRTY.clear(); Object.keys(pendingText).forEach(k => delete pendingText[k]); updateDirty(); applyTexts(); }
+}
+$('#cmsText').addEventListener('click', () => setTextMode(!textMode));
+$('#cmsSaveText').addEventListener('click', saveTexts);
+$('#cmsManage').addEventListener('click', () => openDrawer({ type: 'home' }));
+$('#cmsLogout').addEventListener('click', () => {
+  if ((TEXT_DIRTY.size || PENDING.size) && !window.confirm('ยังมีการแก้ไขที่ยังไม่ได้บันทึก ต้องการออกจากระบบเลยหรือไม่?')) return;
+  SESSION = null; GH = null; PENDING.clear();
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
+  setUser(null); toast('ออกจากระบบแล้ว');
+});
+window.addEventListener('beforeunload', e => { if (TEXT_DIRTY.size || (form && form.dirty)) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- ปุ่มแก้ไขบนหน้าเว็บ ---------- */
+document.addEventListener('click', e => {
+  const chipBtn = e.target.closest('[data-edit-open]');
+  if (chipBtn) {
+    e.preventDefault(); e.stopPropagation();
+    const sec = chipBtn.dataset.editOpen, key = chipBtn.dataset.editKey;
+    if (sec === 'settings') return openDrawer({ type: 'form', sec, idx: null, focus: key });
+    const idx = sec === 'news' ? SITE.news.findIndex(n => n.id === key) : +key;
+    if (idx >= 0) openDrawer({ type: 'form', sec, idx });
+    return;
+  }
+  const add = e.target.closest('[data-cms-add]');
+  if (add) openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' });
+}, true);
+
+/* ---------- แผงจัดการ ---------- */
+function openDrawer(view) {
+  if (!USER) return;
+  $('#drawer').hidden = false; document.body.style.overflow = 'hidden';
+  stack = []; go(view);
+}
+function closeDrawer() {
+  cleanupForm();
+  $('#drawer').hidden = true; stack = [];
+  if ($('#search').hidden && $('#lightbox').hidden) document.body.style.overflow = '';
+}
+function go(view) { cleanupForm(); stack.push(view); show(view); }
+function back() { cleanupForm(); stack.pop(); if (!stack.length) return closeDrawer(); show(stack[stack.length - 1]); }
+function show(view) {
+  $('#drawerBack').hidden = stack.length <= 1;
+  $('#drawerFoot').hidden = true; $('#drawerFoot').innerHTML = '';
+  if (view.type === 'home') showHome();
+  else if (view.type === 'list') showList(view.sec);
+  else if (view.type === 'account') showAccount();
+  else showForm(view.sec, view.idx, view.focus);
+  if (view.type !== 'form' || !view.focus) $('#drawerBody').scrollTop = 0;
+}
+const curSec = () => (stack[stack.length - 1] || {}).sec;
+const repoUrl = () => SESSION ? `https://github.com/${encodeURIComponent(SESSION.owner)}/${encodeURIComponent(SESSION.repo)}` : '#';
+
+function showHome() {
+  $('#drawerTitle').textContent = 'จัดการเว็บไซต์';
+  $('#drawerBody').innerHTML = `<p class="d-note">แก้ไขแล้วกด “บันทึก” ระบบจะบันทึกลง GitHub ทันที และเว็บจริงจะอัปเดตภายในประมาณ 1 นาที</p>
+    <div class="d-menu">${MENU.map(k => { const s = SECTIONS[k]; const n = s.single ? '' : (SITE[s.list] || []).length;
+      return `<button type="button" class="d-menu-item" data-go="${k}"><span class="d-mi">${icon(s.icon, 22)}</span><span><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></span>${n !== '' ? `<span class="d-count">${n}</span>` : '<span></span>'}${icon('right', 18)}</button>`; }).join('')}
+      <button type="button" class="d-menu-item" data-go-account><span class="d-mi">${icon('lock', 22)}</span><span><b>บัญชีผู้ดูแลและโทเคน</b><small>เปลี่ยนรหัสผ่าน หรือใส่โทเคน GitHub ใหม่เมื่อหมดอายุ</small></span><span></span>${icon('right', 18)}</button>
+    </div>
+    <div class="d-tip">${icon('type', 18)}<p><b>แก้ข้อความบนหน้าเว็บ</b> เช่น หัวข้อ คำทักทาย หรือคำอธิบายแต่ละหน้า ให้ปิดแผงนี้แล้วกด “แก้ไขข้อความ” ที่แถบด้านล่าง</p></div>
+    <div class="cta-row">
+      <a class="btn btn-ghost btn-sm" href="${repoUrl()}/commits/${encodeURIComponent(SESSION ? SESSION.branch : '')}" target="_blank" rel="noopener">${icon('clock', 16)} ประวัติการแก้ไขบน GitHub</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="dBackup">${icon('download', 16)} ดาวน์โหลดไฟล์สำรอง</button>
+    </div>`;
+}
+function showList(k) {
+  const s = SECTIONS[k], arr = SITE[s.list] || [];
+  $('#drawerTitle').textContent = s.title;
+  const order = arr.map((it, i) => ({ it, i }));
+  if (s.sort) order.sort((a, b) => s.sort(a.it, b.it));
+  $('#drawerBody').innerHTML = `<div class="d-list-head">${s.hint ? `<p class="d-note">${esc(s.hint)}</p>` : '<span></span>'}
+      <button type="button" class="btn btn-orange btn-sm" data-new="${k}">${icon('plus', 16)} ${esc(s.addLabel)}</button></div>
+    ${arr.length ? `<ul class="d-list">${order.map(({ it, i }) => {
+      const th = s.thumb ? s.thumb(it) : '';
+      return `<li class="d-row">
+        <span class="d-thumb">${th ? `<img ${imgAttrs(th)}>` : icon(it.icon || s.icon, 20)}</span>
+        <button type="button" class="d-row-main" data-edit-idx="${i}"><b>${esc(s.label(it) || '(ไม่มีชื่อ)')}</b><small>${esc(s.sub ? s.sub(it) : '')}</small></button>
+        <span class="d-row-act">
+          ${s.sortable ? `<button type="button" class="icon-btn sm" data-move="-1" data-idx="${i}" ${i === 0 ? 'disabled' : ''} aria-label="เลื่อนขึ้น">${icon('up', 18)}</button><button type="button" class="icon-btn sm" data-move="1" data-idx="${i}" ${i === arr.length - 1 ? 'disabled' : ''} aria-label="เลื่อนลง">${icon('chevron', 18)}</button>` : ''}
+          <button type="button" class="icon-btn sm" data-edit-idx="${i}" aria-label="แก้ไข">${icon('pencil', 18)}</button>
+          <button type="button" class="icon-btn sm danger" data-del="${i}" aria-label="ลบ">${icon('trash', 18)}</button>
+        </span></li>`; }).join('')}</ul>` : '<p class="empty">ยังไม่มีรายการ กด “' + esc(s.addLabel) + '” เพื่อเริ่ม</p>'}`;
+}
+function showAccount() {
+  $('#drawerTitle').textContent = 'บัญชีผู้ดูแลและโทเคน';
+  $('#drawerBody').innerHTML = `<p class="d-note">เว็บนี้เชื่อมกับ <a href="${repoUrl()}" target="_blank" rel="noopener"><b>${esc(SESSION.owner)}/${esc(SESSION.repo)}</b></a> (branch ${esc(SESSION.branch)}) · ใส่รหัสผ่านทุกครั้งที่บันทึกหน้านี้ จะใช้รหัสเดิมก็ได้</p>
+    <form class="d-form" id="accForm" novalidate>
+      <div class="field d-field"><label for="acUser">ชื่อผู้ใช้</label><input id="acUser" value="${esc(SESSION.user)}" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+      <div class="row2">
+        <div class="field d-field"><label for="acPass">รหัสผ่าน <span class="req">*</span></label><input id="acPass" type="password" autocomplete="new-password"></div>
+        <div class="field d-field"><label for="acPass2">ยืนยันรหัสผ่าน <span class="req">*</span></label><input id="acPass2" type="password" autocomplete="new-password"></div>
+      </div>
+      <div class="field d-field"><label for="acToken">GitHub token ใหม่ <span class="opt">(เว้นว่าง = ใช้โทเคนเดิม)</span></label><input id="acToken" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
+        <p class="d-hint">ใช้เมื่อโทเคนเดิมหมดอายุ — สร้างใหม่ที่ GitHub → Settings → Developer settings → Fine-grained tokens</p></div>
+      <p class="form-error" id="accError" role="alert" hidden></p>
+    </form>`;
+  const foot = $('#drawerFoot');
+  foot.innerHTML = `<span class="spacer"></span><button type="button" class="btn btn-ghost" data-cancel>ยกเลิก</button><button type="button" class="btn btn-orange" data-save-account>${icon('save', 16)} บันทึก</button>`;
+  foot.hidden = false;
+}
+async function saveAccount(btn) {
+  const user = $('#acUser').value.trim(), pass = $('#acPass').value, pass2 = $('#acPass2').value, tok = $('#acToken').value.trim();
+  $('#accError').hidden = true;
+  try {
+    if (!user || !pass) throw code('missing');
+    if (pass.length < 8) throw code('weak-password');
+    if (pass !== pass2) throw code('mismatch');
+    btn.disabled = true;
+    const s = Object.assign({}, SESSION, tok ? { token: tok } : {});
+    const gh = makeGH(s);
+    await gh.verify();
+    const auth = await sealAuth(user, pass, s);
+    await gh.commit('เปลี่ยนบัญชีผู้ดูแลเว็บไซต์', [{ path: CMS.authFile, text: JSON.stringify(auth, null, 2) + '\n' }]);
+    try { localStorage.setItem(AUTH_CACHE, JSON.stringify(auth)); } catch (x) { /* ignore */ }
+    AUTH = auth;
+    SESSION = Object.assign(s, { user: auth.user }); GH = makeGH(SESSION);
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(SESSION)); } catch (x) { /* ignore */ }
+    $('#cmsWho').textContent = SESSION.user;
+    toast('บันทึกบัญชีผู้ดูแลแล้ว ✓');
+    back();
+  } catch (e) { showErr('#accError', e); }
+  finally { btn.disabled = false; }
+}
+
+/* ---------- ฟอร์ม ---------- */
+let uid = 0;
+function fieldHTML(f, val) {
+  if (f.h) return `<h3 class="d-h">${esc(f.h)}</h3>`;
+  const id = 'df' + (++uid), t = f.type || 'text';
+  const req = f.required ? ' <span class="req">*</span>' : '';
+  const hint = f.hint ? `<p class="d-hint">${esc(f.hint)}</p>` : '';
+  const wrap = (inner, labelFor = true) => `<div class="field d-field" data-k="${f.k}" data-type="${t}"${f.required ? ' data-required' : ''}>${labelFor ? `<label for="${id}">${esc(f.label)}${req}</label>` : `<span class="d-label">${esc(f.label)}${req}</span>`}${inner}${hint}</div>`;
+  switch (t) {
+    case 'textarea': return wrap(`<textarea id="${id}" rows="${f.rows || 4}">${esc(val || '')}</textarea>`);
+    case 'body': return wrap(`<textarea id="${id}" rows="${f.rows || 10}">${esc(bodyToText(val))}</textarea>`);
+    case 'lines': return wrap(`<textarea id="${id}" rows="${f.rows || 4}">${esc((val || []).join('\n'))}</textarea>`);
+    case 'date': return wrap(`<input id="${id}" type="date" value="${esc(val || '')}">`);
+    case 'url': return wrap(`<input id="${id}" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://… หรือ #/หน้าในเว็บ" value="${esc(hasLink(val) ? val : '')}">`);
+    case 'select': return wrap(`<select id="${id}">${[...new Set([...f.options, val].filter(Boolean))].map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`);
+    case 'icon': return wrap(`<div class="icon-pick" role="radiogroup" aria-label="${esc(f.label)}">${ICON_CHOICES.map(n => `<label><input type="radio" name="${id}" value="${n}"${n === val ? ' checked' : ''}><span>${icon(n, 22)}</span></label>`).join('')}</div>`, false);
+    case 'image': return wrap(imageField(val, f), false);
+    case 'images': return wrap(`<div class="imgs-field" data-max="${f.max || 1600}"><div class="imgs-grid">${(val || []).map(thumbHTML).join('')}</div>
+        <label class="btn btn-sm btn-ghost">${icon('plus', 16)} เพิ่มรูป<input type="file" accept="image/*" multiple class="sr-only"></label><p class="img-status" aria-live="polite"></p></div>`, false);
+    case 'list': form.listDefs[f.k] = f;
+      return wrap(`<div class="list-items">${(val || []).map(it => subItemHTML(it, f)).join('')}</div>
+        <button type="button" class="btn btn-sm btn-ghost" data-list-add>${icon('plus', 16)} ${esc(f.addLabel || 'เพิ่ม')}</button>`, false);
+    default: return wrap(`<input id="${id}" type="text" value="${esc(val || '')}">`);
+  }
+}
+function imageField(val, f) {
+  return `<div class="img-field" data-value="${esc(val || '')}" data-max="${f.max || 1600}"${f.png ? ' data-png' : ''}>
+    <div class="img-prev">${val ? `<img ${imgAttrs(val)}>` : `<span>${icon('image', 28)}ยังไม่มีรูป</span>`}</div>
+    <div class="img-actions">
+      <label class="btn btn-sm">${icon('upload', 16)} อัปโหลดรูป<input type="file" accept="image/*" class="sr-only"></label>
+      <button type="button" class="btn btn-sm btn-ghost" data-img-url>ใส่ลิงก์รูป</button>
+      <button type="button" class="btn btn-sm btn-ghost danger" data-img-clear${val ? '' : ' hidden'}>${icon('trash', 15)} เอารูปออก</button>
+    </div>
+    <input type="text" class="img-url" inputmode="url" autocapitalize="off" placeholder="วางลิงก์รูป https://… แล้วกด Enter" hidden>
+    <p class="img-status" aria-live="polite"></p>
+  </div>`;
+}
+const thumbHTML = ref => `<span class="imgs-thumb" data-ref="${esc(ref)}"><img ${imgAttrs(ref)}><button type="button" class="imgs-x" aria-label="เอารูปนี้ออก">${icon('x', 14)}</button></span>`;
+function subItemHTML(it, f) {
+  return `<div class="sub-item" data-orig="${esc(JSON.stringify(it || {}))}"><div class="sub-grid">${f.fields.map(sf => {
+    const v = (it || {})[sf.k] || '';
+    const ctl = sf.type === 'select'
+      ? `<select data-sk="${sf.k}">${[...new Set([...sf.options, v].filter(Boolean))].map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : `<input data-sk="${sf.k}" type="text" value="${esc(sf.type === 'url' && !hasLink(v) ? '' : v)}"${sf.type === 'url' ? ' inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://…"' : ''}>`;
+    return `<label class="sub-f"><span>${esc(sf.label)}</span>${ctl}</label>`; }).join('')}</div>
+    <button type="button" class="icon-btn sm danger sub-x" aria-label="ลบรายการนี้">${icon('trash', 16)}</button></div>`;
+}
+function showForm(k, idx, focus) {
+  const s = SECTIONS[k];
+  const isNew = idx === 'new';
+  const item = s.single ? SITE : (isNew ? s.blank() : (SITE[s.list] || [])[idx]);
+  if (!item) return back();
+  form = { k, idx, uploaded: new Set(), busy: 0, listDefs: {}, dirty: false };
+  $('#drawerTitle').textContent = s.single ? s.title : (isNew ? s.addLabel : `แก้ไข${s.title}`);
+  const fields = typeof s.fields === 'function' ? s.fields() : s.fields;
+  $('#drawerBody').innerHTML = `<form class="d-form" id="dForm" novalidate>${fields.map(f => fieldHTML(f, f.k ? getPath(item, f.k) : null)).join('')}</form>`;
+  const foot = $('#drawerFoot');
+  foot.innerHTML = `${!s.single && !isNew ? `<button type="button" class="btn btn-ghost btn-sm danger" data-del-form>${icon('trash', 16)} ลบ</button>` : ''}<span class="spacer"></span>
+    <button type="button" class="btn btn-ghost" data-cancel>ยกเลิก</button>
+    <button type="button" class="btn btn-orange" data-save>${icon('save', 16)} บันทึก</button>`;
+  foot.hidden = false;
+  if (focus) { const t = $(`#dForm [data-k="${focus}"]`); if (t) setTimeout(() => { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); }, 60); }
+  else { const first = $('#dForm input:not([type=file]):not([type=radio]), #dForm textarea'); if (first && isNew) setTimeout(() => first.focus({ preventScroll: true }), 60); }
+}
+function collectForm() {
+  const out = {}, errors = [];
+  $$('#dForm .d-field').forEach(w => {
+    const k = w.dataset.k, t = w.dataset.type; let v;
+    if (t === 'image') v = $('.img-field', w).dataset.value || '';
+    else if (t === 'images') v = $$('.imgs-thumb', w).map(x => x.dataset.ref);
+    else if (t === 'icon') v = ($('input:checked', w) || {}).value || 'star';
+    else if (t === 'lines') v = $('textarea', w).value.split('\n').map(x => x.trim()).filter(Boolean);
+    else if (t === 'list') v = $$('.sub-item', w).map(si => { const o = JSON.parse(si.dataset.orig || '{}'); $$('[data-sk]', si).forEach(inp => { o[inp.dataset.sk] = inp.value.trim(); }); return o; }).filter(o => o.title);
+    else if (t === 'url') v = cleanUrl($('input', w).value) || '';
+    else if (t === 'body') v = $('textarea', w).value.replace(/\r/g, '').trim();
+    else v = ($('input, textarea, select', w) || { value: '' }).value.trim();
+    if (w.hasAttribute('data-required') && (Array.isArray(v) ? !v.length : !v)) errors.push(w);
+    out[k] = v;
+  });
+  return { out, errors };
+}
+async function saveForm() {
+  if (!form) return;
+  if (form.busy) return toast('กรุณารอให้ย่อรูปเสร็จก่อน');
+  const { out, errors } = collectForm();
+  $$('#dForm .invalid').forEach(x => x.classList.remove('invalid'));
+  if (errors.length) {
+    errors.forEach(w => w.classList.add('invalid'));
+    errors[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return toast('กรุณากรอกช่องที่มีเครื่องหมาย * ให้ครบ');
+  }
+  const f = form, s = SECTIONS[f.k];
+  const label = s.single ? '' : (out.title || out.name || out.caption || '');
+  const message = s.single ? 'แก้ไขการตั้งค่าเว็บไซต์' : `${f.idx === 'new' ? 'เพิ่ม' : 'แก้ไข'}${s.title}${label ? ': ' + label : ''}`;
+  const ok = await commit(() => {
+    if (s.single) { Object.entries(out).forEach(([k, v]) => setPath(SITE, k, v)); return; }
+    const arr = SITE[s.list] = SITE[s.list] || [];
+    const item = f.idx === 'new' ? s.blank() : clone(arr[f.idx]);
+    Object.entries(out).forEach(([k, v]) => setPath(item, k, v));
+    if (s.after) s.after(item);
+    if (f.idx === 'new') { if (s.addTop) arr.unshift(item); else arr.push(item); } else arr[f.idx] = item;
+  }, s.single ? 'บันทึกการตั้งค่าแล้ว ✓' : (f.idx === 'new' ? `เพิ่ม${s.title}แล้ว ✓` : 'บันทึกการแก้ไขแล้ว ✓'), message);
+  if (ok) { f.uploaded.clear(); f.dirty = false; back(); }
+}
+function cleanupForm() {
+  if (!form) return;
+  const refs = collectRefs(SITE);
+  form.uploaded.forEach(p => { if (!refs.has(p)) { PENDING.delete(p); delete LOCAL_IMAGES[p]; } });
+  form = null;
+}
+async function handleFiles(input) {
+  const f = form; if (!f) return;
+  const files = [...input.files]; input.value = '';
+  const single = input.closest('.img-field'), multi = input.closest('.imgs-field');
+  const box = single || multi, status = $('.img-status', box);
+  const max = +box.dataset.max || 1600, png = box.hasAttribute('data-png');
+  for (const file of (single ? files.slice(0, 1) : files)) {
+    f.busy++; f.dirty = true;
+    status.textContent = `กำลังย่อรูป “${file.name}”…`;
+    try {
+      const data = await compressImage(file, max, png);
+      const path = `${CMS.uploadDir}${todayISO().slice(0, 7)}/${newId('img-')}.${data.startsWith('data:image/png') ? 'png' : 'jpg'}`;
+      LOCAL_IMAGES[path] = data; PENDING.add(path); f.uploaded.add(path);
+      if (single) setImageValue(single, path);
+      else $('.imgs-grid', multi).insertAdjacentHTML('beforeend', thumbHTML(path));
+      status.textContent = `พร้อมแล้ว (${Math.round(data.length * 0.75 / 1024)} KB) — รูปจะขึ้น GitHub เมื่อกดบันทึก`;
+    } catch (e) { status.textContent = errMsg(e); console.error(e); }
+    finally { f.busy--; }
+  }
+}
+function setImageValue(box, ref) {
+  box.dataset.value = ref;
+  $('.img-prev', box).innerHTML = ref ? `<img ${imgAttrs(ref)}>` : `<span>${icon('image', 28)}ยังไม่มีรูป</span>`;
+  $('[data-img-clear]', box).hidden = !ref;
+  if (form) form.dirty = true;
+}
+function confirmTap(btn, label) {
+  if (btn.classList.contains('confirm')) return true;
+  $$('#drawer .confirm').forEach(b => { b.classList.remove('confirm'); b.innerHTML = b.dataset.html; });
+  btn.dataset.html = btn.innerHTML; btn.classList.add('confirm'); btn.textContent = label;
+  setTimeout(() => { if (btn.isConnected && btn.classList.contains('confirm')) { btn.classList.remove('confirm'); btn.innerHTML = btn.dataset.html; } }, 4000);
+  return false;
+}
+async function removeItem(k, i) {
+  const s = SECTIONS[k], it = SITE[s.list][i];
+  const label = it ? (it.title || it.name || it.caption || '') : '';
+  return commit(() => { SITE[s.list].splice(i, 1); }, 'ลบแล้ว', `ลบ${s.title}${label ? ': ' + label : ''}`);
+}
+
+$('#drawer').addEventListener('click', async e => {
+  const t = e.target;
+  if (t.closest('[data-drawer-close]')) return closeDrawer();
+  if (t.closest('#drawerBack')) return back();
+  if (t.closest('[data-go-account]')) return go({ type: 'account' });
+  const sa = t.closest('[data-save-account]'); if (sa) return saveAccount(sa);
+  const g = t.closest('[data-go]');
+  if (g) return go(SECTIONS[g.dataset.go].single ? { type: 'form', sec: g.dataset.go, idx: null } : { type: 'list', sec: g.dataset.go });
+  const nw = t.closest('[data-new]'); if (nw) return go({ type: 'form', sec: nw.dataset.new, idx: 'new' });
+  const ed = t.closest('[data-edit-idx]'); if (ed) return go({ type: 'form', sec: curSec(), idx: +ed.dataset.editIdx });
+  const mv = t.closest('[data-move]');
+  if (mv) {
+    const k = curSec(), arr = SITE[SECTIONS[k].list], i = +mv.dataset.idx, j = i + +mv.dataset.move;
+    if (j < 0 || j >= arr.length) return;
+    await commit(() => { [arr[i], arr[j]] = [arr[j], arr[i]]; }, 'จัดลำดับแล้ว', `จัดลำดับ${SECTIONS[k].title}`);
+    return showList(k);
+  }
+  const del = t.closest('[data-del]');
+  if (del) { if (!confirmTap(del, 'ยืนยันลบ?')) return; const k = curSec(); await removeItem(k, +del.dataset.del); return showList(k); }
+  const delF = t.closest('[data-del-form]');
+  if (delF && form) {
+    if (!confirmTap(delF, 'แตะอีกครั้งเพื่อลบ')) return;
+    const { k, idx } = form;
+    if (await removeItem(k, idx)) back();
+    return;
+  }
+  if (t.closest('[data-save]')) return saveForm();
+  if (t.closest('[data-cancel]')) return back();
+  if (t.closest('#dBackup')) return downloadBackup();
+  const iu = t.closest('[data-img-url]');
+  if (iu) { const inp = $('.img-url', iu.closest('.img-field')); inp.hidden = !inp.hidden; if (!inp.hidden) inp.focus(); return; }
+  const ic = t.closest('[data-img-clear]'); if (ic) return setImageValue(ic.closest('.img-field'), '');
+  const ix = t.closest('.imgs-x'); if (ix) { ix.closest('.imgs-thumb').remove(); if (form) form.dirty = true; return; }
+  const la = t.closest('[data-list-add]');
+  if (la && form) { const w = la.closest('.d-field'); $('.list-items', w).insertAdjacentHTML('beforeend', subItemHTML({}, form.listDefs[w.dataset.k])); const inp = $('.list-items .sub-item:last-child input', w); if (inp) inp.focus(); return; }
+  const sx = t.closest('.sub-x'); if (sx) { sx.closest('.sub-item').remove(); return; }
+});
+$('#drawer').addEventListener('change', e => {
+  if (e.target.matches('input[type=file]')) return handleFiles(e.target);
+  if (e.target.matches('.img-url')) { const v = cleanUrl(e.target.value); if (hasLink(v)) { setImageValue(e.target.closest('.img-field'), v); e.target.hidden = true; e.target.value = ''; } }
+  if (form) form.dirty = true;
+});
+$('#drawer').addEventListener('input', () => { if (form) form.dirty = true; });
+$('#drawer').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('.img-url')) { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); }
+});
+$('#drawer').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'accForm') saveAccount($('[data-save-account]')); else saveForm(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#loginModal').hidden) closeModal('#loginModal');
+  else if (!$('#setupModal').hidden) closeModal('#setupModal');
+  else if (!$('#drawer').hidden) closeDrawer();
+});
+
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify(SITE, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `pcshssk-content-backup-${todayISO()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('ดาวน์โหลดไฟล์สำรองแล้ว (รูปภาพอยู่ในโฟลเดอร์ uploads ของ repo)');
+}
+
+/* ---------- เปิดหน้า #/admin เพื่อเข้าสู่ระบบได้เร็ว ---------- */
+function adminShortcut() {
+  if (location.hash !== '#/admin') return;
+  history.replaceState(null, '', location.pathname + location.search + '#/');
+  route();
+  $('#editSiteBtn').click();
+}
+window.addEventListener('hashchange', adminShortcut);
+document.addEventListener('pagechange', () => { if (textMode) setTextMode(true); });
+
+/* ---------- start: โหลดเนื้อหาล่าสุดจาก content.json ---------- */
+function applyData(d) { if (d && typeof d === 'object') Object.keys(d).forEach(k => { SITE[k] = d[k]; }); }
+let lastRaw = null;
+try { lastRaw = localStorage.getItem(CACHE_KEY); if (lastRaw) { applyData(JSON.parse(lastRaw)); refresh(); } } catch (e) { lastRaw = null; }
+if (!lastRaw) { document.documentElement.classList.add('cms-loading'); setTimeout(() => document.documentElement.classList.remove('cms-loading'), 3000); }
+(location.protocol === 'file:' ? Promise.resolve(null) : fetch(CMS.contentFile + '?v=' + Date.now(), { cache: 'no-store' }))
+  .then(r => r && r.ok ? r.json() : null)
+  .then(d => {
+    if (!d || (d._updated || 0) < (SITE._updated || 0)) return;   // GitHub Pages ยังไม่อัปเดต ใช้ข้อมูลที่ใหม่กว่า
+    const raw = JSON.stringify(d);
+    if (raw === lastRaw) return;
+    applyData(d); lastRaw = raw;
+    try { localStorage.setItem(CACHE_KEY, raw); } catch (e) { /* ignore */ }
+    refresh();
+  })
+  .catch(() => { /* เปิดจากไฟล์ในเครื่อง หรือยังไม่มี content.json — ใช้ข้อมูลในไฟล์ */ })
+  .finally(() => document.documentElement.classList.remove('cms-loading'));
+try { const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); if (s && s.token) startSession(s); } catch (e) { /* ignore */ }
+adminShortcut();
+})();
+</script>
+</body>
+</html>
