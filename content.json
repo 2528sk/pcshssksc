@@ -2,7 +2,7 @@
   "shortName": "สภานักเรียน จภ.สระแก้ว",
   "school": "โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
   "academicYear": "2569",
-  "brandTitle": "สภานักเรียน จภ.สระแก้ว",
+  "brandTitle": "คณะกรรมการนักเรียน จภ.สระแก้ว",
   "brandSub": "PCSHSSK Student Council",
   "logo": "",
   "heroImage": "",
@@ -24,26 +24,26 @@
     {
       "name": "Instagram",
       "icon": "instagram",
-      "url": "#"
+      "url": ""
     },
     {
       "name": "Facebook",
       "icon": "facebook",
-      "url": "#"
+      "url": ""
     },
     {
       "name": "TikTok",
       "icon": "tiktok",
-      "url": "#"
+      "url": ""
     },
     {
       "name": "LINE OpenChat",
       "icon": "line",
-      "url": "#"
+      "url": ""
     }
   ],
   "links": {
-    "constitution": "#"
+    "constitution": ""
   },
   "credit": "ขอขอบคุณฝ่ายสารสนเทศและเทคโนโลยี สภานักเรียน ที่ดูแลเว็บไซต์นี้",
   "leaders": [
@@ -540,5 +540,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1795787696023
+  "_updated": 1795788101623
 }
