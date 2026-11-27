@@ -2,8 +2,8 @@
   "shortName": "สภานักเรียน จภ.สระแก้ว",
   "school": "โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
   "academicYear": "2569",
-  "brandTitle": "คณะกรรมการนักเรียน จภ.สระแก้ว",
-  "brandSub": "PCSHSSK Student Council",
+  "brandTitle": "คณะกรรมการนักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
+  "brandSub": "Princess Chulabhorn Science High School Sakaeo Student Council",
   "logo": "uploads/2026-11/img-mwz1ytg8fc8y.png",
   "heroImage": "",
   "missionImage": "",
@@ -540,5 +540,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1795788588010
+  "_updated": 1795788741641
 }
