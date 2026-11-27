@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "note": "โทเคน GitHub ที่เข้ารหัสด้วยรหัสผ่านผู้ดูแล — อย่าแก้ไขไฟล์นี้",
+  "user": "pcshssk67",
+  "kdf": "PBKDF2-SHA256",
+  "iter": 600000,
+  "salt": "kXUl34awHfdfajSylhKRjg==",
+  "iv": "NBQ5eOsxw5goWwAC",
+  "data": "DkFTXwLFogHlur6BD79m/cfiQ+Otm8wstIH1N9zzKEn57wnCIBGb4GpsJpUY9hpJNgehl9E+U+VKKTDuc3j7oYknrHbdqjz8gKI47P6HwcBEwDzMWVmOsh4HOeN+x8wUPt1BjKNXksb6kPabUOWZAFfzTBG73JaC7OQiuGmczTulz3E5b4k81P6x8YQiO6ZDdpnxIXOa6V7olaTB7cT7PIW1TGEGZjyLCmr2xeBMpS/9juKuRDY=",
+  "at": 1795787695634
+}
