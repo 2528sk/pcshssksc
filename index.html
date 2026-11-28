@@ -450,6 +450,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .login-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;margin-bottom:16px}
 .form-error{background:#fdecea;color:#a12c1c;font-family:var(--sans);font-size:14.5px;padding:10px 14px;border-left:3px solid #c0392b}
 .modal-card.wide{max-width:580px}
+.link-btn{border:0;background:none;padding:0;font:inherit;color:var(--navy);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px;cursor:pointer}
 .modal-card .d-h{font-size:17px;margin-top:4px}
 .form-note code,.d-note code{background:var(--cream-dk);padding:1px 6px;font-size:13px;word-break:break-all}
 .d-note a{color:var(--navy)}
@@ -2442,9 +2443,11 @@ async function openAuth(auth, user, password) {
   } catch (e) { throw code('bad-login'); }
 }
 async function loadAuth() {
-  let remote = null, local = null;
-  try { const r = await fetch(CMS.authFile + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) remote = await r.json(); } catch (e) { /* ignore */ }
+  let remote = null, local = null, missing = false;
+  try { const r = await fetch(CMS.authFile + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) remote = await r.json(); else if (r.status === 404) missing = true; } catch (e) { /* ignore */ }
   try { local = JSON.parse(localStorage.getItem(AUTH_CACHE) || 'null'); } catch (e) { /* ignore */ }
+  /* ไฟล์ถูกลบใน GitHub แล้ว: ทิ้งสำเนาเก่าในเครื่อง (เก็บไว้เฉพาะช่วง 15 นาทีแรกหลังตั้งค่า ที่ Pages อาจยังไม่อัปเดต) */
+  if (missing && local && Date.now() - (local.at || 0) > 15 * 60 * 1000) { try { localStorage.removeItem(AUTH_CACHE); } catch (e) { /* ignore */ } local = null; }
   if (remote && local && (local.at || 0) > (remote.at || 0)) return local;   // ไฟล์บน Pages อาจยังไม่อัปเดต
   return remote || local;
 }
@@ -2679,7 +2682,7 @@ document.body.insertAdjacentHTML('beforeend', `
       <div class="field"><label for="lgPass">รหัสผ่าน</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
       <p class="form-error" id="loginError" role="alert" hidden></p>
       <button class="btn btn-lg btn-block" type="submit" id="loginBtn">เข้าสู่ระบบ</button>
-      <p class="form-note">ลืมรหัสผ่าน? ลบไฟล์ <code>${CMS.authFile}</code> ใน repo บน GitHub แล้วกด “แก้ไขเว็บไซต์” อีกครั้งเพื่อตั้งค่าใหม่</p>
+      <p class="form-note">ลืมรหัสผ่าน? <button type="button" class="link-btn" id="forgotBtn">ตั้งรหัสผ่านใหม่ด้วย GitHub token</button></p>
     </form>
   </div>
 </div>
@@ -2689,7 +2692,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <button type="button" class="icon-btn modal-x" data-modal-close aria-label="ปิด">${icon('x', 22)}</button>
     <div class="login-ic">${icon('sliders', 26)}</div>
     <h2 id="setupTitle">ตั้งค่าระบบแก้ไขครั้งแรก</h2>
-    <p class="form-note" style="margin-top:6px">เชื่อมเว็บนี้กับ repository บน GitHub ทำเพียงครั้งเดียว วิธีสร้างโทเคนอยู่ในไฟล์ README.md</p>
+    <p class="form-note" style="margin-top:6px" id="setupIntro">เชื่อมเว็บนี้กับ repository บน GitHub ทำเพียงครั้งเดียว วิธีสร้างโทเคนอยู่ในไฟล์ README.md</p>
     <form class="form" id="setupForm" novalidate>
       <h3 class="d-h">1. Repository ของเว็บนี้</h3>
       <div class="row2">
@@ -2757,8 +2760,20 @@ $('#editSiteBtn').addEventListener('click', async () => {
   AUTH = await loadAuth();
   btn.disabled = false;
   if (AUTH) { $('#loginError').hidden = true; openModal('#loginModal'); }
-  else { $('#setupError').hidden = true; openModal('#setupModal'); }
+  else openSetup(false);
 });
+let SETUP_RESET = false;
+function openSetup(reset) {
+  SETUP_RESET = reset;
+  $('#setupTitle').textContent = reset ? 'ตั้งรหัสผ่านใหม่' : 'ตั้งค่าระบบแก้ไขครั้งแรก';
+  $('#setupIntro').textContent = reset
+    ? 'ใส่ GitHub token ของ repo นี้ แล้วตั้งรหัสผ่านใหม่ เนื้อหาบนเว็บจะไม่หาย — ถ้าไม่ได้เก็บโทเคนไว้ ให้กด Regenerate token ที่โทเคนเดิมใน GitHub'
+    : 'เชื่อมเว็บนี้กับ repository บน GitHub ทำเพียงครั้งเดียว วิธีสร้างโทเคนอยู่ในไฟล์ README.md';
+  $('#setupBtn').textContent = $('#setupBtn').dataset.label = reset ? 'ตั้งรหัสผ่านใหม่' : 'เชื่อมต่อและบันทึก';
+  if (reset && AUTH && AUTH.user) $('#suUser').value = AUTH.user;
+  $('#setupError').hidden = true; openModal('#setupModal');
+}
+$('#forgotBtn').addEventListener('click', () => { closeModal('#loginModal'); openSetup(true); });
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const u = $('#lgUser').value.trim(), p = $('#lgPass').value, btn = $('#loginBtn');
@@ -2794,14 +2809,14 @@ $('#setupForm').addEventListener('submit', async e => {
     const files = [{ path: CMS.authFile, text: JSON.stringify(auth, null, 2) + '\n' }];
     if ((await gh.readText(CMS.contentFile)) === null) { SITE._updated = Date.now(); files.push({ path: CMS.contentFile, text: JSON.stringify(SITE, null, 2) + '\n' }); }
     if ((await gh.readText('.nojekyll')) === null) files.push({ path: '.nojekyll', text: '\n' });
-    await makeGH(s).commit('ตั้งค่าระบบแก้ไขเว็บไซต์', files);
+    await makeGH(s).commit(SETUP_RESET ? 'ตั้งรหัสผ่านผู้ดูแลเว็บไซต์ใหม่' : 'ตั้งค่าระบบแก้ไขเว็บไซต์', files);
     try { localStorage.setItem(AUTH_CACHE, JSON.stringify(auth)); } catch (x) { /* ignore */ }
     AUTH = auth; $('#suPass').value = $('#suPass2').value = $('#suToken').value = '';
     closeModal('#setupModal');
     startSession(Object.assign({}, s, { user: auth.user }));
-    toast('ตั้งค่าเสร็จแล้ว ✓ เข้าสู่ระบบเรียบร้อย');
+    toast(SETUP_RESET ? 'ตั้งรหัสผ่านใหม่แล้ว ✓ เข้าสู่ระบบเรียบร้อย' : 'ตั้งค่าเสร็จแล้ว ✓ เข้าสู่ระบบเรียบร้อย');
   } catch (ex) { showErr('#setupError', ex); if (!ex.status && !/missing|weak-password|mismatch/.test(ex.code || '')) console.error(ex); }
-  finally { btn.disabled = false; btn.textContent = 'เชื่อมต่อและบันทึก'; }
+  finally { btn.disabled = false; btn.textContent = btn.dataset.label || 'เชื่อมต่อและบันทึก'; }
 });
 
 function startSession(s) {
