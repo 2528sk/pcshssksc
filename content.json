@@ -38,7 +38,20 @@
     }
   ],
   "opportunities": [],
-  "library": [],
+  "library": [
+    {
+      "title": "สรุปชีวะ PNS",
+      "type": "สรุปเนื้อหา",
+      "subject": "ชีววิทยา",
+      "grade": "ม.5/7",
+      "year": "",
+      "url": "uploads/summaries/20261129-004048-hpdd7y/01-PNS.pdf",
+      "desc": "PNS ชีวะม.5",
+      "author": "สิริกร เสริมทอง",
+      "points": 10,
+      "submissionId": "20261129-004048-hpdd7y"
+    }
+  ],
   "points": {
     "target": 100,
     "submitUrl": "",
@@ -584,5 +597,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1795887705910
+  "_updated": 1795887717949
 }
