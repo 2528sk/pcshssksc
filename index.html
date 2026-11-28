@@ -70,7 +70,16 @@ button{font:inherit;color:inherit}
 .brand-logo{width:52px;height:52px;flex:none;display:grid;place-items:center}
 .brand-logo svg,.brand-logo img{width:100%;height:100%;object-fit:contain}
 .brand-name{font-size:24px;line-height:1.25;white-space:nowrap}
-.brand-name small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);opacity:.85}
+.brand-name small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);opacity:.85;overflow:hidden;text-overflow:ellipsis}
+/* ชื่อเว็บยาว: ตัดเป็น 2 บรรทัด ไม่ดันเมนู */
+.brand.long .brand-name{font-size:16.5px;line-height:1.3;max-width:285px;white-space:normal;min-width:0}
+.brand.long #brandTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.brand.long .brand-name small{font-size:10px;letter-spacing:.05em;white-space:nowrap;margin-top:2px}
+.site-header.collapsed .brand{flex:0 1 auto;min-width:0}
+/* เมนูยาวเกินหนึ่งแถว: ย้ายเมนูลงแถวที่สอง */
+.site-header.stacked .nav{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:4px}
+.site-header.stacked .nav>nav{order:3;flex-basis:100%}
+.site-header.stacked .menu{margin-left:-10px;padding-bottom:8px}
 .menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
 .menu>li{position:relative}
 .menu .top{display:flex;align-items:center;gap:6px;padding:7px 13px;font-size:17px;line-height:1.5;color:#fff;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .15s}
@@ -534,11 +543,116 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   .d-row-act .icon-btn.sm[data-move]{display:none}
 }
 
+/* ---------- โครงการ ---------- */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--cream);border:1px solid var(--line);padding:32px 28px 28px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.section:not(.alt) .project{background:var(--paper)}
+.project:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(20,38,74,.12)}
+.p-num{position:absolute;top:14px;right:20px;font-size:54px;font-weight:700;line-height:1;color:var(--peach);pointer-events:none}
+.p-ic{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff}
+.project:nth-child(3n+2) .p-ic{background:var(--orange)}
+.project:nth-child(3n+3) .p-ic{background:var(--navy-lt)}
+.project h3{font-size:22px;line-height:1.45;color:var(--navy);margin-top:6px;padding-right:40px}
+.project p{color:var(--muted);font-size:16.5px;line-height:1.8}
+.project .link-arrow{margin-top:auto;align-self:flex-start;font-size:16px;white-space:normal}
+.projects.big .project{padding:38px 34px 32px}
+.project>.edit-chip{top:auto;bottom:16px;right:16px}
+
+/* ---------- ศูนย์รวมโอกาส ---------- */
+.toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;margin-bottom:28px}
+.toolbar .filters,.toolbar .tabs{margin-bottom:0}
+.toolbar .filters:empty{display:none}
+.opps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.opps>.empty,.libs>.empty{grid-column:1/-1}
+.opp{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--orange)}
+.section.alt .opp{background:var(--cream)}
+.opp.is-closed{border-top-color:#a9b2c2}
+.opp.is-closed h3,.opp.is-closed .opp-desc{color:var(--muted)}
+.opp-img{aspect-ratio:16/9;overflow:hidden;background:var(--cream-dk)}
+.opp-img img{width:100%;height:100%;object-fit:cover}
+.opp-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;flex:1}
+.opp-top{display:flex}
+.opp-cat{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:13.5px;color:var(--navy);background:var(--peach-lt);padding:4px 12px;border-radius:999px}
+.opp h3{font-size:21px;line-height:1.5;color:var(--navy)}
+.opp-meta{font-family:var(--sans);font-size:14.5px;color:var(--muted)}
+.opp-desc{font-size:16px;line-height:1.75;color:var(--ink)}
+.opp-deadline{display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:14.5px;color:var(--navy);margin-top:auto;padding-top:6px}
+.opp-deadline.urgent{color:var(--orange-dk);font-weight:600}
+.opp-deadline.closed{color:var(--muted)}
+.opp .btn{align-self:flex-start}
+.opp>.edit-chip,.lib>.edit-chip,.goal>.edit-chip{top:-13px;right:14px}
+
+/* ---------- คลังความรู้ ---------- */
+.lib-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.lib-search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);padding:0 14px;color:var(--muted)}
+.lib-search:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(229,122,46,.2)}
+.lib-search input{flex:1;border:0;outline:none;background:none;font-family:var(--sans);font-size:16px;padding:12px 0;color:var(--ink);min-width:0}
+#libSubject{font-family:var(--sans);font-size:16px;padding:12px 42px 12px 14px;border:1.5px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231d3461' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;color:var(--ink);border-radius:0;min-width:180px}
+.filter .count{opacity:.65;font-size:13px}
+.libs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lib{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);padding:22px}
+.lib-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.lib-ic{display:grid;place-items:center;width:42px;height:42px;background:var(--navy);color:#fff;flex:none}
+.lib[data-type="แนวข้อสอบ"] .lib-ic{background:var(--orange)}
+.lib[data-type="โครงงาน"] .lib-ic{background:var(--navy-lt)}
+.lib-type{font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+.lib-pts{margin-left:auto;font-family:var(--sans);font-size:12.5px;background:var(--peach);color:var(--orange-dk);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.lib h3{font-size:19px;line-height:1.5;color:var(--navy)}
+.lib-meta,.lib-author{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;color:var(--muted)}
+.lib-desc{font-size:15.5px;line-height:1.7;color:var(--ink)}
+.lib .btn{margin-top:auto;align-self:flex-start}
+
+/* ---------- ทุกสรุปมีค่า ---------- */
+.how{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:how}
+.how li{counter-increment:how;position:relative;background:var(--paper);border:1px solid var(--line);padding:26px 22px 24px}
+.how li::before{content:counter(how);position:absolute;top:14px;right:18px;font-size:42px;font-weight:700;line-height:1;color:var(--peach)}
+.how-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;margin-bottom:14px}
+.how li:nth-child(even) .how-ic{background:var(--orange)}
+.how h3{font-size:19px;color:var(--navy);margin-bottom:6px}
+.how p{font-size:15.5px;color:var(--muted);line-height:1.7}
+.goal{position:relative;display:grid;grid-template-columns:230px 1fr;background:var(--navy);color:#fff}
+.goal-num{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--orange);padding:30px 20px;text-align:center;font-family:var(--sans);font-size:15px}
+.goal-num b{font-family:var(--serif);font-size:72px;line-height:1.1}
+.goal-body{padding:30px 34px}
+.goal-body h3{font-size:19px;color:var(--peach);margin:0 0 10px}
+.goal-body .ticks{margin-bottom:22px;font-size:16.5px}
+.goal-body .ticks .ic{color:var(--orange-lt)}
+.goal .btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.goal .btn-ghost:hover{background:#fff;color:var(--navy)}
+.board-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.board-row{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;background:var(--cream);border:1px solid var(--line);padding:14px 22px 14px 14px}
+.rank{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cream-dk);color:var(--navy);font-weight:700;font-size:18px}
+.board-row:nth-child(1) .rank{background:#d9a336;color:#fff}
+.board-row:nth-child(2) .rank{background:#9aa6b8;color:#fff}
+.board-row:nth-child(3) .rank{background:#c07d4e;color:#fff}
+.who{min-width:0}
+.who b{display:block;font-size:17.5px;color:var(--navy)}
+.who small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+.bar{display:block;height:8px;background:var(--cream-dk);border-radius:999px;margin-top:8px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-lt));border-radius:999px}
+.board-row.done .bar span{background:linear-gradient(90deg,#3e8e5e,#6fbf8a)}
+.pts{font-size:26px;font-weight:700;color:var(--navy);text-align:right;line-height:1.1}
+.pts small{display:block;font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--muted)}
+@media (max-width:1140px){.how{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:960px){.projects,.opps,.libs{grid-template-columns:repeat(2,1fr)}.goal{grid-template-columns:1fr}.goal-num{flex-direction:row;gap:12px;padding:20px}.goal-num b{font-size:52px}}
+@media (max-width:680px){
+  .projects,.opps,.libs,.how{grid-template-columns:1fr}
+  .project{padding:26px 22px 24px}
+  .goal-body{padding:24px 20px}
+  .board-row{grid-template-columns:38px 1fr auto;gap:12px;padding:12px}
+  .rank{width:38px;height:38px;font-size:16px}
+  .pts{font-size:21px}
+  .toolbar{flex-direction:column}
+  #libSubject{flex:1}
+}
+
 /* ---------- responsive ---------- */
-@media (max-width:1140px){
+@media (max-width:900px){
   .menu{display:none}
   .burger{display:grid}
   .nav{height:74px}
+}
+@media (max-width:1140px){
   .people{grid-template-columns:repeat(4,1fr)}
   .values{grid-template-columns:repeat(2,1fr)}
   .res-list{grid-template-columns:repeat(2,1fr)}
@@ -590,6 +704,11 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   .numbered li::before{font-size:24px}
   .join{padding:26px 22px}
   .leader-msg{padding:30px 24px}
+}
+@media (max-width:680px){
+  .brand{flex:0 1 auto;min-width:0}
+  .brand.long .brand-name{font-size:14.5px;max-width:none}
+  .brand.long .brand-name small{display:none}
 }
 @media (max-width:400px){
   .brand-name{font-size:17px}
@@ -811,6 +930,17 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     </div>
   </section>
 
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="kicker" data-edit="home.projectsKicker">นโยบายสู่การลงมือทำ</p><h2 data-edit="home.projectsTitle">โครงการของสภานักเรียน</h2>
+          <p class="sub" data-edit="home.projectsText">สิ่งที่เราตั้งใจทำเพื่อนักเรียนทุกคน ผ่านเว็บไซต์สภานักเรียนแห่งนี้</p></div>
+        <a class="link-arrow" href="#/projects">ดูโครงการทั้งหมด <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+      <div class="projects" id="homeProjects"></div>
+    </div>
+  </section>
+
   <section class="section tint">
     <div class="container">
       <div class="section-head">
@@ -818,6 +948,16 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
         <a class="link-arrow" href="#/news">ดูข่าวทั้งหมด <i data-icon="arrow" data-size="18"></i></a>
       </div>
       <div class="cards" id="homeNews"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="homeOppsWrap" hidden>
+    <div class="container">
+      <div class="section-head">
+        <div><p class="kicker" data-edit="home.oppsKicker">ศูนย์รวมข้อมูลและสิทธิประโยชน์</p><h2 data-edit="home.oppsTitle">เปิดรับสมัครอยู่ตอนนี้</h2></div>
+        <a class="link-arrow" href="#/opportunities">ดูประกาศทั้งหมด <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+      <div class="opps" id="homeOpps"></div>
     </div>
   </section>
 
@@ -1101,6 +1241,106 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   </section>
 </section>
 
+<!-- =========================================================
+     โครงการของสภานักเรียน
+     ========================================================= -->
+<section class="page" data-page="projects" data-title="โครงการของสภานักเรียน" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>โครงการ</span></nav>
+      <h1 data-edit="projects.title">โครงการของสภานักเรียน</h1>
+      <p data-edit="projects.intro">นโยบายที่เราตั้งใจทำให้เกิดขึ้นจริง เพื่อให้นักเรียนทุกคนเข้าถึงข้อมูล โอกาส และความรู้ได้ง่ายขึ้น</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container"><div class="projects big" id="projectList"></div></div>
+  </section>
+</section>
+
+<!-- ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน -->
+<section class="page" data-page="opportunities" data-title="ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/projects">โครงการ</a></nav>
+      <h1 data-edit="opp.title">ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน</h1>
+      <p data-edit="opp.intro">ประกาศรวมกิจกรรมทางวิชาการ การแข่งขัน ค่าย ทุนการศึกษา และกิจกรรมของมหาวิทยาลัย ไว้ในที่เดียว อัปเดตโดยสภานักเรียน</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="filters" id="oppFilters" role="group" aria-label="กรองตามประเภท"></div>
+        <div class="tabs" role="tablist" aria-label="สถานะการรับสมัคร">
+          <button class="tab" role="tab" aria-selected="true" data-opp-when="open">เปิดรับอยู่</button>
+          <button class="tab" role="tab" aria-selected="false" data-opp-when="closed">ปิดรับแล้ว</button>
+        </div>
+      </div>
+      <div class="opps" id="oppList"></div>
+      <div class="join">
+        <div><h3 data-edit="opp.ctaTitle">เจอประกาศที่น่าสนใจ?</h3><p data-edit="opp.ctaText">ส่งข้อมูลมาให้สภานักเรียน เราจะช่วยประกาศให้เพื่อน ๆ ทุกคนได้เห็น</p></div>
+        <a class="btn" href="#/contact/other">แจ้งประกาศให้เรา <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ทุกสรุปมีค่า -->
+<section class="page" data-page="summaries" data-title="ทุกสรุปมีค่า" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/projects">โครงการ</a></nav>
+      <h1 data-edit="sum.title">ทุกสรุปมีค่า</h1>
+      <p data-edit="sum.intro">นักเรียนคนใดที่ทำสรุปแล้วนำมาแบ่งปันความรู้ให้ผู้อื่นผ่านเว็บสภา จะได้สะสมแต้ม เมื่อแต้มถึงเป้าหมายที่กำหนดไว้จะได้รับรางวัล</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="kicker" data-edit="sum.howKicker">ร่วมง่าย ๆ 4 ขั้นตอน</p><h2 data-edit="sum.howTitle">สะสมแต้มอย่างไร</h2></div></div>
+      <ol class="how">
+        <li><span class="how-ic"><i data-icon="pencil" data-size="24"></i></span><h3 data-edit="sum.s1t">ทำสรุป</h3><p data-edit="sum.s1d">สรุปเนื้อหาวิชาไหนก็ได้ หรือรวบรวมแนวข้อสอบ ให้อ่านแล้วเข้าใจง่าย</p></li>
+        <li><span class="how-ic"><i data-icon="upload" data-size="24"></i></span><h3 data-edit="sum.s2t">ส่งผ่านแบบฟอร์ม</h3><p data-edit="sum.s2d">แนบไฟล์หรือลิงก์สรุปของคุณผ่านแบบฟอร์มของสภานักเรียน</p></li>
+        <li><span class="how-ic"><i data-icon="check" data-size="24"></i></span><h3 data-edit="sum.s3t">ตรวจและเผยแพร่</h3><p data-edit="sum.s3d">ทีมสภานักเรียนตรวจความถูกต้อง แล้วนำขึ้นคลังความรู้ให้ทุกคนได้ใช้</p></li>
+        <li><span class="how-ic"><i data-icon="star" data-size="24"></i></span><h3 data-edit="sum.s4t">สะสมแต้ม รับรางวัล</h3><p data-edit="sum.s4d">ทุกสรุปที่เผยแพร่จะได้รับแต้ม เมื่อครบเป้าหมายรับรางวัลเลย</p></li>
+      </ol>
+      <div class="goal" id="pointsGoal"></div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="kicker" data-edit="sum.boardKicker">อัปเดตทุกครั้งที่มีสรุปใหม่</p><h2 data-edit="sum.boardTitle">ทำเนียบนักสรุป</h2></div>
+        <a class="link-arrow" href="#/library">ดูคลังความรู้ <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+      <div id="leaderboard"></div>
+    </div>
+  </section>
+</section>
+
+<!-- แหล่งรวมไฟล์สรุปเนื้อหาและคลังโครงงาน -->
+<section class="page" data-page="library" data-title="คลังความรู้" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/projects">โครงการ</a></nav>
+      <h1 data-edit="lib.title">แหล่งรวมไฟล์สรุปเนื้อหาและคลังโครงงาน</h1>
+      <p data-edit="lib.intro">รวบรวมแนวข้อสอบ ไฟล์สรุปเนื้อหา และโครงงานของรุ่นพี่ไว้ในที่เดียว ทุกไฟล์มาจากเพื่อนและพี่ ๆ ที่ร่วมแบ่งปันผ่านโครงการ “ทุกสรุปมีค่า”</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="lib-tools">
+        <div class="lib-search"><i data-icon="search" data-size="20"></i><label class="sr-only" for="libSearch">ค้นหาในคลังความรู้</label><input id="libSearch" type="search" placeholder="ค้นหาชื่อไฟล์ วิชา หรือชื่อผู้ส่ง…" autocomplete="off"></div>
+        <label class="sr-only" for="libSubject">เลือกวิชา</label><select id="libSubject"></select>
+      </div>
+      <div class="filters" id="libFilters" role="group" aria-label="กรองตามประเภท"></div>
+      <div class="libs" id="libList"></div>
+      <div class="join">
+        <div><h3 data-edit="lib.ctaTitle">มีสรุปดี ๆ อยากแบ่งปัน?</h3><p data-edit="lib.ctaText">ส่งมาเลย ได้ทั้งช่วยเพื่อนและสะสมแต้มกับโครงการ “ทุกสรุปมีค่า”</p></div>
+        <a class="btn" href="#/summaries">ส่งสรุปของฉัน <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+    </div>
+  </section>
+</section>
+
 <!-- 404 -->
 <section class="page" data-page="notfound" data-title="ไม่พบหน้า" hidden>
   <div class="container notfound">
@@ -1125,7 +1365,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
         <li><a href="#/about">พันธกิจและเป้าหมาย</a></li><li><a href="#/leaders">คณะกรรมการ</a></li><li><a href="#/committees">ฝ่ายงาน</a></li><li><a href="#" id="footConstitution">ธรรมนูญสภานักเรียน</a></li>
       </ul></div>
       <div><h4>สำหรับนักเรียน</h4><ul class="foot-links">
-        <li><a href="#/news">ข่าวสภานักเรียน</a></li><li><a href="#/events">ปฏิทินกิจกรรม</a></li><li><a href="#/gallery">ภาพกิจกรรม</a></li><li><a href="#/resources">แหล่งข้อมูล</a></li><li><a href="#/apps">บริการออนไลน์</a></li>
+        <li><a href="#/news">ข่าวสภานักเรียน</a></li><li><a href="#/events">ปฏิทินกิจกรรม</a></li><li><a href="#/gallery">ภาพกิจกรรม</a></li><li><a href="#/opportunities">ศูนย์รวมโอกาส</a></li><li><a href="#/library">คลังความรู้</a></li><li><a href="#/resources">แหล่งข้อมูล</a></li><li><a href="#/apps">บริการออนไลน์</a></li>
       </ul></div>
       <div><h4>ติดต่อ</h4><div class="foot-contact" id="footContact"></div></div>
     </div>
@@ -1180,6 +1420,34 @@ const SITE = {
   missionImage: '',
   text: {},      /* ข้อความบนหน้าเว็บที่แก้ผ่านโหมดแก้ไข */
   gallery: [],   /* ภาพกิจกรรม: { image, caption, date } */
+
+  /* โครงการของสภานักเรียน (แสดงในหน้าแรกและหน้าโครงการ) */
+  projects: [
+    { title: 'ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน', icon: 'megaphone',
+      desc: 'ประกาศรวมกิจกรรมทางวิชาการ การแข่งขัน ค่าย ทุนการศึกษา และกิจกรรมของมหาวิทยาลัย ผ่านเว็บสภา',
+      link: '#/opportunities', linkLabel: 'ดูประกาศทั้งหมด' },
+    { title: 'ทุกสรุปมีค่า', icon: 'star',
+      desc: 'นักเรียนคนใดที่ทำสรุปแล้วนำมาแบ่งปันความรู้ให้ผู้อื่นผ่านเว็บสภา จะได้สะสมแต้ม เมื่อแต้มถึงเป้าหมายที่กำหนดไว้จะได้รับรางวัล',
+      link: '#/summaries', linkLabel: 'ร่วมสะสมแต้ม' },
+    { title: 'แหล่งรวมไฟล์สรุปเนื้อหาและคลังโครงงาน', icon: 'book',
+      desc: 'รวบรวมแนวข้อสอบ ไฟล์สรุปเนื้อหา และรวบรวมโครงงานของรุ่นพี่ไว้ในที่เดียว',
+      link: '#/library', linkLabel: 'เข้าคลังความรู้' }
+  ],
+  /* ศูนย์รวมโอกาส: { title, category, org, deadline, grade, desc, url, image } */
+  opportunities: [],
+  /* คลังความรู้: { title, type, subject, grade, year, url, desc, author, points } */
+  library: [],
+  /* ทุกสรุปมีค่า: เป้าหมายแต้ม กติกา รางวัล และลิงก์แบบฟอร์มส่งสรุป */
+  points: {
+    target: 100,
+    submitUrl: '#',
+    rules: [
+      'ส่งไฟล์สรุปเนื้อหาหรือแนวข้อสอบที่ทำเอง ผ่านแบบฟอร์มของสภานักเรียน',
+      'สรุปที่ผ่านการตรวจและเผยแพร่ในคลังความรู้จะได้รับแต้ม',
+      'แต้มสะสมของทุกคนแสดงในทำเนียบนักสรุปบนหน้านี้'
+    ],
+    rewards: ['รางวัลสำหรับผู้ที่สะสมแต้มถึงเป้าหมาย จะประกาศให้ทราบเร็ว ๆ นี้']
+  },
 
   banner: {
     text: 'ส่งไอเดียกิจกรรมภาคเรียนที่ 2/2569 ถึงสภานักเรียน — ทุกเสียงมีความหมาย!',
@@ -1377,7 +1645,12 @@ const ICONS = {
   save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
   type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
   download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
-  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>'
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  tent:'<path d="M3.5 21 14 3M20.5 21 10 3M15.5 21 12 15l-3.5 6M2 21h20"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>'
 };
 const CAT = {
   'ประกาศ': { icon: 'megaphone', tone: 'navy' },
@@ -1385,6 +1658,9 @@ const CAT = {
   'รายงานการประชุม': { icon: 'clipboard', tone: 'slate' }
 };
 const TYPE_ICON = { 'PDF': 'file', 'Google Form': 'form', 'ลิงก์': 'link', 'รูปภาพ': 'image' };
+const OPP_CATS = { 'วิชาการ': 'book', 'การแข่งขัน': 'trophy', 'ค่าย': 'tent', 'ทุนการศึกษา': 'gift', 'มหาวิทยาลัย': 'landmark', 'อื่น ๆ': 'megaphone' };
+const LIB_TYPES = { 'สรุปเนื้อหา': 'file', 'แนวข้อสอบ': 'clipboard', 'โครงงาน': 'bulb' };
+const VIEW = { oppCat: 'ทั้งหมด', oppWhen: 'open', libType: 'ทั้งหมด' };
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -1458,6 +1734,7 @@ function navItems() {
     { label: 'เกี่ยวกับเรา', group: 'about', items: [
       { label: 'พันธกิจและเป้าหมาย', href: '#/about' },
       { label: 'ทำความรู้จักคณะกรรมการ', href: '#/leaders' },
+      { label: 'ฝ่ายงาน', href: '#/committees' },
       { label: 'ธรรมนูญสภานักเรียน', href: (SITE.links || {}).constitution, ext: true }
     ]},
     { label: 'ข่าวและกิจกรรม', group: 'news', items: [
@@ -1465,7 +1742,12 @@ function navItems() {
       { label: 'ปฏิทินกิจกรรม', href: '#/events' },
       { label: 'ภาพกิจกรรม', href: '#/gallery' }
     ]},
-    { label: 'ฝ่ายงาน', href: '#/committees', group: 'committees' },
+    { label: 'โครงการ', group: 'projects', items: [
+      { label: 'ศูนย์รวมข้อมูลและสิทธิประโยชน์', href: '#/opportunities' },
+      { label: 'ทุกสรุปมีค่า', href: '#/summaries' },
+      { label: 'คลังสรุปและโครงงาน', href: '#/library' },
+      { label: 'โครงการทั้งหมด', href: '#/projects' }
+    ]},
     { label: 'แหล่งข้อมูล', group: 'resources', items: [
       ...SITE.resources.map(g => ({ label: g.title, href: '#/resources/' + g.id })),
       { label: 'ดูทั้งหมด', href: '#/resources' }
@@ -1501,15 +1783,17 @@ function setActive(group) {
   $$('#menu > li').forEach(li => $('.top', li).classList.toggle('active', li.dataset.group === group));
   $$('#mobileMenu > li').forEach(li => { $('a, summary', li).classList.toggle('active', li.dataset.group === group); });
 }
+/* วางเมนู: แถวเดียวถ้าพอ → สองแถวถ้าชื่อเว็บยาว → ปุ่ม ☰ ถ้าจอแคบ */
 function fitNav() {
   const header = $('.site-header'), nav = $('.nav'), menu = $('#menu');
-  header.classList.remove('collapsed');
+  header.classList.remove('collapsed', 'stacked');
   if (getComputedStyle(menu).display === 'none') return;
-  const brandR = $('.brand').getBoundingClientRect().right;
-  const menuL = menu.getBoundingClientRect().left;
-  const overflow = nav.scrollWidth > nav.clientWidth + 1 || $('#searchBtn').getBoundingClientRect().right > nav.getBoundingClientRect().right + 1;
-  if (brandR + 8 > menuL || overflow) header.classList.add('collapsed');
-  else setMobileNav(false);
+  const overflow = () => nav.scrollWidth > nav.clientWidth + 1 || $('#searchBtn').getBoundingClientRect().right > nav.getBoundingClientRect().right + 1;
+  if ($('.brand').getBoundingClientRect().right + 8 <= menu.getBoundingClientRect().left && !overflow()) return setMobileNav(false);
+  header.classList.add('stacked');
+  const last = menu.lastElementChild;
+  if (last && last.getBoundingClientRect().right <= nav.getBoundingClientRect().right + 1 && !overflow()) return setMobileNav(false);
+  header.classList.replace('stacked', 'collapsed');
 }
 
 /* ---------- renderers ---------- */
@@ -1588,6 +1872,7 @@ function applyBrand() {
   box.innerHTML = SITE.logo ? `<img ${imgAttrs(SITE.logo, '')}>` : DEFAULT_LOGO;
   $('#brandTitle').textContent = SITE.brandTitle || SITE.shortName;
   $('#brandSub').textContent = SITE.brandSub || '';
+  $('.brand').classList.toggle('long', (SITE.brandTitle || SITE.shortName || '').length > 24);
   $('.brand').setAttribute('aria-label', `${SITE.brandTitle || SITE.shortName} — หน้าแรก`);
 }
 const TEXT_DEFAULTS = {};
@@ -1672,6 +1957,8 @@ function renderStatic() {
   const gal = SITE.gallery || [];
   $('#galleryGrid').innerHTML = gal.length ? galleryHTML(gal, 'gallery', true) : '<p class="empty">ยังไม่มีรูปภาพ ติดตามภาพบรรยากาศกิจกรรมได้เร็ว ๆ นี้</p>';
 
+  renderProjects(); renderOpportunities(); renderLibrary(); renderPoints();
+
   // contact & footer
   const c = SITE.contact || {};
   const socials = (SITE.social || []).map(s => `<a class="social" ${linkAttrs(s.url)} aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon, 20)}</a>`).join('');
@@ -1691,6 +1978,119 @@ function renderStatic() {
   });
 }
 
+/* ---------- โครงการ / ศูนย์รวมโอกาส / คลังความรู้ / ทุกสรุปมีค่า ---------- */
+function projectCard(p, i) {
+  return `<article class="project">${editChip('projects', i)}
+    <span class="p-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+    <div class="p-ic">${icon(p.icon || 'star', 28)}</div>
+    <h3>${esc(p.title)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+    ${hasLink(p.link) ? `<a class="link-arrow" ${linkAttrs(p.link)}>${esc(p.linkLabel || 'ดูเพิ่มเติม')} ${icon('arrow', 16)}</a>` : ''}
+  </article>`;
+}
+function renderProjects() {
+  const ps = SITE.projects || [];
+  $('#homeProjects').innerHTML = ps.map(projectCard).join('');
+  $('#homeProjects').closest('section').hidden = !ps.length;
+  $('#projectList').innerHTML = ps.length ? ps.map(projectCard).join('') : '<p class="empty">ยังไม่มีโครงการ</p>';
+}
+function oppStatus(o) {
+  if (!o.deadline) return { open: true, days: 1e9, label: 'ไม่ระบุวันปิดรับ', cls: '' };
+  const days = Math.round((parseDate(o.deadline) - today()) / 86400000);
+  if (days < 0) return { open: false, days, label: `ปิดรับแล้ว (${fmtShort(o.deadline)})`, cls: 'closed' };
+  return { open: true, days, label: `ปิดรับ ${fmtShort(o.deadline)} · ${days === 0 ? 'วันสุดท้าย!' : 'เหลือ ' + days + ' วัน'}`, cls: days <= 7 ? 'urgent' : '' };
+}
+function oppCard(o) {
+  const st = oppStatus(o), cat = o.category || 'อื่น ๆ';
+  const meta = [o.org, o.grade ? 'ระดับชั้น ' + o.grade : ''].filter(Boolean);
+  return `<article class="opp${st.open ? '' : ' is-closed'}">${editChip('opportunities', SITE.opportunities.indexOf(o))}
+    ${o.image ? `<div class="opp-img"><img ${imgAttrs(o.image, o.title)}></div>` : ''}
+    <div class="opp-body">
+      <div class="opp-top"><span class="opp-cat">${icon(OPP_CATS[cat] || 'megaphone', 15)}${esc(cat)}</span></div>
+      <h3>${esc(o.title)}</h3>
+      ${meta.length ? `<p class="opp-meta">${meta.map(esc).join(' · ')}</p>` : ''}
+      ${o.desc ? `<p class="opp-desc">${esc(o.desc)}</p>` : ''}
+      <p class="opp-deadline ${st.cls}">${icon('clock', 15)}${esc(st.label)}</p>
+      <a class="btn btn-sm" ${linkAttrs(o.url)}>ดูรายละเอียด ${icon('arrow', 15)}</a>
+    </div>
+  </article>`;
+}
+function renderOpportunities() {
+  const all = SITE.opportunities || [];
+  const catOf = o => o.category || 'อื่น ๆ';
+  const cats = ['ทั้งหมด', ...Object.keys(OPP_CATS).filter(c => all.some(o => catOf(o) === c)), ...[...new Set(all.map(catOf))].filter(c => !(c in OPP_CATS))];
+  if (!cats.includes(VIEW.oppCat)) VIEW.oppCat = 'ทั้งหมด';
+  $('#oppFilters').innerHTML = cats.length > 2 ? cats.map(c => `<button class="filter" data-opp-cat="${esc(c)}" aria-pressed="${c === VIEW.oppCat}">${esc(c)}</button>`).join('') : '';
+  $$('[data-opp-when]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.oppWhen === VIEW.oppWhen)));
+  const d = o => oppStatus(o).days;
+  const list = all.filter(o => (VIEW.oppCat === 'ทั้งหมด' || catOf(o) === VIEW.oppCat) && oppStatus(o).open === (VIEW.oppWhen === 'open'))
+    .sort((a, b) => VIEW.oppWhen === 'open' ? d(a) - d(b) : d(b) - d(a));
+  $('#oppList').innerHTML = list.length ? list.map(oppCard).join('')
+    : `<p class="empty">${VIEW.oppWhen === 'open' ? 'ยังไม่มีประกาศที่เปิดรับอยู่ตอนนี้ ติดตามได้เร็ว ๆ นี้' : 'ยังไม่มีประกาศที่ปิดรับแล้ว'}</p>`;
+  const open = all.filter(o => oppStatus(o).open).sort((a, b) => d(a) - d(b));
+  $('#homeOppsWrap').hidden = !open.length;
+  $('#homeOpps').innerHTML = open.slice(0, 3).map(oppCard).join('');
+}
+function libCard(x) {
+  const t = x.type || 'สรุปเนื้อหา', pts = Math.max(0, +x.points || 0);
+  const meta = [x.subject, x.grade, x.year ? 'ปีการศึกษา ' + x.year : ''].filter(Boolean);
+  return `<article class="lib" data-type="${esc(t)}">${editChip('library', SITE.library.indexOf(x))}
+    <div class="lib-head"><span class="lib-ic">${icon(LIB_TYPES[t] || 'file', 22)}</span><span class="lib-type">${esc(t)}</span>${pts ? `<span class="lib-pts">+${pts} แต้ม</span>` : ''}</div>
+    <h3>${esc(x.title)}</h3>
+    ${meta.length ? `<p class="lib-meta">${meta.map(esc).join(' · ')}</p>` : ''}
+    ${x.desc ? `<p class="lib-desc">${esc(x.desc)}</p>` : ''}
+    ${x.author ? `<p class="lib-author">${icon('users', 15)}โดย ${esc(x.author)}</p>` : ''}
+    <a class="btn btn-sm" ${linkAttrs(x.url)}>เปิดไฟล์ ${icon('external', 15)}</a>
+  </article>`;
+}
+function renderLibrary() {
+  const all = SITE.library || [];
+  const typeOf = x => x.type || 'สรุปเนื้อหา';
+  const types = ['ทั้งหมด', ...Object.keys(LIB_TYPES)];
+  if (!types.includes(VIEW.libType)) VIEW.libType = 'ทั้งหมด';
+  $('#libFilters').innerHTML = types.map(c => `<button class="filter" data-lib-type="${esc(c)}" aria-pressed="${c === VIEW.libType}">${esc(c)}${c === 'ทั้งหมด' ? '' : ` <span class="count">${all.filter(x => typeOf(x) === c).length}</span>`}</button>`).join('');
+  const sel = $('#libSubject'), cur = sel.value;
+  const subjects = [...new Set(all.map(x => (x.subject || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'th'));
+  sel.innerHTML = '<option value="">ทุกวิชา</option>' + subjects.map(v => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  sel.hidden = !subjects.length;
+  const q = $('#libSearch').value.trim().toLowerCase(), subj = sel.value;
+  const list = all.filter(x => (VIEW.libType === 'ทั้งหมด' || typeOf(x) === VIEW.libType)
+    && (!subj || (x.subject || '').trim() === subj)
+    && (!q || [x.title, x.subject, x.author, x.desc, x.grade, x.year].join(' ').toLowerCase().includes(q)));
+  $('#libList').innerHTML = list.length ? list.map(libCard).join('')
+    : `<p class="empty">${all.length ? 'ไม่พบไฟล์ที่ตรงกับการค้นหา' : 'คลังความรู้กำลังรอสรุปชิ้นแรกจากคุณ! ส่งสรุปผ่านโครงการ “ทุกสรุปมีค่า” ได้เลย'}</p>`;
+}
+/* แต้มคำนวณอัตโนมัติจากไฟล์ในคลังความรู้ (ชื่อผู้ส่ง + แต้มของแต่ละไฟล์) */
+function pointsBoard() {
+  const map = new Map();
+  (SITE.library || []).forEach(x => {
+    const name = (x.author || '').trim(), pts = Math.max(0, +x.points || 0);
+    if (!name || !pts) return;
+    const k = name.toLowerCase().replace(/\s+/g, ' ');
+    const e = map.get(k) || { name, pts: 0, n: 0 };
+    e.pts += pts; e.n += 1; map.set(k, e);
+  });
+  return [...map.values()].sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name, 'th'));
+}
+function renderPoints() {
+  const P = SITE.points || {}, target = Math.max(1, Math.round(+P.target) || 100);
+  const rules = P.rules || [], rewards = P.rewards || [];
+  $('#pointsGoal').innerHTML = `${editChip('points', 0, 'แก้ไขกติกาและรางวัล')}
+    <div class="goal-num"><span>เป้าหมาย</span><b>${target}</b><span>แต้ม</span></div>
+    <div class="goal-body">
+      ${rules.length ? `<h3>กติกา</h3><ul class="ticks">${rules.map(r => `<li>${icon('check', 18)}<span>${esc(r)}</span></li>`).join('')}</ul>` : ''}
+      ${rewards.length ? `<h3>รางวัล</h3><ul class="ticks">${rewards.map(r => `<li>${icon('gift', 18)}<span>${esc(r)}</span></li>`).join('')}</ul>` : ''}
+      <div class="cta-row"><a class="btn btn-orange" ${linkAttrs(P.submitUrl)}>${icon('upload', 18)} ส่งสรุปของฉัน</a><a class="btn btn-ghost" href="#/library">ดูคลังความรู้</a></div>
+    </div>`;
+  const board = pointsBoard();
+  $('#leaderboard').innerHTML = board.length ? `<ol class="board-list">${board.slice(0, 30).map((e, i) => {
+      const pct = Math.min(100, Math.round(e.pts / target * 100)), done = e.pts >= target;
+      return `<li class="board-row${done ? ' done' : ''}"><span class="rank">${i + 1}</span>
+        <div class="who"><b>${esc(e.name)}</b><small>${e.n} ไฟล์ · ${done ? 'ถึงเป้าหมายแล้ว 🎉' : `อีก ${target - e.pts} แต้มถึงเป้าหมาย`}</small>
+          <span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${target}" aria-valuenow="${Math.min(e.pts, target)}" aria-label="ความคืบหน้าของ ${esc(e.name)}"><span style="width:${pct}%"></span></span></div>
+        <span class="pts">${e.pts}<small>แต้ม</small></span></li>`; }).join('')}</ol>`
+    : '<p class="empty">ยังไม่มีผู้สะสมแต้ม มาเป็นนักสรุปคนแรกกันเถอะ!</p>';
+}
+
 function renderNewsList(cat) {
   const list = newsSorted().filter(n => cat === 'ทั้งหมด' || n.category === cat);
   $('#newsList').innerHTML = list.length ? list.map(newsCard).join('') : '<p class="empty">ยังไม่มีข่าวในหมวดนี้</p>';
@@ -1700,7 +2100,7 @@ function renderEventList(when) {
   const { up, past } = splitEvents();
   const list = when === 'past' ? past : up;
   $('#eventList').innerHTML = list.length ? list.map(e => eventRow(e, when === 'past')).join('') : `<p class="empty">${when === 'past' ? 'ยังไม่มีกิจกรรมที่ผ่านมา' : 'ยังไม่มีกิจกรรมที่กำลังจะมาถึง'}</p>`;
-  $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.when === when)));
+  $$('.tab[data-when]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.when === when)));
 }
 function renderArticle(id) {
   const n = SITE.news.find(x => x.id === decodeURIComponent(id || ''));
@@ -1747,7 +2147,7 @@ function stepLightbox(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length
 function closeLightbox() { $('#lightbox').hidden = true; document.body.style.overflow = ''; if (LB.last) LB.last.focus({ preventScroll: true }); }
 
 /* ---------- router ---------- */
-const GROUP = { home: 'home', about: 'about', leaders: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', committees: 'committees', resources: 'resources', apps: 'apps', contact: 'contact' };
+const GROUP = { home: 'home', about: 'about', leaders: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
 function currentRoute() {
   const h = location.hash.startsWith('#/') ? location.hash : '#/';
   const [p = '', param] = h.replace(/^#\/?/, '').split('/');
@@ -1793,7 +2193,11 @@ function buildIndex() {
     ['ฝ่ายงาน', 'ฝ่ายต่าง ๆ ในสภานักเรียน สมัครทีมงาน', '#/committees'],
     ['แหล่งข้อมูลโรงเรียน', 'ตาราง ระเบียบ แบบฟอร์ม คู่มือ', '#/resources'],
     ['บริการออนไลน์', 'เว็บแอป จองห้อง ข้อเสนอแนะ', '#/apps'],
-    ['ติดต่อเรา', 'อีเมล ห้องสภานักเรียน โซเชียล ส่งข้อความ', '#/contact']
+    ['ติดต่อเรา', 'อีเมล ห้องสภานักเรียน โซเชียล ส่งข้อความ', '#/contact'],
+    ['โครงการของสภานักเรียน', 'นโยบาย โครงการ', '#/projects'],
+    ['ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน', 'กิจกรรมวิชาการ การแข่งขัน ค่าย ทุนการศึกษา มหาวิทยาลัย', '#/opportunities'],
+    ['ทุกสรุปมีค่า', 'สะสมแต้ม ส่งสรุป รางวัล ทำเนียบนักสรุป', '#/summaries'],
+    ['คลังความรู้', 'ไฟล์สรุปเนื้อหา แนวข้อสอบ โครงงานรุ่นพี่', '#/library']
   ].map(([t, d, h]) => ({ t, d, h, type: 'หน้า' }));
   INDEX = [
     ...pages,
@@ -1802,7 +2206,9 @@ function buildIndex() {
     ...(SITE.gallery || []).filter(g => g.caption).map(g => ({ t: g.caption, d: g.date ? fmtShort(g.date) : 'ภาพกิจกรรม', h: '#/gallery', type: 'รูปภาพ' })),
     ...SITE.committees.map(c => ({ t: c.name, d: c.desc + ' ' + (c.tasks || []).join(' '), h: '#/committees', type: 'ฝ่ายงาน' })),
     ...SITE.resources.flatMap(g => (g.items || []).map(it => ({ t: it.title, d: `${g.title} · ${it.desc}`, h: hasLink(it.url) ? cleanUrl(it.url) : '#/resources/' + g.id, type: 'แหล่งข้อมูล' }))),
-    ...SITE.apps.map(a => ({ t: a.title, d: a.desc, h: hasLink(a.url) ? cleanUrl(a.url) : '#/apps', type: 'บริการ' }))
+    ...SITE.apps.map(a => ({ t: a.title, d: a.desc, h: hasLink(a.url) ? cleanUrl(a.url) : '#/apps', type: 'บริการ' })),
+    ...(SITE.opportunities || []).map(o => ({ t: o.title, d: [o.category, o.org, o.desc].filter(Boolean).join(' · '), h: '#/opportunities', type: 'โอกาส' })),
+    ...(SITE.library || []).map(x => ({ t: x.title, d: [x.type, x.subject, x.author].filter(Boolean).join(' · '), h: hasLink(x.url) ? cleanUrl(x.url) : '#/library', type: 'คลังความรู้' }))
   ];
 }
 const mark = (s, q) => { const e = esc(s); if (!q) return e; const qe = esc(q); const i = e.toLowerCase().indexOf(qe.toLowerCase()); return i < 0 ? e : e.slice(0, i) + '<mark>' + e.slice(i, i + qe.length) + '</mark>' + e.slice(i + qe.length); };
@@ -1858,12 +2264,17 @@ function bind() {
     if (lbBtn) { const a = lbBtn.dataset.lb; if (a === 'close') closeLightbox(); else stepLightbox(a === 'next' ? 1 : -1); return; }
     if (e.target.id === 'lightbox') { closeLightbox(); return; }
     const filt = e.target.closest('.filter');
-    if (filt) renderNewsList(filt.dataset.cat);
+    if (filt && filt.dataset.cat != null) renderNewsList(filt.dataset.cat);
+    if (filt && filt.dataset.oppCat != null) { VIEW.oppCat = filt.dataset.oppCat; renderOpportunities(); }
+    if (filt && filt.dataset.libType != null) { VIEW.libType = filt.dataset.libType; renderLibrary(); }
     const tab = e.target.closest('.tab');
-    if (tab) renderEventList(tab.dataset.when);
+    if (tab && tab.dataset.when) renderEventList(tab.dataset.when);
+    if (tab && tab.dataset.oppWhen) { VIEW.oppWhen = tab.dataset.oppWhen; renderOpportunities(); }
     if (e.target.closest('#shareBtn')) share();
   });
   $('#burger').addEventListener('click', () => setMobileNav($('#mobileNav').hidden));
+  $('#libSearch').addEventListener('input', renderLibrary);
+  $('#libSubject').addEventListener('change', renderLibrary);
   $('#searchBtn').addEventListener('click', openSearch);
   $('#searchInput').addEventListener('input', e => runSearch(e.target.value));
   $('#searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') { const f = $('.result'); if (f) f.click(); } });
@@ -2095,7 +2506,7 @@ async function compressImage(file, max, keepPng) {
 }
 
 /* ---------- schemas: ส่วนต่าง ๆ ที่แก้ไขได้ ---------- */
-const ICON_CHOICES = ['megaphone', 'star', 'clipboard', 'book', 'cap', 'home', 'bed', 'utensils', 'code', 'shield', 'leaf', 'users', 'calendar', 'clock', 'file', 'form', 'link', 'image', 'door', 'box', 'message', 'search', 'chart', 'bulb', 'mail', 'pin', 'heart', 'sliders'];
+const ICON_CHOICES = ['trophy', 'tent', 'gift', 'landmark', 'flag', 'megaphone', 'star', 'clipboard', 'book', 'cap', 'home', 'bed', 'utensils', 'code', 'shield', 'leaf', 'users', 'calendar', 'clock', 'file', 'form', 'link', 'image', 'door', 'box', 'message', 'search', 'chart', 'bulb', 'mail', 'pin', 'heart', 'sliders'];
 const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const SECTIONS = {
   settings: { title: 'โลโก้และข้อมูลเว็บไซต์', icon: 'sliders', desc: 'โลโก้ ชื่อเว็บ รูปหน้าแรก แถบประกาศ ข้อมูลติดต่อ', single: true,
@@ -2203,9 +2614,55 @@ const SECTIONS = {
       { k: 'icon', label: 'ไอคอน', type: 'icon' },
       { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
       { k: 'url', label: 'ลิงก์', type: 'url', hint: 'เช่น ลิงก์ Google Form, Glide หรือเว็บแอปอื่น' }
+    ] },
+  projects: { title: 'โครงการ', icon: 'flag', desc: 'นโยบายและโครงการที่แสดงในหน้าแรก', list: 'projects', addLabel: 'เพิ่มโครงการ', sortable: true,
+    label: p => p.title, sub: p => p.linkLabel || '',
+    blank: () => ({ title: '', icon: 'star', desc: '', link: '', linkLabel: '' }),
+    fields: [
+      { k: 'title', label: 'ชื่อโครงการ', type: 'text', required: true },
+      { k: 'icon', label: 'ไอคอน', type: 'icon' },
+      { k: 'desc', label: 'รายละเอียด', type: 'textarea', rows: 4 },
+      { k: 'link', label: 'ลิงก์ของปุ่ม', type: 'url', hint: 'หน้าในเว็บ เช่น #/library หรือ URL เต็ม · เว้นว่าง = ไม่มีปุ่ม' },
+      { k: 'linkLabel', label: 'ข้อความบนปุ่ม', type: 'text' }
+    ] },
+  opportunities: { title: 'ศูนย์รวมโอกาส', icon: 'trophy', desc: 'ประกาศกิจกรรมวิชาการ การแข่งขัน ค่าย ทุน มหาวิทยาลัย', list: 'opportunities', addLabel: 'เพิ่มประกาศ', addTop: true,
+    label: o => o.title, sub: o => [o.category, o.deadline ? 'ปิดรับ ' + fmtShort(o.deadline) : ''].filter(Boolean).join(' · '), thumb: o => o.image || '',
+    sort: (a, b) => String(b.deadline || '9999').localeCompare(String(a.deadline || '9999')),
+    blank: () => ({ title: '', category: 'การแข่งขัน', org: '', deadline: '', grade: '', desc: '', url: '', image: '' }),
+    fields: [
+      { k: 'title', label: 'ชื่อกิจกรรม / การแข่งขัน / ค่าย / ทุน', type: 'text', required: true },
+      { k: 'category', label: 'ประเภท', type: 'select', options: Object.keys(OPP_CATS) },
+      { k: 'org', label: 'ผู้จัด', type: 'text', hint: 'เช่น ชื่อมหาวิทยาลัย หน่วยงาน หรือมูลนิธิ' },
+      { k: 'deadline', label: 'วันปิดรับสมัคร', type: 'date', hint: 'เว้นว่างได้ถ้าไม่มีกำหนด · เลยวันปิดรับแล้วจะย้ายไปแท็บ “ปิดรับแล้ว” ให้เอง' },
+      { k: 'grade', label: 'ระดับชั้นที่สมัครได้', type: 'text', hint: 'เช่น ม.4–ม.6' },
+      { k: 'desc', label: 'รายละเอียดย่อ', type: 'textarea', rows: 4 },
+      { k: 'url', label: 'ลิงก์รายละเอียด / สมัคร', type: 'url' },
+      { k: 'image', label: 'ภาพประกาศ (ไม่บังคับ)', type: 'image', max: 1400 }
+    ] },
+  library: { title: 'คลังความรู้', icon: 'book', desc: 'ไฟล์สรุป แนวข้อสอบ โครงงาน และแต้มของผู้ส่ง', list: 'library', addLabel: 'เพิ่มไฟล์', addTop: true,
+    label: x => x.title, sub: x => [x.type, x.subject, x.author, +x.points ? '+' + x.points + ' แต้ม' : ''].filter(Boolean).join(' · '),
+    blank: () => ({ title: '', type: 'สรุปเนื้อหา', subject: '', grade: '', year: '', url: '', desc: '', author: '', points: '' }),
+    fields: [
+      { k: 'title', label: 'ชื่อไฟล์', type: 'text', required: true },
+      { k: 'type', label: 'ประเภท', type: 'select', options: Object.keys(LIB_TYPES) },
+      { k: 'subject', label: 'วิชา', type: 'text', hint: 'พิมพ์ชื่อวิชาให้เหมือนกันทุกครั้ง จะได้กรองตามวิชาได้' },
+      { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ม.4' },
+      { k: 'year', label: 'ปีการศึกษา (สำหรับโครงงาน)', type: 'text' },
+      { k: 'url', label: 'ลิงก์ไฟล์', type: 'url', hint: 'เช่น ลิงก์ Google Drive ที่ตั้งค่าให้ทุกคนที่มีลิงก์ดูได้' },
+      { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
+      { h: 'ทุกสรุปมีค่า' },
+      { k: 'author', label: 'ชื่อผู้ส่ง', type: 'text', hint: 'ใช้ชื่อเดียวกันทุกครั้ง ระบบจะรวมแต้มในทำเนียบนักสรุปให้อัตโนมัติ' },
+      { k: 'points', label: 'แต้มที่ได้รับจากไฟล์นี้', type: 'number', hint: 'เว้นว่าง = ไม่นับแต้ม' }
+    ] },
+  points: { title: 'ทุกสรุปมีค่า: กติกาและรางวัล', icon: 'gift', desc: 'เป้าหมายแต้ม กติกา รางวัล และลิงก์ส่งสรุป', single: true,
+    fields: () => [
+      { k: 'points.target', label: 'เป้าหมายแต้ม', type: 'number', required: true },
+      { k: 'points.submitUrl', label: 'ลิงก์แบบฟอร์มส่งสรุป', type: 'url', hint: 'เช่น Google Form ที่ให้แนบไฟล์หรือวางลิงก์สรุป' },
+      { k: 'points.rules', label: 'กติกา', type: 'lines', rows: 4, hint: 'หนึ่งบรรทัดต่อหนึ่งข้อ' },
+      { k: 'points.rewards', label: 'รางวัล', type: 'lines', rows: 3, hint: 'หนึ่งบรรทัดต่อหนึ่งข้อ' }
     ] }
 };
-const MENU = ['settings', 'news', 'events', 'gallery', 'leaders', 'committees', 'resources', 'apps'];
+const MENU = ['settings', 'news', 'events', 'gallery', 'projects', 'opportunities', 'library', 'points', 'leaders', 'committees', 'resources', 'apps'];
 
 /* ---------- UI ---------- */
 const g0 = guessRepo();
@@ -2465,7 +2922,7 @@ document.addEventListener('click', e => {
   if (chipBtn) {
     e.preventDefault(); e.stopPropagation();
     const sec = chipBtn.dataset.editOpen, key = chipBtn.dataset.editKey;
-    if (sec === 'settings') return openDrawer({ type: 'form', sec, idx: null, focus: key });
+    if (SECTIONS[sec] && SECTIONS[sec].single) return openDrawer({ type: 'form', sec, idx: null, focus: sec === 'settings' ? key : null });
     const idx = sec === 'news' ? SITE.news.findIndex(n => n.id === key) : +key;
     if (idx >= 0) openDrawer({ type: 'form', sec, idx });
     return;
@@ -2593,6 +3050,7 @@ function fieldHTML(f, val) {
     case 'list': form.listDefs[f.k] = f;
       return wrap(`<div class="list-items">${(val || []).map(it => subItemHTML(it, f)).join('')}</div>
         <button type="button" class="btn btn-sm btn-ghost" data-list-add>${icon('plus', 16)} ${esc(f.addLabel || 'เพิ่ม')}</button>`, false);
+    case 'number': return wrap(`<input id="${id}" type="number" inputmode="numeric" min="0" step="1" value="${esc(val == null ? '' : val)}">`);
     default: return wrap(`<input id="${id}" type="text" value="${esc(val || '')}">`);
   }
 }
@@ -2646,8 +3104,9 @@ function collectForm() {
     else if (t === 'list') v = $$('.sub-item', w).map(si => { const o = JSON.parse(si.dataset.orig || '{}'); $$('[data-sk]', si).forEach(inp => { o[inp.dataset.sk] = inp.value.trim(); }); return o; }).filter(o => o.title);
     else if (t === 'url') v = cleanUrl($('input', w).value) || '';
     else if (t === 'body') v = $('textarea', w).value.replace(/\r/g, '').trim();
+    else if (t === 'number') { const raw = $('input', w).value.trim(); v = raw === '' ? '' : Math.max(0, Math.round(+raw) || 0); }
     else v = ($('input, textarea, select', w) || { value: '' }).value.trim();
-    if (w.hasAttribute('data-required') && (Array.isArray(v) ? !v.length : !v)) errors.push(w);
+    if (w.hasAttribute('data-required') && (Array.isArray(v) ? !v.length : (v === '' || v == null))) errors.push(w);
     out[k] = v;
   });
   return { out, errors };
@@ -2664,7 +3123,7 @@ async function saveForm() {
   }
   const f = form, s = SECTIONS[f.k];
   const label = s.single ? '' : (out.title || out.name || out.caption || '');
-  const message = s.single ? 'แก้ไขการตั้งค่าเว็บไซต์' : `${f.idx === 'new' ? 'เพิ่ม' : 'แก้ไข'}${s.title}${label ? ': ' + label : ''}`;
+  const message = s.single ? `แก้ไข${s.title}` : `${f.idx === 'new' ? 'เพิ่ม' : 'แก้ไข'}${s.title}${label ? ': ' + label : ''}`;
   const ok = await commit(() => {
     if (s.single) { Object.entries(out).forEach(([k, v]) => setPath(SITE, k, v)); return; }
     const arr = SITE[s.list] = SITE[s.list] || [];
