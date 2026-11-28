@@ -3,7 +3,7 @@
   "school": "โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
   "academicYear": "2569",
   "brandTitle": "คณะกรรมการนักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
-  "brandSub": "Princess Chulabhorn Science High School Sakaeo Student Council",
+  "brandSub": "Princess Chulabhorn Science High School Sakaeo",
   "logo": "uploads/2026-11/img-mwz1ytg8fc8y.png",
   "heroImage": "",
   "missionImage": "",
@@ -582,5 +582,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1795844569008
+  "_updated": 1795866167306
 }
