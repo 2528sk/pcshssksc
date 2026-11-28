@@ -1,0 +1,245 @@
+/**
+ * ระบบรับสรุป “ทุกสรุปมีค่า” — ตัวกลางบน Cloudflare Workers
+ * ------------------------------------------------------------------
+ * รับไฟล์ PDF / รูปภาพ จากหน้า “ทุกสรุปมีค่า” แล้วเก็บลง GitHub repo แบบส่วนตัว (private)
+ * คนทั่วไปมองไม่เห็นไฟล์ จนกว่าผู้ดูแลเว็บจะเปิด “แสดงบนเว็บ”
+ *
+ * ทำไมต้องมีตัวกลาง: การเขียนไฟล์ลง GitHub ต้องใช้โทเคน ถ้าใส่โทเคนไว้ในหน้าเว็บ
+ * ใครก็ขโมยไปใช้ได้ ตัวกลางนี้เก็บโทเคนเป็นความลับใน Cloudflare แทน
+ *
+ * วิธีติดตั้ง (ดูแบบละเอียดใน README.md ของเว็บ)
+ *  1) ตรวจสามบรรทัดด้านล่าง (REPO, BRANCH, ALLOWED_ORIGINS)
+ *  2) วางโค้ดนี้ใน Cloudflare → Workers & Pages → Worker → Edit code → Deploy
+ *  3) Settings → Variables and Secrets → Add → Type: Secret
+ *       Name: GITHUB_TOKEN   Value: โทเคน GitHub ที่เข้าได้เฉพาะ repo ด้านล่าง (Contents: Read and write)
+ *  4) คัดลอกลิงก์ .workers.dev ไปใส่ในเว็บ: จัดการเว็บไซต์ → ทุกสรุปมีค่า → ลิงก์ระบบรับสรุป
+ */
+
+// ▼▼▼ ตรวจให้ตรงกับของสภา ▼▼▼
+const REPO = '2528sk/pcshssksc-inbox';                 // repo ส่วนตัวที่ใช้เก็บสรุป (เจ้าของ/ชื่อ repo)
+const BRANCH = 'main';
+const ALLOWED_ORIGINS = ['https://2528sk.github.io'];  // เว็บที่อนุญาตให้ส่งไฟล์เข้ามา
+// ▲▲▲ ------------------------ ▲▲▲
+
+const MAX_FILES = 10;
+const MAX_BYTES = 10 * 1024 * 1024;   // ขนาดไฟล์รวมต่อการส่งหนึ่งครั้ง (10 MB)
+const TYPES = ['สรุปเนื้อหา', 'แนวข้อสอบ', 'โครงงาน'];
+const EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic' };
+const VERSION = 2;
+const te = new TextEncoder();
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get('Origin') || '';
+    const allowed = ALLOWED_ORIGINS.includes(origin);
+    const cors = allowed ? {
+      'Access-Control-Allow-Origin': origin, 'Vary': 'Origin',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400'
+    } : { 'Access-Control-Allow-Origin': '*' };
+    const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors } });
+    const url = new URL(request.url);
+
+    if (request.method === 'OPTIONS') return new Response(null, { status: allowed ? 204 : 403, headers: cors });
+    if (request.method === 'GET') {
+      const info = { ok: true, app: 'pcshssk-inbox', v: VERSION, repo: REPO, branch: BRANCH };
+      if (url.searchParams.has('check')) info.check = await selfCheck(env);
+      return json(info);
+    }
+    if (request.method !== 'POST') return json(fail('bad-request'), 405);
+    if (!allowed) return json(fail('bad-origin'), 403);
+    if (!env.GITHUB_TOKEN) return json(fail('not-ready'));
+    try {
+      if (url.pathname === '/file') return json(await putFile(request, url, env));
+      if (url.pathname === '/finish') return json(await finish(request, env));
+      return json(fail('bad-request'), 404);
+    } catch (e) {
+      return json(fail(e.code || 'server', e.detail || String((e && e.message) || e)));
+    }
+  }
+};
+
+/* ---------- 1) รับไฟล์ทีละไฟล์ (เนื้อไฟล์เป็น base64) แล้วส่งต่อเข้า GitHub แบบไหลผ่าน ---------- */
+async function putFile(request, url, env) {
+  const len = Number(request.headers.get('Content-Length') || 0);
+  if (!len || !request.body) return fail('no-files');
+  if (len > Math.ceil(MAX_BYTES / 3) * 4 + 8) return fail('too-large');
+
+  // อ่านต้นไฟล์มาตรวจว่าเป็น PDF หรือรูปภาพจริง
+  const reader = request.body.getReader();
+  let head = new Uint8Array(0);
+  while (head.length < 64) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    head = concat(head, value);
+  }
+  const lead = String.fromCharCode(...head.subarray(0, 64));
+  const take = lead.slice(0, lead.length - (lead.length % 4));
+  if (take.length < 8 || /[^A-Za-z0-9+/=]/.test(take)) return fail('bad-file');
+  let mime;
+  try { mime = sniff(atob(take)); } catch (e) { return fail('bad-file'); }
+  if (!mime) return fail('bad-file');
+
+  const pre = te.encode('{"encoding":"base64","content":"'), post = te.encode('"}');
+  const { readable, writable } = new FixedLengthStream(pre.length + len + post.length);
+  const pump = (async () => {
+    const w = writable.getWriter();
+    await w.write(pre);
+    await w.write(head);
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      await w.write(value);
+    }
+    await w.write(post);
+    await w.close();
+  })();
+  pump.catch(() => {});
+  let res;
+  try { res = await fetch(`https://api.github.com/repos/${REPO}/git/blobs`, { method: 'POST', headers: ghHeaders(env, true), body: readable, duplex: 'half' }); }
+  catch (e) { reader.cancel().catch(() => {}); throw err('github-network', String(e)); }
+  if (!res.ok) { reader.cancel().catch(() => {}); throw ghErr(res.status, res.status === 422 ? 'bad-file' : null); }
+  try { await pump; } catch (e) { return fail('bad-file'); }
+  const { sha } = await res.json();
+  const size = Math.floor(len * 3 / 4);
+  return { ok: true, sha, mime, size, sig: await sign(env, `${sha}|${mime}|${size}`) };
+}
+
+/* ---------- 2) บันทึกข้อมูลสรุป + ไฟล์ทั้งหมดเป็น commit เดียวใน repo ส่วนตัว ---------- */
+async function finish(request, env) {
+  if (Number(request.headers.get('Content-Length') || 0) > 64 * 1024) return fail('bad-request');
+  let r;
+  try { r = JSON.parse(await request.text()); } catch (e) { return fail('bad-request'); }
+  if (r.website) return { ok: true, id: 'ok' };   // ช่องลับกันบอต
+
+  const meta = {
+    v: VERSION,
+    at: new Date().toISOString(),
+    name: clean(r.name, 80),
+    grade: clean(r.grade, 20),
+    title: clean(r.title, 150),
+    subject: clean(r.subject, 60),
+    type: TYPES.includes(r.type) ? r.type : TYPES[0],
+    note: clean(r.note, 1000, true),
+    link: cleanLink(r.link),
+    files: []
+  };
+  if (!meta.name || !meta.title) return fail('missing');
+  const files = Array.isArray(r.files) ? r.files : [];
+  if (!files.length && !meta.link) return fail('no-files');
+  if (files.length > MAX_FILES) return fail('too-many-files');
+  let total = 0;
+  for (const f of files) {
+    if (!f || !/^[0-9a-f]{40,64}$/.test(f.sha) || !EXT[f.mime] || !(f.size > 0)) return fail('bad-file');
+    if (!(await verify(env, `${f.sha}|${f.mime}|${f.size}`, f.sig))) return fail('bad-file');
+    total += f.size;
+  }
+  if (total > MAX_BYTES + 16) return fail('too-large');
+
+  const id = stamp() + '-' + rand(6), dir = `submissions/${id}`;
+  const tree = files.map((f, i) => {
+    const name = fileName(f.name, f.mime, i);
+    const path = `${dir}/${String(i + 1).padStart(2, '0')}-${name}`;
+    meta.files.push({ name, path, mime: f.mime, size: f.size });
+    return { path, mode: '100644', type: 'blob', sha: f.sha };
+  });
+  tree.push({ path: `${dir}/meta.json`, mode: '100644', type: 'blob', content: JSON.stringify(meta, null, 2) + '\n' });
+  await commitTree(env, tree, `สรุปใหม่: ${meta.title} — ${meta.name}`);
+  return { ok: true, id };
+}
+
+async function commitTree(env, tree, message) {
+  for (let attempt = 0; ; attempt++) {
+    const ref = await gh(env, `/git/ref/heads/${BRANCH}`);
+    const head = ref.object.sha;
+    const c = await gh(env, `/git/commits/${head}`);
+    const t = await gh(env, '/git/trees', { base_tree: c.tree.sha, tree });
+    const nc = await gh(env, '/git/commits', { message, tree: t.sha, parents: [head] });
+    try { await gh(env, `/git/refs/heads/${BRANCH}`, { sha: nc.sha }, 'PATCH'); return; }
+    catch (e) { if (attempt < 3 && (e.status === 422 || e.status === 409)) continue; throw e; }
+  }
+}
+
+/* ---------- ตรวจการตั้งค่า (เรียกจากหน้าผู้ดูแล) ---------- */
+async function selfCheck(env) {
+  if (!env.GITHUB_TOKEN) return 'no-token';
+  try {
+    const repo = await gh(env, '');
+    if (repo.permissions && repo.permissions.push === false) return 'no-write';
+    try { await gh(env, `/git/ref/heads/${BRANCH}`); } catch (e) { if (e.status === 409 || e.status === 404) return 'repo-empty'; throw e; }
+    return 'ok';
+  } catch (e) {
+    return e.status === 401 ? 'token-bad' : e.status === 404 || e.status === 403 ? 'repo-missing' : 'github-' + (e.status || 'error');
+  }
+}
+
+/* ---------- เครื่องมือ ---------- */
+function ghHeaders(env, body) {
+  const h = { 'Authorization': 'Bearer ' + env.GITHUB_TOKEN, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'pcshssk-inbox' };
+  if (body) h['Content-Type'] = 'application/json';
+  return h;
+}
+async function gh(env, path, body, method) {
+  const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, { method: method || (body ? 'POST' : 'GET'), headers: ghHeaders(env, !!body), body: body ? JSON.stringify(body) : undefined });
+  if (!res.ok) throw ghErr(res.status);
+  return res.json();
+}
+function ghErr(status, codeOverride) {
+  const c = codeOverride || (status === 401 ? 'github-token' : status === 403 || status === 404 ? 'github-access' : status === 409 ? 'repo-empty' : 'github-' + status);
+  const e = err(c); e.status = status; return e;
+}
+function err(c, detail) { const e = new Error(c); e.code = c; if (detail) e.detail = detail; return e; }
+function fail(c, detail) { const o = { ok: false, error: c }; if (detail) o.detail = detail; return o; }
+
+function concat(a, b) { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; }
+
+/* ดูชนิดไฟล์จากไบต์แรก ๆ — รับเฉพาะ PDF และรูปภาพ */
+function sniff(s) {
+  const b = i => (i < s.length ? s.charCodeAt(i) : -1);
+  if (s.startsWith('%PDF')) return 'application/pdf';
+  if (b(0) === 0xFF && b(1) === 0xD8 && b(2) === 0xFF) return 'image/jpeg';
+  if (b(0) === 0x89 && s.slice(1, 4) === 'PNG') return 'image/png';
+  if (s.startsWith('GIF8')) return 'image/gif';
+  if (s.startsWith('RIFF') && s.slice(8, 12) === 'WEBP') return 'image/webp';
+  if (s.slice(4, 8) === 'ftyp' && /^(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(s.slice(8, 12))) return 'image/heic';
+  return '';
+}
+
+async function hmacKey(env) {
+  return crypto.subtle.importKey('raw', te.encode('pcshssk-inbox|' + env.GITHUB_TOKEN), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+async function sign(env, msg) {
+  const s = new Uint8Array(await crypto.subtle.sign('HMAC', await hmacKey(env), te.encode(msg)));
+  return [...s].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function verify(env, msg, sig) {
+  if (typeof sig !== 'string' || !/^[0-9a-f]{64}$/.test(sig)) return false;
+  const bytes = new Uint8Array(sig.match(/../g).map(h => parseInt(h, 16)));
+  return crypto.subtle.verify('HMAC', await hmacKey(env), bytes, te.encode(msg));
+}
+
+function clean(s, max, multiline) {
+  let t = String(s == null ? '' : s).replace(/\r\n?/g, '\n');
+  t = multiline
+    ? t.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n')
+    : t.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ');
+  return t.trim().slice(0, max);
+}
+function cleanLink(s) {
+  const t = String(s || '').trim();
+  return /^https:\/\/[^\s<>"']+$/i.test(t) && t.length <= 500 ? t : '';
+}
+/* ชื่อไฟล์ที่ปลอดภัยสำหรับใช้เป็นที่อยู่เว็บ: เหลือเฉพาะตัวอักษร ตัวเลข - _ */
+function fileName(name, mime, i) {
+  let base = String(name || '').replace(/\.[a-z0-9]{1,5}$/i, '').normalize('NFC')
+    .replace(/[^\p{L}\p{M}\p{N}_-]+/gu, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  if (!base) base = 'file-' + (i + 1);
+  return base + '.' + EXT[mime];
+}
+function stamp() {
+  const d = new Date(Date.now() + 7 * 3600 * 1000).toISOString();   // เวลาไทย
+  return d.slice(0, 10).replace(/-/g, '') + '-' + d.slice(11, 19).replace(/:/g, '');
+}
+function rand(n) {
+  const a = 'abcdefghjkmnpqrstuvwxyz23456789', b = crypto.getRandomValues(new Uint8Array(n));
+  return [...b].map(x => a[x % a.length]).join('');
+}

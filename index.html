@@ -649,6 +649,9 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .lib-meta,.lib-author{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;color:var(--muted)}
 .lib-desc{font-size:15.5px;line-height:1.7;color:var(--ink)}
 .lib .btn{margin-top:auto;align-self:flex-start}
+.lib-files{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.lib-files a{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:var(--sans);font-size:13px;color:var(--navy);text-decoration:none}
+.lib-files a:hover{border-color:var(--navy)}
 
 /* ---------- ทุกสรุปมีค่า ---------- */
 .how{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:how}
@@ -710,7 +713,8 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .sub-progress{display:grid;gap:8px;font-family:var(--sans);font-size:14.5px;color:var(--navy)}
 .sub-progress .bar{margin:0;height:6px}
-.sub-progress .bar span{width:40%;animation:indet 1.3s ease-in-out infinite}
+.sub-progress .bar span{width:0;transition:width .2s}
+.sub-progress .bar span.indet{width:40%;transition:none;animation:indet 1.3s ease-in-out infinite}
 @keyframes indet{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 .sub-done,.sub-closed{text-align:center;padding:18px 4px}
 .sub-done .ok,.sub-closed-ic{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:#e3f3e8;color:#2f7a4c}
@@ -1430,7 +1434,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
             <div class="hp" aria-hidden="true"><label>เว็บไซต์<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <label class="check"><input type="checkbox" name="consent"><span>ยืนยันว่าเป็นผลงานที่ฉันทำเอง และยินยอมให้สภานักเรียนเผยแพร่ในคลังความรู้ของโรงเรียน</span></label>
             <p class="form-error" id="subError" role="alert" hidden></p>
-            <div class="sub-progress" id="subProgress" role="status" hidden><span id="subProgressText">กำลังส่ง…</span><span class="bar"><span></span></span></div>
+            <div class="sub-progress" id="subProgress" role="status" hidden><span id="subProgressText">กำลังส่ง…</span><span class="bar"><span id="subBar"></span></span></div>
             <div><button class="btn btn-lg btn-orange" type="submit" id="subBtn"><i data-icon="upload" data-size="20"></i> ส่งสรุป</button></div>
           </form>
           <div class="sub-done" id="subDone" hidden>
@@ -1580,7 +1584,7 @@ const SITE = {
   points: {
     target: 100,
     perItem: 10,
-    inbox: '',       // ลิงก์ Google Apps Script Web app (/exec) ของระบบรับสรุป
+    inbox: '',       // ลิงก์ตัวกลางบน Cloudflare Workers (.workers.dev) ของระบบรับสรุป
     submitUrl: '#',
     rules: [
       'ส่งไฟล์สรุปเนื้อหาหรือแนวข้อสอบที่ทำเอง ผ่านแบบฟอร์มของสภานักเรียน',
@@ -2208,7 +2212,8 @@ function libCard(x) {
     ${meta.length ? `<p class="lib-meta">${meta.map(esc).join(' · ')}</p>` : ''}
     ${x.desc ? `<p class="lib-desc">${esc(x.desc)}</p>` : ''}
     ${x.author ? `<p class="lib-author">${icon('users', 15)}โดย ${esc(x.author)}</p>` : ''}
-    <a class="btn btn-sm" ${linkAttrs(x.url)}>เปิดไฟล์ ${icon('external', 15)}</a>
+    ${Array.isArray(x.files) && x.files.length > 1 ? `<p class="lib-files">${x.files.map((fl, i) => `<a ${linkAttrs(fl.url)}>${icon(/\.pdf$/i.test(fl.url || '') ? 'file' : 'image', 14)}ไฟล์ ${i + 1}</a>`).join('')}</p>` : ''}
+    <a class="btn btn-sm" ${linkAttrs(x.url)}>เปิดไฟล์${Array.isArray(x.files) && x.files.length > 1 ? 'แรก' : ''} ${icon('external', 15)}</a>
   </article>`;
 }
 function renderLibrary() {
@@ -2261,7 +2266,7 @@ function renderPoints() {
   renderSubmit();
 }
 
-/* ---------- ส่งสรุปผ่านเว็บ: ไฟล์ไปเก็บใน Google Drive ส่วนตัวของสภา (ผ่าน Google Apps Script) ---------- */
+/* ---------- ส่งสรุปผ่านเว็บ: ไฟล์ไปเก็บใน GitHub repo ส่วนตัวของสภา (ผ่านตัวกลางบน Cloudflare Workers) ---------- */
 const SUB_MAX_FILES = 10, SUB_MAX_BYTES = 10 * 1024 * 1024, SUB_ME = 'pcshssk-submitter';
 const SUB = { files: [], busy: false, uid: 0 };
 function inboxUrl() { const u = String((SITE.points || {}).inbox || '').trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; }
@@ -2328,11 +2333,12 @@ function renderSubFiles() {
 function subError(msg) { const el = $('#subError'); el.textContent = msg; el.hidden = !msg; }
 function subErrMsg(e) {
   const c = (e && (e.code || e.name || e.message)) || '';
+  if (/^(not-ready|github-token|github-access|repo-empty|bad-origin)$/.test(c)) return 'ระบบรับสรุปยังตั้งค่าไม่เสร็จ กรุณาแจ้งสภานักเรียน';
   return ({
     missing: 'กรุณากรอกชื่อและชื่อสรุป', 'no-files': 'กรุณาแนบไฟล์สรุปอย่างน้อย 1 ไฟล์', 'too-many-files': `แนบได้สูงสุด ${SUB_MAX_FILES} ไฟล์ต่อครั้ง`,
     'too-large': 'ไฟล์รวมกันใหญ่เกิน 10 MB — ลองเอาบางไฟล์ออก หรือวางลิงก์ Google Drive แทน', 'bad-file': 'มีไฟล์ที่ไม่ใช่ PDF หรือรูปภาพ กรุณาตรวจสอบอีกครั้ง',
     'daily-limit': 'วันนี้มีการส่งสรุปเข้ามาเยอะมากแล้ว ลองใหม่พรุ่งนี้นะ', AbortError: 'ใช้เวลานานเกินไป ลองส่งใหม่ หรือลดขนาดไฟล์'
-  })[c] || (/TypeError|fetch|network|load failed/i.test(c) ? 'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง' : 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือแจ้งสภานักเรียน');
+  })[c] || (/TypeError|fetch|network|load failed|github-network/i.test(c) ? 'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง' : 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือแจ้งสภานักเรียน');
 }
 function resetSubmit() {
   $('#subForm').reset();
@@ -2343,7 +2349,7 @@ function resetSubmit() {
 async function submitSummary(e) {
   e.preventDefault();
   if (SUB.busy) return;
-  const f = $('#subForm'), url = inboxUrl(), v = n => String(f.elements[n].value || '').trim();
+  const f = $('#subForm'), url = inboxBase(), v = n => String(f.elements[n].value || '').trim();
   subError(''); $$('#subForm .invalid').forEach(x => x.classList.remove('invalid'));
   const need = (el, msg) => { el.closest('.field').classList.add('invalid'); el.focus(); subError(msg); };
   if (!url) return subError('ระบบส่งสรุปยังไม่เปิด');
@@ -2357,15 +2363,25 @@ async function submitSummary(e) {
   if (total > SUB_MAX_BYTES) return subError(subErrMsg({ code: 'too-large' }));
   if (!f.elements.consent.checked) { f.elements.consent.focus(); return subError('กรุณาติ๊กยืนยันว่าเป็นผลงานของคุณเอง'); }
   SUB.busy = true; $('#subBtn').disabled = true; $('#subProgress').hidden = false;
-  $('#subProgressText').textContent = files.length ? `กำลังส่ง ${files.length} ไฟล์ (${fmtSize(total)})… กรุณาอย่าปิดหน้านี้` : 'กำลังส่ง…';
-  /* ส่งเป็น text/plain เพื่อให้เรียก Google Apps Script ข้ามโดเมนได้โดยไม่ต้องมี preflight */
-  const body = JSON.stringify({ action: 'submit', name: v('name'), grade: v('grade'), title: v('title'), subject: v('subject'), type: v('type'), note: v('note'), link, website: v('website'),
-    files: files.map(x => ({ name: x.name, data: x.data })) });
-  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 240000);
+  const bar = $('#subBar'), totalB64 = files.reduce((n, x) => n + x.data.length, 0) || 1;
+  const progress = (done, text) => { bar.classList.remove('indet'); bar.style.width = Math.min(100, Math.round(done / totalB64 * 100)) + '%'; $('#subProgressText').textContent = text; };
   try {
-    const r = await fetch(url, { method: 'POST', body, signal: ctrl.signal });
-    const j = await r.json().catch(() => ({ ok: false, error: 'bad-response' }));
-    if (!j.ok) throw Object.assign(new Error(j.error || 'error'), { code: j.error || 'error' });
+    /* ส่งทีละไฟล์ (ตัวกลางบน Cloudflare เก็บลง GitHub แบบส่วนตัว) แล้วจึงส่งข้อมูลสรุป */
+    const receipts = [];
+    let sent = 0;
+    for (const [i, x] of files.entries()) {
+      const label = `กำลังส่งไฟล์ ${i + 1}/${files.length}… กรุณาอย่าปิดหน้านี้`;
+      progress(sent, label);
+      let r;
+      for (let attempt = 0; ; attempt++) {
+        try { r = await subXhr(`${url}/file?name=${encodeURIComponent(x.name)}`, x.data, n => progress(sent + n, label)); break; }
+        catch (err) { if (attempt >= 1 || err.code) throw err; }
+      }
+      sent += x.data.length;
+      receipts.push({ name: x.name, sha: r.sha, mime: r.mime, size: r.size, sig: r.sig });
+    }
+    bar.classList.add('indet'); $('#subProgressText').textContent = 'กำลังบันทึกข้อมูลสรุป…';
+    const j = await subXhr(`${url}/finish`, JSON.stringify({ name: v('name'), grade: v('grade'), title: v('title'), subject: v('subject'), type: v('type'), note: v('note'), link, website: v('website'), files: receipts }));
     try { localStorage.setItem(SUB_ME, JSON.stringify({ name: v('name'), grade: v('grade') })); } catch (x) { /* ignore */ }
     $('#subRef').textContent = j.id && j.id.length > 6 ? `หมายเลขอ้างอิง: ${j.id.slice(-6).toUpperCase()}` : '';
     resetSubmit();
@@ -2373,8 +2389,26 @@ async function submitSummary(e) {
     $('#sumSubmit').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     subError(subErrMsg(err)); console.warn(err);
-  } finally { clearTimeout(timer); SUB.busy = false; $('#subBtn').disabled = false; $('#subProgress').hidden = true; }
+  } finally { SUB.busy = false; $('#subBtn').disabled = false; $('#subProgress').hidden = true; bar.classList.remove('indet'); bar.style.width = '0'; }
 }
+function subXhr(url, body, onProgress) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', url);
+    x.timeout = 180000;
+    x.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
+    if (onProgress) x.upload.onprogress = e => onProgress(e.loaded);
+    x.onload = () => {
+      let j = null; try { j = JSON.parse(x.responseText); } catch (e) { /* ignore */ }
+      if (j && j.ok) return resolve(j);
+      reject(Object.assign(new Error((j && j.error) || 'http-' + x.status), { code: (j && j.error) || '' }));
+    };
+    x.onerror = () => reject(new TypeError('network'));
+    x.ontimeout = () => reject(Object.assign(new Error('timeout'), { name: 'AbortError' }));
+    x.send(body);
+  });
+}
+const inboxBase = () => inboxUrl().replace(/\/+$/, '');
 function initSubmit() {
   $('#sf-type').innerHTML = Object.keys(LIB_TYPES).map(t => `<option>${esc(t)}</option>`).join('');
   resetSubmit();
@@ -2695,6 +2729,7 @@ function makeGH(s) {
   }
   const refPath = b => `/git/refs/heads/${segs(b)}`;
   return {
+    get: path => api(path),
     verify: () => api('').then(r => { if (r.permissions && r.permissions.push === false) { const e = code('github-403'); e.status = 403; throw e; } return r; }),
     async branchExists(b) { try { await api(`/git/ref/heads/${segs(b)}`); return true; } catch (e) { if (e.status === 404 || e.status === 409) return false; throw e; } },
     async readText(p) {
@@ -2737,7 +2772,7 @@ async function sealAuth(user, password, s) {
   user = user.trim().toLowerCase();
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await deriveKey(password, salt, CMS.iterations);
-  const payload = { token: s.token, owner: s.owner, repo: s.repo, branch: s.branch, dir: normDir(s.dir), inboxKey: s.inboxKey || undefined };
+  const payload = { token: s.token, owner: s.owner, repo: s.repo, branch: s.branch, dir: normDir(s.dir) };
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(user) }, key, enc.encode(JSON.stringify(payload))));
   return { v: 1, note: 'โทเคน GitHub ที่เข้ารหัสด้วยรหัสผ่านผู้ดูแล — อย่าแก้ไขไฟล์นี้', user, kdf: 'PBKDF2-SHA256', iter: CMS.iterations, salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(ct), at: Date.now() };
 }
@@ -2779,12 +2814,10 @@ function errMsg(e) {
   const c = String((e && (e.code || e.message)) || e || ''), st = e && e.status;
   if (/^inbox-/.test(c)) return ({
     'inbox-url': 'ยังไม่ได้ใส่ลิงก์ระบบรับสรุป — ไปที่ จัดการเว็บไซต์ → ทุกสรุปมีค่า: กติกาและรางวัล',
-    'inbox-unauthorized': 'รหัสลับไม่ตรงกับ ADMIN_KEY ในโค้ด Apps Script',
-    'inbox-key-not-set': 'ยังไม่ได้ตั้ง ADMIN_KEY ในโค้ด Apps Script (ต้องยาวอย่างน้อย 16 ตัวอักษร) — แก้แล้วต้อง Deploy เวอร์ชันใหม่',
-    'inbox-network': 'เชื่อมต่อระบบรับสรุปไม่ได้ — ตรวจสอบว่าลิงก์ลงท้ายด้วย /exec และตั้ง Who has access เป็น Anyone',
-    'inbox-bad': 'ระบบรับสรุปตอบกลับไม่ถูกต้อง — ตรวจสอบลิงก์ /exec และการ Deploy',
-    'inbox-share-blocked': 'บัญชี Google นี้ไม่อนุญาตให้แชร์ไฟล์แบบ “ทุกคนที่มีลิงก์” (มักเป็นบัญชีโรงเรียน) แนะนำให้ติดตั้งสคริปต์ด้วย Gmail ของสภานักเรียน',
-    'inbox-not-found': 'ไม่พบสรุปนี้ใน Google Drive (อาจถูกลบไปแล้ว) กดรีเฟรชรายการ',
+    'inbox-network': 'เชื่อมต่อตัวกลางบน Cloudflare ไม่ได้ — ตรวจสอบลิงก์ .workers.dev ว่าถูกต้องและกด Deploy แล้ว',
+    'inbox-bad': 'ลิงก์ระบบรับสรุปไม่ใช่ตัวกลางของเว็บนี้ — ตรวจสอบว่าวางโค้ดจาก cloudflare/worker.js แล้วกด Deploy',
+    'inbox-repo-access': `โทเคน GitHub ของผู้ดูแลยังเข้า repo เก็บสรุปไม่ได้ — ไปที่ GitHub → Settings → Developer settings → Fine-grained tokens → เลือกโทเคนของเว็บ → Edit → Repository access → เพิ่ม ${(INBOX.info && INBOX.info.repo || 'repo เก็บสรุป').split('/').pop()} แล้วกด Update`,
+    'inbox-repo-empty': 'repo เก็บสรุปยังว่างอยู่ — เข้า repo นั้นใน GitHub แล้วเพิ่มไฟล์ README สักไฟล์',
     'inbox-too-large': 'ไฟล์ใหญ่เกินกว่าจะเปิดดูในเว็บ'
   })[c] || 'ระบบรับสรุปขัดข้อง: ' + ((e && e.detail) || c.replace(/^inbox-/, ''));
   if (/bad-login/.test(c)) return 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
@@ -2980,7 +3013,7 @@ const SECTIONS = {
       { k: 'points.target', label: 'เป้าหมายแต้ม', type: 'number', required: true },
       { k: 'points.perItem', label: 'แต้มเริ่มต้นต่อหนึ่งสรุป', type: 'number', hint: 'ใช้เป็นค่าเริ่มต้นตอนเปิด “แสดงบนเว็บ” ในกล่องสรุปที่ส่งเข้ามา (ปรับทีละชิ้นได้) · เว้นว่าง = 10' },
       { h: 'ระบบรับสรุปผ่านเว็บ' },
-      { k: 'points.inbox', label: 'ลิงก์ระบบรับสรุป (Google Apps Script)', type: 'url', hint: 'ลิงก์ Web app ที่ลงท้ายด้วย /exec — วิธีติดตั้งอยู่ใน README.md · ใส่แล้ว หน้า “ทุกสรุปมีค่า” จะมีปุ่มอัปโหลดไฟล์ให้นักเรียน' },
+      { k: 'points.inbox', label: 'ลิงก์ระบบรับสรุป (Cloudflare Worker)', type: 'url', hint: 'ลิงก์ที่ลงท้ายด้วย .workers.dev — วิธีติดตั้งอยู่ใน README.md · ใส่แล้ว หน้า “ทุกสรุปมีค่า” จะมีปุ่มอัปโหลดไฟล์ให้นักเรียน' },
       { k: 'points.submitUrl', label: 'ลิงก์แบบฟอร์มสำรอง (ไม่บังคับ)', type: 'url', hint: 'ใช้เฉพาะตอนที่ยังไม่ได้ใส่ลิงก์ระบบรับสรุปด้านบน เช่น Google Form' },
       { h: 'กติกาและรางวัล' },
       { k: 'points.rules', label: 'กติกา', type: 'lines', rows: 4, hint: 'หนึ่งบรรทัดต่อหนึ่งข้อ' },
@@ -3249,7 +3282,7 @@ $('#cmsLogout').addEventListener('click', () => {
   if ((TEXT_DIRTY.size || PENDING.size) && !window.confirm('ยังมีการแก้ไขที่ยังไม่ได้บันทึก ต้องการออกจากระบบเลยหรือไม่?')) return;
   SESSION = null; GH = null; PENDING.clear();
   Object.values(INBOX.blobs).forEach(u => URL.revokeObjectURL(u));
-  Object.assign(INBOX, { items: null, at: 0, err: '', keep: new Set(), busy: {}, msg: {}, pts: {}, blobs: {} });
+  Object.assign(INBOX, { info: null, items: null, at: 0, err: '', warn: '', keep: new Set(), busy: {}, msg: {}, pts: {}, blobs: {}, metas: {} });
   try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
   setUser(null); toast('ออกจากระบบแล้ว');
 });
@@ -3311,7 +3344,7 @@ function showHome() {
       <button type="button" class="btn btn-ghost btn-sm" id="dBackup">${icon('download', 16)} ดาวน์โหลดไฟล์สำรอง</button>
     </div>`;
   updateIbCount();
-  if (inboxUrl() && SESSION && SESSION.inboxKey && !INBOX.loading && (!INBOX.items || Date.now() - INBOX.at > 60000)) loadInbox();
+  if (inboxUrl() && SESSION && !INBOX.loading && (!INBOX.items || Date.now() - INBOX.at > 60000)) loadInbox();
 }
 function showList(k) {
   const s = SECTIONS[k], arr = SITE[s.list] || [];
@@ -3342,8 +3375,6 @@ function showAccount() {
       </div>
       <div class="field d-field"><label for="acToken">GitHub token ใหม่ <span class="opt">(เว้นว่าง = ใช้โทเคนเดิม)</span></label><input id="acToken" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
         <p class="d-hint">ใช้เมื่อโทเคนเดิมหมดอายุ — สร้างใหม่ที่ GitHub → Settings → Developer settings → Fine-grained tokens</p></div>
-      <div class="field d-field"><label for="acInbox">รหัสลับระบบรับสรุป (ADMIN_KEY) <span class="opt">(เว้นว่าง = ใช้รหัสเดิม)</span></label><input id="acInbox" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <p class="d-hint">${SESSION.inboxKey ? 'ตั้งไว้แล้ว ✓' : 'ยังไม่ได้ตั้ง'} — ใช้เปิดดูสรุปที่นักเรียนส่งเข้ามา ต้องตรงกับ ADMIN_KEY ในโค้ด Apps Script</p></div>
       <p class="form-error" id="accError" role="alert" hidden></p>
     </form>`;
   const foot = $('#drawerFoot');
@@ -3351,15 +3382,14 @@ function showAccount() {
   foot.hidden = false;
 }
 async function saveAccount(btn) {
-  const user = $('#acUser').value.trim(), pass = $('#acPass').value, pass2 = $('#acPass2').value, tok = $('#acToken').value.trim(), ik = $('#acInbox').value.trim();
+  const user = $('#acUser').value.trim(), pass = $('#acPass').value, pass2 = $('#acPass2').value, tok = $('#acToken').value.trim();
   $('#accError').hidden = true;
   try {
     if (!user || !pass) throw code('missing');
     if (pass.length < 8) throw code('weak-password');
     if (pass !== pass2) throw code('mismatch');
     btn.disabled = true;
-    const s = Object.assign({}, SESSION, tok ? { token: tok } : {}, ik ? { inboxKey: ik } : {});
-    if (ik && inboxUrl()) await inboxCall('ping', {}, ik);
+    const s = Object.assign({}, SESSION, tok ? { token: tok } : {});
     const gh = makeGH(s);
     await gh.verify();
     const auth = await sealAuth(user, pass, s);
@@ -3369,7 +3399,7 @@ async function saveAccount(btn) {
     SESSION = Object.assign(s, { user: auth.user }); GH = makeGH(SESSION);
     try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(SESSION)); } catch (x) { /* ignore */ }
     $('#cmsWho').textContent = SESSION.user;
-    if (ik) INBOX.items = null;
+    if (tok) INBOX.items = null;
     toast('บันทึกบัญชีผู้ดูแลแล้ว ✓');
     back();
   } catch (e) { showErr('#accError', e); }
@@ -3524,93 +3554,87 @@ function confirmTap(btn, label) {
 async function removeItem(k, i) {
   const s = SECTIONS[k], it = SITE[s.list][i];
   const label = it ? (it.title || it.name || it.caption || '') : '';
-  const ok = await commit(() => { SITE[s.list].splice(i, 1); }, 'ลบแล้ว', `ลบ${s.title}${label ? ': ' + label : ''}`);
-  if (ok && k === 'library' && it && it.submissionId && inboxUrl() && SESSION && SESSION.inboxKey) inboxCall('unpublish', { id: it.submissionId }).catch(e => console.warn('ปิดแชร์ไฟล์ใน Drive ไม่สำเร็จ', e));
-  return ok;
+  return commit(() => { SITE[s.list].splice(i, 1); }, 'ลบแล้ว', `ลบ${s.title}${label ? ': ' + label : ''}`);
 }
 
-/* ---------- กล่องสรุปที่ส่งเข้ามา (Google Apps Script + Google Drive ส่วนตัวของสภา) ---------- */
-const INBOX = { items: null, at: 0, loading: false, err: '', filter: 'off', keep: new Set(), busy: {}, msg: {}, pts: {}, blobs: {} };
-async function inboxCall(action, extra, key) {
-  const url = inboxUrl();
-  if (!url) throw code('inbox-url');
-  let r, j;
-  try { r = await fetch(url, { method: 'POST', body: JSON.stringify(Object.assign({ action, key: key || (SESSION && SESSION.inboxKey) || '' }, extra || {})) }); }
-  catch (e) { throw code('inbox-network'); }
-  try { j = await r.json(); } catch (e) { throw code('inbox-bad'); }
-  if (!j || !j.ok) throw Object.assign(code('inbox-' + ((j && j.error) || 'error')), { detail: j && j.detail });
+/* ---------- กล่องสรุปที่ส่งเข้ามา (ตัวกลาง Cloudflare + GitHub repo ส่วนตัว) ---------- */
+const INBOX = { info: null, items: null, at: 0, loading: false, err: '', warn: '', filter: 'off', keep: new Set(), busy: {}, msg: {}, pts: {}, blobs: {}, metas: {} };
+const CHECK_MSG = {
+  'no-token': 'ยังไม่ได้ใส่ GITHUB_TOKEN ใน Cloudflare (Worker → Settings → Variables and Secrets) นักเรียนจะยังส่งสรุปไม่ได้',
+  'token-bad': 'GITHUB_TOKEN ใน Cloudflare ใช้ไม่ได้หรือหมดอายุ — สร้างโทเคนใหม่แล้วใส่แทน นักเรียนจะยังส่งสรุปไม่ได้',
+  'repo-missing': 'โทเคนใน Cloudflare เข้า repo เก็บสรุปไม่ได้ — ตรวจชื่อ REPO ในโค้ด และสิทธิ์ของโทเคน นักเรียนจะยังส่งสรุปไม่ได้',
+  'no-write': 'โทเคนใน Cloudflare ยังไม่มีสิทธิ์เขียน — ตั้ง Contents เป็น Read and write นักเรียนจะยังส่งสรุปไม่ได้',
+  'repo-empty': 'repo เก็บสรุปยังว่างอยู่ — เข้า repo นั้นใน GitHub แล้วเพิ่มไฟล์ README สักไฟล์ นักเรียนจะยังส่งสรุปไม่ได้'
+};
+async function inboxInfo(force) {
+  if (INBOX.info && !force) return INBOX.info;
+  if (!inboxUrl()) throw code('inbox-url');
+  let j;
+  try { const r = await fetch(inboxBase() + '/?check=1', { cache: 'no-store' }); j = await r.json(); } catch (e) { throw code('inbox-network'); }
+  if (!j || !j.ok || j.app !== 'pcshssk-inbox' || !/^[\w.-]+\/[\w.-]+$/.test(j.repo || '')) throw code('inbox-bad');
+  INBOX.info = j;
   return j;
+}
+function inboxGH() {
+  const [owner, repo] = INBOX.info.repo.split('/');
+  return makeGH({ token: SESSION.token, owner, repo, branch: INBOX.info.branch || 'main', dir: '' });
+}
+const ghErrInbox = e => (e.status === 404 || e.status === 403) ? code('inbox-repo-access') : e.status === 409 ? code('inbox-repo-empty') : e;
+const b64Text = b64 => dec.decode(b64ToBytes(String(b64 || '').replace(/\s/g, '')));
+async function readBlob(gh, sha) {
+  try { return await gh.get(`/git/blobs/${sha}`); } catch (e) { throw ghErrInbox(e); }
 }
 const libOf = id => (SITE.library || []).find(x => x.submissionId === id);
 const isView = type => !$('#drawer').hidden && (stack[stack.length - 1] || {}).type === type;
 const defaultPts = () => { const p = (SITE.points || {}).perItem; return p === '' || p == null || isNaN(+p) ? 10 : Math.max(0, Math.round(+p)); };
 function updateIbCount() {
   const el = $('#ibCount'); if (!el) return;
-  const n = INBOX.items ? INBOX.items.filter(x => !libOf(x.id) && x.status !== 'published').length : 0;
+  const n = INBOX.items ? INBOX.items.filter(x => !libOf(x.id)).length : 0;
   el.hidden = !n; el.textContent = `${n} รอตรวจ`;
 }
 function showInbox() {
   $('#drawerTitle').textContent = 'สรุปที่ส่งเข้ามา';
   if (!inboxUrl()) {
-    $('#drawerBody').innerHTML = `<p class="d-note">ให้นักเรียนอัปโหลดไฟล์สรุป (PDF/รูปภาพ) ผ่านหน้า “ทุกสรุปมีค่า” ได้โดยตรง ไฟล์จะเก็บใน Google Drive ของสภาแบบส่วนตัว และขึ้นเว็บเฉพาะชิ้นที่คุณเปิด “แสดงบนเว็บ”</p>
+    $('#drawerBody').innerHTML = `<p class="d-note">ให้นักเรียนอัปโหลดไฟล์สรุป (PDF/รูปภาพ) ผ่านหน้า “ทุกสรุปมีค่า” ได้โดยตรง ไฟล์จะเก็บใน GitHub repo แบบส่วนตัวของสภา และขึ้นเว็บเฉพาะชิ้นที่คุณเปิด “แสดงบนเว็บ”</p>
       <ol class="d-steps">
-        <li>เปิด <b>script.google.com</b> ด้วยบัญชี Google ของสภา → New project → วางโค้ดจากไฟล์ <code>apps-script/Code.gs</code> ใน repo</li>
-        <li>แก้ <code>ADMIN_KEY</code> เป็นรหัสลับยาว ๆ แล้วกด Deploy → New deployment → Web app (Execute as: <b>Me</b> · Who has access: <b>Anyone</b>)</li>
-        <li>คัดลอกลิงก์ที่ลงท้ายด้วย <code>/exec</code> มาวางในช่อง “ลิงก์ระบบรับสรุป”</li>
+        <li>สร้าง repo ใหม่ใน GitHub ชื่อ <code>${esc(SESSION.repo)}-inbox</code> เลือก <b>Private</b> และติ๊ก <b>Add a README file</b></li>
+        <li>สร้างโทเคนใหม่ที่เข้าได้เฉพาะ repo นั้น (Contents: Read and write) และเพิ่ม repo นั้นเข้าไปในโทเคนเดิมของเว็บด้วย</li>
+        <li>สมัคร Cloudflare → สร้าง Worker → วางโค้ดจาก <code>cloudflare/worker.js</code> → Deploy → ใส่โทเคนใหม่เป็น Secret ชื่อ <code>GITHUB_TOKEN</code></li>
+        <li>คัดลอกลิงก์ที่ลงท้ายด้วย <code>.workers.dev</code> มาวางในช่อง “ลิงก์ระบบรับสรุป”</li>
       </ol>
+      <p class="d-note">ขั้นตอนแบบละเอียดอยู่ในไฟล์ README.md ของ repo เว็บ</p>
       <button type="button" class="btn btn-orange btn-sm" data-go-inbox-url>${icon('link', 16)} ใส่ลิงก์ระบบรับสรุป</button>`;
     return;
   }
-  if (!SESSION.inboxKey) return inboxKeyForm();
   renderInbox();
-  if (!INBOX.items && !INBOX.loading) loadInbox();
+  if (!INBOX.loading && (!INBOX.items || Date.now() - INBOX.at > 60000)) loadInbox();
 }
-function inboxKeyForm(note) {
-  $('#drawerBody').innerHTML = `<p class="d-note">${esc(note || 'ใส่รหัสลับ (ADMIN_KEY) ที่ตั้งไว้ในโค้ด Apps Script เพื่อเปิดดูสรุปที่นักเรียนส่งเข้ามา รหัสจะถูกเข้ารหัสเก็บไว้พร้อมบัญชีผู้ดูแล ใส่ครั้งเดียวก็พอ')}</p>
-    <form class="d-form" id="ibKeyForm" novalidate>
-      <div class="field d-field"><label for="ibKey">รหัสลับระบบรับสรุป (ADMIN_KEY)</label><input id="ibKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-      <div class="field d-field"><label for="ibPass">รหัสผ่านผู้ดูแลเว็บ</label><input id="ibPass" type="password" autocomplete="current-password">
-        <p class="d-hint">รหัสเดียวกับที่ใช้เข้าสู่ระบบ — ใช้ยืนยันตัวตนและเข้ารหัสรหัสลับนี้</p></div>
-      <p class="form-error" id="ibKeyError" role="alert" hidden></p>
-      <div><button type="submit" class="btn btn-orange" id="ibKeyBtn">${icon('lock', 16)} บันทึกและเปิดกล่อง</button></div>
-    </form>`;
-}
-async function saveInboxKey() {
-  const key = $('#ibKey').value.trim(), pass = $('#ibPass').value, btn = $('#ibKeyBtn');
-  $('#ibKeyError').hidden = true;
-  try {
-    if (!key || !pass) throw code('missing');
-    btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ…';
-    await inboxCall('ping', {}, key);
-    const auth = AUTH || await loadAuth();
-    if (!auth) throw code('bad-login');
-    await openAuth(auth, SESSION.user, pass);
-    const s = Object.assign({}, SESSION, { inboxKey: key });
-    const sealed = await sealAuth(SESSION.user, pass, s);
-    await GH.commit('ตั้งค่ารหัสระบบรับสรุป — แก้ผ่านหน้าเว็บโดย ' + SESSION.user, [{ path: CMS.authFile, text: JSON.stringify(sealed, null, 2) + '\n' }]);
-    try { localStorage.setItem(AUTH_CACHE, JSON.stringify(sealed)); } catch (x) { /* ignore */ }
-    AUTH = sealed; SESSION = s;
-    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(SESSION)); } catch (x) { /* ignore */ }
-    toast('บันทึกรหัสระบบรับสรุปแล้ว ✓');
-    INBOX.items = null; INBOX.err = '';
-    if (isView('inbox')) showInbox();
-  } catch (e) {
-    showErr('#ibKeyError', e);
-    if (btn.isConnected) { btn.disabled = false; btn.innerHTML = `${icon('lock', 16)} บันทึกและเปิดกล่อง`; }
-  }
-}
-async function loadInbox() {
+async function loadInbox(force) {
   INBOX.loading = true; INBOX.err = '';
   if (isView('inbox')) renderInbox();
-  try { const j = await inboxCall('list'); INBOX.items = j.items || []; INBOX.at = Date.now(); }
-  catch (e) {
-    INBOX.err = errMsg(e);
-    if (e.code === 'inbox-unauthorized' || e.code === 'inbox-key-not-set') {
-      INBOX.loading = false;
-      if (isView('inbox')) inboxKeyForm(e.code === 'inbox-key-not-set' ? errMsg(e) : 'รหัสลับที่บันทึกไว้ไม่ตรงกับ ADMIN_KEY ในโค้ด Apps Script (อาจมีคนเปลี่ยน) กรุณาใส่ใหม่');
-      return;
+  try {
+    const info = await inboxInfo(force);
+    INBOX.warn = info.check && info.check !== 'ok' ? (CHECK_MSG[info.check] || 'ตัวกลางบน Cloudflare ตั้งค่าไม่ครบ: ' + info.check) : '';
+    const gh = inboxGH();
+    let t;
+    try { t = await gh.get(`/git/trees/${segs(info.branch || 'main')}?recursive=1`); } catch (e) { throw ghErrInbox(e); }
+    const blobs = (t.tree || []).filter(x => x.type === 'blob');
+    const byDir = {};
+    blobs.forEach(x => { const m = x.path.match(/^submissions\/([^/]+)\/(.+)$/); if (m) (byDir[m[1]] = byDir[m[1]] || []).push(x); });
+    const ids = Object.keys(byDir).filter(id => byDir[id].some(x => x.path.endsWith('/meta.json')));
+    const items = [];
+    for (let i = 0; i < ids.length; i += 6) {
+      await Promise.all(ids.slice(i, i + 6).map(async id => {
+        const mf = byDir[id].find(x => x.path.endsWith('/meta.json'));
+        let meta = INBOX.metas[mf.sha];
+        if (!meta) { try { meta = JSON.parse(b64Text((await readBlob(gh, mf.sha)).content)); INBOX.metas[mf.sha] = meta; } catch (e) { if (e.code) throw e; return; } }
+        const shaOf = p => (byDir[id].find(x => x.path === p) || {}).sha;
+        items.push(Object.assign({}, meta, { id, paths: byDir[id].map(x => x.path), files: (meta.files || []).map(fl => Object.assign({}, fl, { sha: shaOf(fl.path) })).filter(fl => fl.sha) }));
+      }));
     }
-  }
+    items.sort((a, b) => String(b.at || b.id).localeCompare(String(a.at || a.id)));
+    INBOX.items = items; INBOX.at = Date.now();
+  } catch (e) { INBOX.err = errMsg(e); console.warn(e); }
   INBOX.loading = false;
   if (isView('inbox')) renderInbox();
   else if (isView('home')) updateIbCount();
@@ -3626,11 +3650,11 @@ function ibItem(x) {
     <p class="ib-meta">${esc([x.type, x.subject, who].filter(Boolean).join(' · '))}<br>ส่งเมื่อ ${esc(ibWhen(x.at))} · อ้างอิง #${esc(String(x.id).slice(-6).toUpperCase())}</p>
     ${x.note ? `<p class="ib-note">${esc(x.note)}</p>` : ''}
     <div class="ib-files">${files.map(fl => {
-      const u = INBOX.blobs[fl.id], ic = icon(fl.mime === 'application/pdf' ? 'file' : 'image', 15);
+      const u = INBOX.blobs[fl.sha], ic = icon(fl.mime === 'application/pdf' ? 'file' : 'image', 15);
       return u ? `<a class="ib-file ready" href="${u}" target="_blank" rel="noopener">${ic}<span>${esc(fl.name)}</span><small>เปิด ↗</small></a>`
-        : `<button type="button" class="ib-file" data-ib-file="${esc(fl.id)}">${ic}<span>${esc(fl.name)}</span><small>${fmtSize(fl.size || 0)}</small></button>`; }).join('')}
-      ${x.link ? `<a class="ib-file" href="${esc(x.link)}" target="_blank" rel="noopener">${icon('link', 15)}<span>ลิงก์ที่แนบมา</span><small>↗</small></a>` : ''}</div>
-    <div class="ib-prev">${files.filter(fl => INBOX.blobs[fl.id] && /^image\//.test(fl.mime)).map(fl => `<img src="${INBOX.blobs[fl.id]}" alt="${esc(fl.name)}">`).join('')}</div>
+        : `<button type="button" class="ib-file" data-ib-file="${esc(fl.sha)}">${ic}<span>${esc(fl.name)}</span><small>${fmtSize(fl.size || 0)}</small></button>`; }).join('')}
+      ${x.link ? `<a class="ib-file" ${linkAttrs(x.link)}>${icon('link', 15)}<span>ลิงก์ที่แนบมา</span><small>↗</small></a>` : ''}</div>
+    <div class="ib-prev">${files.filter(fl => INBOX.blobs[fl.sha] && /^image\//.test(fl.mime)).map(fl => `<img src="${INBOX.blobs[fl.sha]}" alt="${esc(fl.name)}">`).join('')}</div>
     <div class="ib-act">
       <label class="switch"><input type="checkbox" data-ib-toggle${on ? ' checked' : ''}${busy ? ' disabled' : ''}><span class="knob"></span>แสดงบนเว็บ</label>
       <label class="ib-pts">แต้ม <input type="number" min="0" step="1" inputmode="numeric" value="${esc(pts)}" data-ib-pts${on || busy ? ' disabled' : ''}></label>
@@ -3645,13 +3669,14 @@ function renderInbox() {
   const isOn = x => !!libOf(x.id);
   const nOn = all.filter(isOn).length;
   const list = all.filter(x => f === 'all' || INBOX.keep.has(x.id) || (f === 'on' ? isOn(x) : !isOn(x)));
-  body.innerHTML = `<p class="d-note">ไฟล์ทุกชิ้นเก็บแบบส่วนตัวใน Google Drive ของสภา คนทั่วไปมองไม่เห็น จนกว่าคุณจะเปิด <b>แสดงบนเว็บ</b> — ระบบจะเพิ่มสรุปนั้นในคลังความรู้และให้แต้มผู้ส่งอัตโนมัติ</p>
+  body.innerHTML = `<p class="d-note">ไฟล์ทุกชิ้นเก็บใน GitHub repo แบบส่วนตัว${INBOX.info ? ` (<b>${esc(INBOX.info.repo)}</b>)` : ''} คนทั่วไปมองไม่เห็น จนกว่าคุณจะเปิด <b>แสดงบนเว็บ</b> — ระบบจะคัดลอกไฟล์ขึ้นเว็บ เพิ่มในคลังความรู้ และให้แต้มผู้ส่งอัตโนมัติ</p>
     <div class="ib-tabs" role="group" aria-label="กรองรายการ">
       <button type="button" class="filter" data-ib-filter="off" aria-pressed="${f === 'off'}">ยังไม่แสดง <span class="count">${all.length - nOn}</span></button>
       <button type="button" class="filter" data-ib-filter="on" aria-pressed="${f === 'on'}">แสดงบนเว็บ <span class="count">${nOn}</span></button>
       <button type="button" class="filter" data-ib-filter="all" aria-pressed="${f === 'all'}">ทั้งหมด</button>
       <button type="button" class="icon-btn sm" data-ib-refresh aria-label="โหลดรายการใหม่"${INBOX.loading ? ' disabled' : ''}>${icon('refresh', 18)}</button>
     </div>
+    ${INBOX.warn ? `<p class="form-error" role="alert">${esc(INBOX.warn)}</p>` : ''}
     ${INBOX.err ? `<p class="form-error" role="alert">${esc(INBOX.err)}</p>` : ''}
     ${INBOX.loading && !INBOX.items ? '<p class="empty">กำลังโหลดรายการ…</p>'
       : list.length ? `<ul class="ib-list">${list.map(ibItem).join('')}</ul>`
@@ -3667,37 +3692,45 @@ async function ibToggle(input) {
   INBOX.busy[id] = true; INBOX.keep.add(id);
   if (want) {
     const pts = Math.max(0, Math.round(+(INBOX.pts[id] ?? defaultPts()) || 0));
-    setIbMsg(id, 'กำลังเปิดแชร์ไฟล์ใน Google Drive…'); renderInbox();
+    const pub = [];
     try {
-      const r = await inboxCall('publish', { id });
-      setIbMsg(id, 'กำลังเพิ่มในคลังความรู้…'); renderInbox();
+      /* คัดลอกไฟล์จาก repo ส่วนตัวไปไว้ในเว็บ (uploads/summaries/…) */
+      const gh = inboxGH();
+      for (const [i, fl] of (x.files || []).entries()) {
+        setIbMsg(id, `กำลังเตรียมไฟล์ ${i + 1}/${x.files.length}…`); renderInbox();
+        const b = await readBlob(gh, fl.sha);
+        const path = `${CMS.uploadDir}summaries/${id}/${fl.path.split('/').pop()}`;
+        LOCAL_IMAGES[path] = `data:${fl.mime};base64,${String(b.content || '').replace(/\s/g, '')}`; PENDING.add(path);
+        pub.push({ name: fl.name, url: path });
+      }
+      setIbMsg(id, 'กำลังบันทึกขึ้นเว็บ…'); renderInbox();
       const ok = await commit(() => {
         SITE.library = (SITE.library || []).filter(l => l.submissionId !== id);
-        SITE.library.unshift({ title: x.title, type: x.type || 'สรุปเนื้อหา', subject: x.subject || '', grade: x.grade || '', year: '', url: r.url || x.link || '', desc: x.note || '', author: x.name || '', points: pts, submissionId: id });
+        const item = { title: x.title, type: x.type || 'สรุปเนื้อหา', subject: x.subject || '', grade: x.grade || '', year: '', url: pub.length ? pub[0].url : (x.link || ''), desc: x.note || '', author: x.name || '', points: pts, submissionId: id };
+        if (pub.length > 1) item.files = pub;
+        SITE.library.unshift(item);
       }, 'แสดงบนเว็บแล้ว ✓', `เผยแพร่สรุป: ${x.title}`);
-      if (ok) { x.status = 'published'; setIbMsg(id, ''); }
-      else { await inboxCall('unpublish', { id }).catch(() => {}); setIbMsg(id, 'บันทึกขึ้นเว็บไม่สำเร็จ ลองใหม่อีกครั้ง', true); }
+      setIbMsg(id, ok ? '' : 'บันทึกขึ้นเว็บไม่สำเร็จ ลองใหม่อีกครั้ง', !ok);
     } catch (e) { setIbMsg(id, errMsg(e), true); }
+    pub.forEach(p => { PENDING.delete(p.url); delete LOCAL_IMAGES[p.url]; });
   } else {
-    setIbMsg(id, 'กำลังนำออกจากคลังความรู้…'); renderInbox();
+    setIbMsg(id, 'กำลังนำออกจากเว็บ…'); renderInbox();
     const ok = await commit(() => { SITE.library = (SITE.library || []).filter(l => l.submissionId !== id); }, 'ซ่อนจากเว็บแล้ว ✓', `ซ่อนสรุป: ${x.title}`);
-    if (!ok) setIbMsg(id, 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', true);
-    else {
-      try { await inboxCall('unpublish', { id }); x.status = 'pending'; setIbMsg(id, ''); }
-      catch (e) { setIbMsg(id, 'ซ่อนจากเว็บแล้ว แต่ปิดแชร์ใน Drive ไม่สำเร็จ: ' + errMsg(e), true); }
-    }
+    setIbMsg(id, ok ? '' : 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', !ok);
   }
   delete INBOX.busy[id];
   if (isView('inbox')) renderInbox();
 }
 async function ibFile(btn) {
-  const fid = btn.dataset.ibFile, sp = $('span', btn), label = sp.textContent;
+  const sha = btn.dataset.ibFile, sp = $('span', btn), label = sp.textContent;
+  const fl = (INBOX.items || []).flatMap(i => i.files || []).find(f => f.sha === sha);
   btn.disabled = true; sp.textContent = 'กำลังโหลด…';
   try {
-    const j = await inboxCall('file', { fileId: fid });
-    INBOX.blobs[fid] = URL.createObjectURL(new Blob([b64ToBytes(j.data)], { type: j.mime || 'application/octet-stream' }));
+    const b = await readBlob(inboxGH(), sha);
+    const mime = (fl && fl.mime) || 'application/octet-stream';
+    INBOX.blobs[sha] = URL.createObjectURL(new Blob([b64ToBytes(String(b.content || '').replace(/\s/g, ''))], { type: mime }));
     if (isView('inbox')) renderInbox();
-    if (!/^image\//.test(j.mime || '')) toast('โหลดไฟล์แล้ว — แตะชื่อไฟล์อีกครั้งเพื่อเปิด');
+    if (!/^image\//.test(mime)) toast('โหลดไฟล์แล้ว — แตะชื่อไฟล์อีกครั้งเพื่อเปิด');
   } catch (e) { toast(errMsg(e)); if (btn.isConnected) { btn.disabled = false; sp.textContent = label; } }
 }
 async function ibDelete(btn) {
@@ -3707,14 +3740,15 @@ async function ibDelete(btn) {
   if (saving) return toast('กำลังบันทึกอยู่ กรุณารอสักครู่');
   INBOX.busy[id] = true; setIbMsg(id, 'กำลังลบ…'); renderInbox();
   let ok = true;
-  if (libOf(id)) ok = await commit(() => { SITE.library = SITE.library.filter(l => l.submissionId !== id); }, 'นำออกจากคลังความรู้แล้ว', `ลบสรุป: ${x.title}`);
+  if (libOf(id)) ok = await commit(() => { SITE.library = SITE.library.filter(l => l.submissionId !== id); }, 'นำออกจากเว็บแล้ว', `ลบสรุป: ${x.title}`);
   if (!ok) setIbMsg(id, 'ลบไม่สำเร็จ ลองใหม่อีกครั้ง', true);
   else {
     try {
-      await inboxCall('delete', { id });
+      try { await inboxGH().commit(`ลบสรุป: ${x.title} — โดย ${SESSION.user}`, (x.paths || []).map(p => ({ path: p, delete: true }))); }
+      catch (e) { throw ghErrInbox(e); }
       INBOX.items = INBOX.items.filter(i => i.id !== id); setIbMsg(id, '');
-      (x.files || []).forEach(fl => { if (INBOX.blobs[fl.id]) { URL.revokeObjectURL(INBOX.blobs[fl.id]); delete INBOX.blobs[fl.id]; } });
-      toast('ลบสรุปแล้ว (ไฟล์อยู่ในถังขยะของ Google Drive อีก 30 วัน)');
+      (x.files || []).forEach(fl => { if (INBOX.blobs[fl.sha]) { URL.revokeObjectURL(INBOX.blobs[fl.sha]); delete INBOX.blobs[fl.sha]; } });
+      toast('ลบสรุปแล้ว');
     } catch (e) { setIbMsg(id, errMsg(e), true); }
   }
   delete INBOX.busy[id];
@@ -3729,7 +3763,7 @@ $('#drawer').addEventListener('click', async e => {
   if (t.closest('[data-go-inbox]')) return go({ type: 'inbox' });
   if (t.closest('[data-go-inbox-url]')) return go({ type: 'form', sec: 'points', idx: null, focus: 'points.inbox' });
   const ibf = t.closest('[data-ib-filter]'); if (ibf) { INBOX.filter = ibf.dataset.ibFilter; INBOX.keep.clear(); return renderInbox(); }
-  if (t.closest('[data-ib-refresh]')) { INBOX.keep.clear(); return loadInbox(); }
+  if (t.closest('[data-ib-refresh]')) { INBOX.keep.clear(); return loadInbox(true); }
   const ibfile = t.closest('[data-ib-file]'); if (ibfile) return ibFile(ibfile);
   const ibdel = t.closest('[data-ib-del]'); if (ibdel) return ibDelete(ibdel);
   const sa = t.closest('[data-save-account]'); if (sa) return saveAccount(sa);
@@ -3777,7 +3811,7 @@ $('#drawer').addEventListener('input', e => {
 $('#drawer').addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('.img-url')) { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); }
 });
-$('#drawer').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ibKeyForm') saveInboxKey(); else if (e.target.id === 'accForm') saveAccount($('[data-save-account]')); else saveForm(); });
+$('#drawer').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'accForm') saveAccount($('[data-save-account]')); else saveForm(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#loginModal').hidden) closeModal('#loginModal');
