@@ -75,6 +75,12 @@ button{font:inherit;color:inherit}
 .brand.long .brand-name{font-size:16.5px;line-height:1.3;max-width:285px;white-space:normal;min-width:0}
 .brand.long #brandTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .brand.long .brand-name small{font-size:10px;letter-spacing:.05em;white-space:nowrap;margin-top:2px}
+/* ชื่อเว็บ 2 บรรทัด: บรรทัดแรกชื่อสภา บรรทัดที่สองชื่อโรงเรียน (บรรทัดเดียว ไม่ตัด) */
+.brand.two .brand-name{font-size:21px;line-height:1.28;white-space:normal;min-width:0}
+.brand.two .bt-1{display:block;white-space:nowrap}
+.brand.two .bt-2{font-size:15px;line-height:1.4;color:#e9eef6}
+.brand.two .brand-name small{width:0;min-width:100%;font-size:10px;letter-spacing:.06em;white-space:nowrap;margin-top:2px}
+.fit-line{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .site-header.collapsed .brand{flex:0 1 auto;min-width:0}
 /* เมนูยาวเกินหนึ่งแถว: ย้ายเมนูลงแถวที่สอง */
 .site-header.stacked .nav{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:4px}
@@ -710,6 +716,14 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   .brand{flex:0 1 auto;min-width:0}
   .brand.long .brand-name{font-size:14.5px;max-width:none}
   .brand.long .brand-name small{display:none}
+  .brand.two .brand-name{font-size:15.5px}
+  .brand.two .bt-2{font-size:11.5px}
+  .brand.two .brand-name small{display:none}
+  .site-header .container{padding:0 14px}
+  .site-header .nav{gap:2px}
+  .site-header .icon-btn{width:40px;height:40px}
+  .brand.two{gap:8px}
+  .brand.two .brand-logo{width:38px;height:38px}
 }
 @media (max-width:400px){
   .brand-name{font-size:17px}
@@ -775,7 +789,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     <div class="container hero-inner">
       <p class="eyebrow" data-edit="home.eyebrow">PCSHSSK Student Council</p>
       <h1 data-edit="home.title">สภานักเรียน</h1>
-      <p class="hero-school" data-edit="home.school">โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว</p>
+      <p class="hero-school fit-line" data-min="12" data-edit="home.school">โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว</p>
       <p class="hero-tag" data-edit="home.tagline">เชื่อมทุกเสียง สู่ทุกการเปลี่ยนแปลง</p>
     </div>
   </section>
@@ -1788,6 +1802,7 @@ function setActive(group) {
 function fitNav() {
   const header = $('.site-header'), nav = $('.nav'), menu = $('#menu');
   header.classList.remove('collapsed', 'stacked');
+  fitLines();
   if (getComputedStyle(menu).display === 'none') return;
   const overflow = () => nav.scrollWidth > nav.clientWidth + 1 || $('#searchBtn').getBoundingClientRect().right > nav.getBoundingClientRect().right + 1;
   if ($('.brand').getBoundingClientRect().right + 8 <= menu.getBoundingClientRect().left && !overflow()) return setMobileNav(false);
@@ -1795,6 +1810,7 @@ function fitNav() {
   const last = menu.lastElementChild;
   if (last && last.getBoundingClientRect().right <= nav.getBoundingClientRect().right + 1 && !overflow()) return setMobileNav(false);
   header.classList.replace('stacked', 'collapsed');
+  fitLines($('.site-header'));
 }
 
 /* ---------- renderers ---------- */
@@ -1871,10 +1887,34 @@ function applyBrand() {
   const box = $('#brandLogo');
   if (DEFAULT_LOGO === null) DEFAULT_LOGO = box.innerHTML;
   box.innerHTML = SITE.logo ? `<img ${imgAttrs(SITE.logo, '')}>` : DEFAULT_LOGO;
-  $('#brandTitle').textContent = SITE.brandTitle || SITE.shortName;
+  const parts = brandParts(), two = parts.length === 2;
+  $('#brandTitle').innerHTML = two ? `<span class="bt-1">${esc(parts[0])}</span><span class="bt-2 fit-line" data-min="9">${esc(parts[1])}</span>` : esc(parts[0] || '');
   $('#brandSub').textContent = SITE.brandSub || '';
-  $('.brand').classList.toggle('long', (SITE.brandTitle || SITE.shortName || '').length > 24);
-  $('.brand').setAttribute('aria-label', `${SITE.brandTitle || SITE.shortName} — หน้าแรก`);
+  $('.brand').classList.toggle('two', two);
+  $('.brand').classList.toggle('long', !two && (parts[0] || '').length > 24);
+  $('.brand').setAttribute('aria-label', `${brandText()} — หน้าแรก`);
+}
+/* แยกชื่อเว็บเป็น 2 บรรทัด: ตามที่ขึ้นบรรทัดใหม่ไว้ หรือขึ้นบรรทัดใหม่ก่อนคำว่า "โรงเรียน" */
+function brandParts() {
+  const t = String(SITE.brandTitle || SITE.shortName || '').trim();
+  if (t.includes('\n')) return t.split(/\s*\n\s*/).filter(Boolean).slice(0, 2);
+  const m = t.match(/^(.+?)\s+(โรงเรียน.+)$/);
+  return m ? [m[1], m[2]] : [t];
+}
+const brandText = () => brandParts().join(' ');
+/* ย่อตัวอักษรให้พอดีหนึ่งบรรทัด (ใช้กับ .fit-line) */
+function fitLines(root) {
+  $$('.fit-line', root || document).forEach(el => {
+    el.style.fontSize = '';
+    for (let i = 0; i < 3; i++) {
+      const avail = el.clientWidth, need = el.scrollWidth;
+      if (!avail || need <= avail + 1) break;
+      const fs = parseFloat(getComputedStyle(el).fontSize), min = +el.dataset.min || 9;
+      const next = Math.max(min, Math.floor(fs * avail / need * 10) / 10 - (i ? 0.3 : 0));
+      el.style.fontSize = next + 'px';
+      if (next <= min) break;
+    }
+  });
 }
 const TEXT_DEFAULTS = {};
 function applyTexts() {
@@ -2161,11 +2201,12 @@ function route() {
   if (page === 'article') { title = renderArticle(param); if (!title) page = 'notfound'; }
   if (!$(`.page[data-page="${page}"]`)) page = 'notfound';
   $$('.page').forEach(el => { el.hidden = el.dataset.page !== page; });
+  fitLines($(`.page[data-page="${page}"]`));
   if (page === 'contact') presetContact(param);
   setActive(GROUP[page]);
   closeDropdowns(); setMobileNav(false);
   title = title || $(`.page[data-page="${page}"]`).dataset.title;
-  document.title = page === 'home' ? `${SITE.brandTitle || SITE.shortName} | PCSHSSK Student Council` : `${title} | ${SITE.brandTitle || SITE.shortName}`;
+  document.title = page === 'home' ? `${brandText()} | PCSHSSK Student Council` : `${title} | ${brandText()}`;
   const target = page === 'resources' && param ? document.getElementById('res-' + param) : null;
   if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   else window.scrollTo(0, 0);
@@ -2178,6 +2219,8 @@ function refresh() {
   const { page, param } = currentRoute();
   if (page === 'article' && !renderArticle(param)) { location.hash = '#/news'; return; }
   setActive(GROUP[page]);
+  const head = document.title.split(' | ')[0];
+  document.title = page === 'home' ? `${brandText()} | PCSHSSK Student Council` : `${head} | ${brandText()}`;
   fitNav();
 }
 
@@ -2516,7 +2559,7 @@ const SECTIONS = {
     fields: () => [
       { h: 'โลโก้และชื่อเว็บไซต์' },
       { k: 'logo', label: 'โลโก้', type: 'image', max: 512, png: true, hint: 'แนะนำรูปสี่เหลี่ยมจัตุรัส พื้นหลังโปร่งใส (PNG) · เว้นว่าง = ใช้โลโก้วงกลม SC เดิม' },
-      { k: 'brandTitle', label: 'ชื่อเว็บไซต์ (บนแถบเมนู)', type: 'text', required: true },
+      { k: 'brandTitle', label: 'ชื่อเว็บไซต์ (บนแถบเมนู)', type: 'textarea', rows: 2, required: true, hint: 'กด Enter เพื่อแยกเป็น 2 บรรทัด · ถ้าไม่แยก ระบบจะขึ้นบรรทัดใหม่ก่อนคำว่า “โรงเรียน” ให้เอง' },
       { k: 'brandSub', label: 'ชื่อรองใต้ชื่อเว็บ', type: 'text' },
       { k: 'academicYear', label: 'ปีการศึกษาปัจจุบัน', type: 'text' },
       { h: 'รูปภาพหน้าแรก' },
