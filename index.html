@@ -231,6 +231,55 @@ button{font:inherit;color:inherit}
 .page-hero h1{position:relative;font-size:clamp(36px,5.4vw,64px);margin:10px 0 10px}
 .page-hero p{position:relative;max-width:760px;font-size:clamp(17px,1.7vw,20px);color:#dbe3f0;line-height:1.8}
 .page-hero.slim{padding:30px 0 34px}
+/* กล่องข้อเสนอแนะ */
+.fb-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+.fb-card{position:relative}
+.fb-cats{border:0;padding:0;margin:0}
+.fb-cats legend{margin-bottom:10px}
+.fb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fb-chip{position:relative;cursor:pointer}
+.fb-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.fb-chip span{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-family:var(--sans);font-size:15px;color:var(--navy);transition:background .15s,border-color .15s}
+.fb-chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.fb-chip input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
+.field .drop.drop-sm{flex-direction:row;justify-content:center;gap:10px;padding:14px 16px}
+.drop.drop-sm .ic{margin:0}
+.fb-who{display:grid;gap:16px;padding:16px;background:var(--cream);border:1px dashed var(--line)}
+.fb-code{display:inline-flex;align-items:center;gap:12px;margin:4px auto 14px;padding:10px 12px 10px 20px;background:#fff;border:2px dashed var(--orange)}
+.fb-code b{font-family:var(--sans);font-size:30px;letter-spacing:.12em;color:var(--navy)}
+.fb-side{display:grid;gap:24px}
+.track-card{background:var(--navy);color:#fff;padding:28px 26px}
+.track-card h2{font-size:26px;margin-bottom:6px;color:#fff}
+.track-card>p{color:#dbe3f0;font-size:15.5px;margin-bottom:14px}
+.track-form{display:flex;gap:8px}
+.track-form input{flex:1;min-width:0;padding:12px 14px;border:0;font-family:var(--sans);font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.track-form .btn{background:var(--orange);border-color:var(--orange);flex:none}
+.track-res{margin-top:18px;background:#fff;color:var(--ink);padding:18px}
+.track-res .form-error,.track-card .form-error{margin:14px 0 0}
+.track-card .form-note{color:#dbe3f0;margin-top:12px}
+.fb-steps{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;counter-reset:st}
+.fb-steps li{position:relative;padding-top:26px;text-align:center;font-family:var(--sans);font-size:12.5px;line-height:1.35;color:var(--muted)}
+.fb-steps li::before{content:"";position:absolute;top:6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#d9d2c6;z-index:1}
+.fb-steps li::after{content:"";position:absolute;top:12px;left:-50%;width:100%;height:3px;background:#d9d2c6}
+.fb-steps li:first-child::after{display:none}
+.fb-steps li.done::before,.fb-steps li.done::after,.fb-steps li.now::after{background:#3e8e5e}
+.fb-steps li.now::before{background:var(--orange);box-shadow:0 0 0 4px rgba(229,122,46,.25)}
+.fb-steps li.now{color:var(--navy);font-weight:600}
+.track-res .t-meta{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.track-res .t-reply{background:var(--cream);border-left:3px solid var(--orange);padding:10px 12px;font-size:15.5px;line-height:1.7;white-space:pre-line}
+.fb-ticks{font-size:15.5px}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.voice{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--paper);border:1px solid var(--line);padding:22px}
+.voice .v-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v-cat{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:13px;color:var(--orange-dk)}
+.v-status,.st-badge{margin-left:auto;font-family:var(--sans);font-size:12px;padding:3px 10px;border-radius:999px;background:#ece7dd;color:#5b5346;white-space:nowrap}
+.st-1{background:#e4ecf7;color:#2b4f86}.st-2{background:var(--peach);color:var(--orange-dk)}.st-3{background:#e3f3e8;color:#2f7a4c}
+.voice .v-q{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--navy);white-space:pre-line}
+.voice .v-a{font-size:15.5px;line-height:1.7;background:#fff;border-left:3px solid var(--orange);padding:10px 12px;white-space:pre-line}
+.voice .v-a b{display:block;font-family:var(--sans);font-size:13px;color:var(--orange-dk);font-weight:600}
+.voice small{margin-top:auto;font-family:var(--sans);font-size:13px;color:var(--muted)}
+@media (max-width:960px){.fb-grid{grid-template-columns:1fr;gap:28px}.voices{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.voices{grid-template-columns:1fr}.fb-code b{font-size:24px}}
 .page-hero.slim h1{font-size:clamp(28px,3.6vw,44px);margin:6px 0 4px}
 .page-hero.slim p{font-size:clamp(15px,1.5vw,18px)}
 /* เปิดดูเอกสาร Google ในเว็บ */
@@ -577,6 +626,11 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .ib-status{flex-basis:100%;font-family:var(--sans);font-size:13px;color:var(--muted);margin:0}
 .ib-status:empty{display:none}
 .ib-status.err{color:#b3261e}
+.fb-edit{display:grid;gap:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.fb-edit select,.fb-edit textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+.fb-edit .d-label{margin-bottom:-6px}
+.fb-edit .check{font-size:14.5px}
+.fb-who-line{font-family:var(--sans);font-size:13.5px;color:var(--ink)}
 .d-steps{margin:0 0 18px;padding-left:22px;display:grid;gap:8px;font-family:var(--sans);font-size:14.5px;line-height:1.65;color:var(--ink)}
 .d-steps code{background:var(--cream-dk);padding:1px 6px;font-size:13px;word-break:break-all}
 .icon-pick input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
@@ -1278,6 +1332,72 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 <!-- =========================================================
      บริการออนไลน์
      ========================================================= -->
+<section class="page" data-page="feedback" data-title="กล่องข้อเสนอแนะ" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/apps">บริการออนไลน์</a><span>/</span><span>กล่องข้อเสนอแนะ</span></nav>
+      <h1 data-edit="fb.title">กล่องข้อเสนอแนะ</h1>
+      <p data-edit="fb.intro">มีไอเดีย อยากแจ้งปัญหา หรืออยากชื่นชมใคร บอกสภานักเรียนได้ที่นี่ เลือกส่งแบบไม่ระบุตัวตนได้ และติดตามได้ว่าเรื่องของคุณไปถึงไหนแล้ว</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container fb-grid">
+      <div class="form-card fb-card">
+        <div class="sub-closed" id="fbClosed" hidden></div>
+        <form class="form" id="fbForm" novalidate hidden>
+          <fieldset class="field fb-cats"><legend class="d-label">อยากบอกเรื่องอะไร</legend><div class="fb-chips" id="fbCats"></div></fieldset>
+          <div class="field"><label for="fb-msg">ข้อความ</label><textarea id="fb-msg" name="message" rows="6" maxlength="2000" placeholder="เล่าให้ฟังได้เลย เช่น อยากให้มีอะไร เจอปัญหาตรงไหน หรืออยากขอบคุณใคร"></textarea><p class="sub-total" id="fbCount">0 / 2000</p></div>
+          <div class="field" id="fbFilesField"><span class="d-label">รูปประกอบ <span class="opt">(ไม่บังคับ สูงสุด 3 รูป)</span></span>
+            <label class="drop drop-sm" id="fbDrop"><i data-icon="image" data-size="22"></i><b>เพิ่มรูป</b><input type="file" id="fb-files" accept="image/*" multiple class="sr-only"></label>
+            <ul class="sub-files" id="fbFiles"></ul>
+          </div>
+          <label class="check"><input type="checkbox" name="anonymous" id="fb-anon" checked><span><b>ส่งแบบไม่ระบุตัวตน</b> — ระบบจะไม่เก็บชื่อของคุณ</span></label>
+          <div class="fb-who" id="fbWho" hidden>
+            <div class="row2">
+              <div class="field"><label for="fb-name">ชื่อ–นามสกุล</label><input id="fb-name" name="name" maxlength="80" autocomplete="name"></div>
+              <div class="field"><label for="fb-grade">ชั้น/ห้อง <span class="opt">(ไม่บังคับ)</span></label><input id="fb-grade" name="grade" maxlength="20" placeholder="เช่น ม.5/1"></div>
+            </div>
+            <div class="field"><label for="fb-contact">ช่องทางให้ติดต่อกลับ <span class="opt">(ไม่บังคับ)</span></label><input id="fb-contact" name="contact" maxlength="120" placeholder="เช่น ไอจี ไลน์ หรืออีเมล"></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>เว็บไซต์<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="form-error" id="fbError" role="alert" hidden></p>
+          <div class="sub-progress" id="fbProgress" role="status" hidden><span id="fbProgressText">กำลังส่ง…</span><span class="bar"><span class="indet"></span></span></div>
+          <div><button class="btn btn-lg btn-orange" type="submit" id="fbBtn"><i data-icon="message" data-size="20"></i> ส่งถึงสภานักเรียน</button></div>
+        </form>
+        <div class="sub-done" id="fbDone" hidden>
+          <span class="ok"><i data-icon="check" data-size="36"></i></span>
+          <h3>ส่งเรียบร้อยแล้ว ขอบคุณที่บอกเรา!</h3>
+          <p>เก็บรหัสนี้ไว้ ใช้ติดตามว่าเรื่องของคุณไปถึงไหนแล้ว</p>
+          <div class="fb-code"><b id="fbCode"></b><button type="button" class="btn btn-ghost btn-sm" id="fbCopy">คัดลอก</button></div>
+          <p class="form-note" id="fbAnonNote">คุณส่งแบบไม่ระบุตัวตน ถ้าทำรหัสหายจะติดตามเรื่องนี้ไม่ได้ เพราะเราไม่รู้ว่าใครเป็นผู้ส่ง</p>
+          <button type="button" class="btn btn-ghost" id="fbAgain">ส่งเรื่องอื่น</button>
+        </div>
+      </div>
+      <aside class="fb-side">
+        <div class="track-card">
+          <h2>ติดตามเรื่องที่ส่ง</h2>
+          <p>ใส่รหัส 8 ตัวที่ได้หลังส่งเรื่อง</p>
+          <form class="track-form" id="trackForm" novalidate><input id="trackCode" placeholder="ABCD-EFGH" maxlength="12" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="รหัสติดตาม"><button class="btn" type="submit">ตรวจสอบ</button></form>
+          <div id="trackResult" aria-live="polite"></div>
+        </div>
+        <ul class="ticks fb-ticks">
+          <li><i data-icon="lock" data-size="18"></i><span data-edit="fb.t1">ข้อความที่ส่งเห็นเฉพาะทีมสภานักเรียนเท่านั้น</span></li>
+          <li><i data-icon="shield" data-size="18"></i><span data-edit="fb.t2">เลือกส่งแบบไม่ระบุตัวตน ระบบจะไม่เก็บชื่อหรือช่องทางติดต่อของคุณ</span></li>
+          <li><i data-icon="megaphone" data-size="18"></i><span data-edit="fb.t3">เรื่องที่ดำเนินการแล้วอาจนำขึ้นบอร์ด “เสียงของนักเรียน” โดยไม่ระบุชื่อผู้ส่ง</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="kicker" data-edit="fb.boardKicker">You said, we did</p><h2 data-edit="fb.boardTitle">เสียงของนักเรียน</h2><p data-edit="fb.boardIntro">เรื่องที่นักเรียนเสนอเข้ามา และสิ่งที่สภานักเรียนลงมือทำแล้ว</p></div>
+      </div>
+      <div class="voices" id="voiceList"></div>
+    </div>
+  </section>
+</section>
+
 <section class="page" data-page="view" data-title="บริการออนไลน์" hidden>
   <header class="page-hero slim">
     <div class="container">
@@ -1612,6 +1732,7 @@ const SITE = {
   /* คลังความรู้: { title, type, subject, grade, year, url, desc, author, points } */
   library: [],
   /* ทุกสรุปมีค่า: เป้าหมายแต้ม กติกา รางวัล และลิงก์แบบฟอร์มส่งสรุป */
+  voices: [],
   points: {
     target: 100,
     perItem: 10,
@@ -1758,7 +1879,7 @@ const SITE = {
 
   apps: [
     { title: 'จองห้องและสถานที่', icon: 'door', desc: 'จองห้องประชุม ห้องกิจกรรม และพื้นที่ต่าง ๆ ในโรงเรียนผ่านระบบออนไลน์', url: '#' },
-    { title: 'กล่องข้อเสนอแนะ', icon: 'message', desc: 'ส่งไอเดียหรือแจ้งปัญหาถึงสภานักเรียน เลือกส่งแบบไม่ระบุตัวตนได้', url: '#' },
+    { title: 'กล่องข้อเสนอแนะ', icon: 'message', desc: 'ส่งไอเดียหรือแจ้งปัญหาถึงสภานักเรียน เลือกส่งแบบไม่ระบุตัวตนได้', url: '#/feedback' },
     { title: 'เรื่องประกาศตอนเช้า', icon: 'megaphone', desc: 'ย้อนดูเรื่องที่ประกาศหน้าเสาธงในแต่ละวัน เผื่อพลาดไป', url: '#' },
     { title: 'ยืม–คืนอุปกรณ์', icon: 'box', desc: 'ยืมอุปกรณ์ของสภานักเรียน เช่น ลำโพง ไมโครโฟน และอุปกรณ์กีฬา', url: '#' },
     { title: 'ของหาย ได้คืน', icon: 'search', desc: 'แจ้งของหาย หรือตามหาเจ้าของของที่เก็บได้', url: '#' },
@@ -2295,6 +2416,7 @@ function renderPoints() {
         <span class="pts">${e.pts}<small>แต้ม</small></span></li>`; }).join('')}</ol>`
     : '<p class="empty">ยังไม่มีผู้สะสมแต้ม มาเป็นนักสรุปคนแรกกันเถอะ!</p>';
   renderSubmit();
+  renderFeedback();
 }
 
 /* ---------- ส่งสรุปผ่านเว็บ: ไฟล์ไปเก็บใน GitHub repo ส่วนตัวของสภา (ผ่านตัวกลางบน Cloudflare Workers) ---------- */
@@ -2440,6 +2562,122 @@ function subXhr(url, body, onProgress) {
   });
 }
 const inboxBase = () => inboxUrl().replace(/\/+$/, '');
+/* ---------- กล่องข้อเสนอแนะ ---------- */
+const FB_CATS = { 'ไอเดีย': 'bulb', 'แจ้งปัญหา': 'flag', 'ชื่นชม': 'heart', 'อื่น ๆ': 'message' };
+const FB_STATUS = ['ใหม่', 'รับเรื่องแล้ว', 'กำลังดำเนินการ', 'เสร็จแล้ว'];
+const FB_MAX_FILES = 3;
+const FB = { files: [], busy: false, uid: 0 };
+const stIdx = st => Math.max(0, FB_STATUS.indexOf(st));
+function renderFeedback() {
+  const url = inboxUrl(), done = $('#fbDone'), closed = $('#fbClosed');
+  if (!url) done.hidden = true;
+  $('#fbForm').hidden = !url || !done.hidden;
+  closed.hidden = !!url;
+  if (!url) closed.innerHTML = `${editChip('points', 0, 'ตั้งค่าระบบรับเรื่อง')}<span class="sub-closed-ic">${icon('clock', 32)}</span><h3>กล่องข้อเสนอแนะจะเปิดเร็ว ๆ นี้</h3><p>ระหว่างนี้ติดต่อสภานักเรียนได้ที่หน้าติดต่อเรา</p><a class="btn btn-orange" href="#/contact">ติดต่อเรา</a>`;
+  const v = SITE.voices || [];
+  $('#voiceList').innerHTML = v.length ? v.map((x, i) => `<article class="voice">${editChip('voices', i)}
+      <div class="v-top"><span class="v-cat">${icon(FB_CATS[x.cat] || 'message', 15)}${esc(x.cat || 'ไอเดีย')}</span><span class="v-status st-${stIdx(x.status)}">${esc(x.status || 'ใหม่')}</span></div>
+      <p class="v-q">“${esc(x.text)}”</p>
+      ${x.reply ? `<div class="v-a"><b>สภานักเรียน</b>${esc(x.reply)}</div>` : ''}
+      ${x.date ? `<small>${esc(fmtShort(x.date))}</small>` : ''}
+    </article>`).join('') : '<p class="empty">ยังไม่มีเรื่องบนบอร์ด — เรื่องที่สภานักเรียนดำเนินการแล้วจะขึ้นที่นี่</p>';
+}
+function renderFbFiles() {
+  $('#fbFiles').innerHTML = FB.files.map(it => `<li class="sub-file${it.err ? ' err' : ''}">
+    <span class="sub-th">${it.thumb ? `<img src="${it.thumb}" alt="">` : icon('image', 22)}</span>
+    <span class="sub-fn"><b>${esc(it.name)}</b><small>${it.err ? esc(it.err) : it.data == null ? 'กำลังเตรียมรูป…' : 'รูปภาพ · ' + fmtSize(it.size)}</small></span>
+    <button type="button" class="icon-btn sm" data-fb-rm="${it.id}" aria-label="เอารูป ${esc(it.name)} ออก">${icon('x', 18)}</button></li>`).join('');
+  $('#fbDrop').hidden = FB.files.length >= FB_MAX_FILES;
+}
+async function addFbFiles(list) {
+  fbError('');
+  for (const file of list) {
+    if (FB.files.length >= FB_MAX_FILES) { fbError(`แนบรูปได้สูงสุด ${FB_MAX_FILES} รูป`); break; }
+    if (!(/^image\//i.test(file.type) || /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(file.name))) { fbError(`“${file.name}” ไม่ใช่รูปภาพ`); continue; }
+    const it = { id: ++FB.uid, name: file.name || 'รูปภาพ.jpg', size: file.size, data: null, thumb: '', err: '' };
+    FB.files.push(it); renderFbFiles();
+    try { Object.assign(it, await prepImage(file)); } catch (e) { it.err = 'เปิดรูปนี้ไม่ได้ ลองเลือกใหม่'; }
+    renderFbFiles();
+  }
+}
+function fbError(msg) { const el = $('#fbError'); el.textContent = msg; el.hidden = !msg; }
+function resetFeedback() {
+  $('#fbForm').reset();
+  FB.files.forEach(x => { if (x.thumb) URL.revokeObjectURL(x.thumb); });
+  FB.files = []; renderFbFiles(); fbError('');
+  $('#fbWho').hidden = true; $('#fbCount').textContent = '0 / 2000';
+}
+async function submitFeedback(e) {
+  e.preventDefault();
+  if (FB.busy) return;
+  const f = $('#fbForm'), url = inboxBase(), v = n => String(f.elements[n].value || '').trim();
+  fbError(''); $$('#fbForm .invalid').forEach(x => x.classList.remove('invalid'));
+  const need = (el, msg) => { el.closest('.field').classList.add('invalid'); el.focus(); fbError(msg); };
+  if (!url) return fbError('กล่องข้อเสนอแนะยังไม่เปิด');
+  const msg = v('message'), anon = f.elements.anonymous.checked;
+  if (msg.length < 5) return need(f.elements.message, 'กรุณาเขียนข้อความอย่างน้อย 5 ตัวอักษร');
+  if (!anon && !v('name')) return need(f.elements.name, 'กรุณากรอกชื่อ หรือเลือกส่งแบบไม่ระบุตัวตน');
+  if (FB.files.some(x => x.data == null && !x.err)) return fbError('กรุณารอให้เตรียมรูปเสร็จก่อน');
+  const files = FB.files.filter(x => x.data);
+  if (files.reduce((n, x) => n + x.size, 0) > SUB_MAX_BYTES) return fbError('รูปรวมกันใหญ่เกิน 10 MB ลองเอาบางรูปออก');
+  FB.busy = true; $('#fbBtn').disabled = true; $('#fbProgress').hidden = false;
+  try {
+    const receipts = [];
+    for (const [i, x] of files.entries()) {
+      $('#fbProgressText').textContent = `กำลังส่งรูป ${i + 1}/${files.length}…`;
+      const r = await subXhr(`${url}/file?name=${encodeURIComponent(x.name)}`, x.data);
+      receipts.push({ name: x.name, sha: r.sha, mime: r.mime, size: r.size, sig: r.sig });
+    }
+    $('#fbProgressText').textContent = 'กำลังส่งข้อความ…';
+    const j = await subXhr(`${url}/feedback`, JSON.stringify({ cat: f.elements.cat.value, message: msg, anonymous: anon, name: anon ? '' : v('name'), grade: anon ? '' : v('grade'), contact: anon ? '' : v('contact'), website: v('website'), files: receipts }));
+    $('#fbCode').textContent = j.code || '';
+    $('#fbAnonNote').hidden = !anon;
+    resetFeedback();
+    f.hidden = true; $('#fbDone').hidden = false;
+    $('#fbDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) {
+    fbError(err && /bad-request/.test(err.code || '') ? 'ระบบยังไม่พร้อมรับข้อเสนอแนะ กรุณาแจ้งสภานักเรียน' : subErrMsg(err)); console.warn(err);
+  } finally { FB.busy = false; $('#fbBtn').disabled = false; $('#fbProgress').hidden = true; }
+}
+async function trackFeedback(e) {
+  if (e) e.preventDefault();
+  const out = $('#trackResult'), code = $('#trackCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 8) { out.innerHTML = '<p class="form-error">รหัสต้องมี 8 ตัว เช่น ABCD-EFGH</p>'; return; }
+  if (!inboxUrl()) { out.innerHTML = '<p class="form-error">ระบบติดตามเรื่องยังไม่เปิด</p>'; return; }
+  out.innerHTML = '<p class="form-note">กำลังตรวจสอบ…</p>';
+  let j;
+  try { j = await (await fetch(`${inboxBase()}/track?code=${code}`, { cache: 'no-store' })).json(); }
+  catch (err) { out.innerHTML = '<p class="form-error">ตรวจสอบไม่สำเร็จ ลองใหม่อีกครั้ง</p>'; return; }
+  if (!j || !j.ok) { out.innerHTML = `<p class="form-error">${j && j.error === 'not-found' ? 'ไม่พบเรื่องที่ใช้รหัสนี้ ตรวจสอบรหัสอีกครั้ง' : 'ตรวจสอบไม่สำเร็จ ลองใหม่อีกครั้ง'}</p>`; return; }
+  const k = stIdx(j.status), when = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }); };
+  out.innerHTML = `<div class="track-res">
+    <ol class="fb-steps">${FB_STATUS.map((st, i) => `<li class="${i < k ? 'done' : i === k ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
+    <p class="t-meta">${esc(j.code)} · ${esc(j.cat)} · ส่งเมื่อ ${esc(when(j.at))}${j.updatedAt ? ` · อัปเดต ${esc(when(j.updatedAt))}` : ''}</p>
+    ${j.reply ? `<div class="t-reply"><b>สภานักเรียนตอบ:</b><br>${esc(j.reply)}</div>` : `<p class="t-meta">${k === 0 ? 'ได้รับเรื่องเข้าระบบแล้ว รอทีมสภานักเรียนอ่าน' : 'ยังไม่มีข้อความตอบกลับ'}</p>`}
+  </div>`;
+}
+function initFeedback() {
+  $('#fbCats').innerHTML = Object.entries(FB_CATS).map(([c, ic], i) => `<label class="fb-chip"><input type="radio" name="cat" value="${esc(c)}"${i ? '' : ' checked'}><span>${icon(ic, 16)}${esc(c)}</span></label>`).join('');
+  $('#fb-files').addEventListener('change', e => { const l = [...e.target.files]; e.target.value = ''; addFbFiles(l); });
+  $('#fbFiles').addEventListener('click', e => {
+    const b = e.target.closest('[data-fb-rm]'); if (!b) return;
+    const i = FB.files.findIndex(x => x.id === +b.dataset.fbRm);
+    if (i >= 0) { const [it] = FB.files.splice(i, 1); if (it.thumb) URL.revokeObjectURL(it.thumb); renderFbFiles(); }
+  });
+  $('#fb-anon').addEventListener('change', e => { $('#fbWho').hidden = e.target.checked; if (!e.target.checked) $('#fb-name').focus(); });
+  $('#fb-msg').addEventListener('input', e => { $('#fbCount').textContent = `${e.target.value.length} / 2000`; });
+  $('#fbForm').addEventListener('input', e => { const w = e.target.closest('.field'); if (w) w.classList.remove('invalid'); if (!FB.busy && e.target.name) fbError(''); });
+  $('#fbForm').addEventListener('submit', submitFeedback);
+  $('#fbAgain').addEventListener('click', () => { $('#fbDone').hidden = true; $('#fbForm').hidden = false; $('#fb-msg').focus(); });
+  $('#fbCopy').addEventListener('click', async () => {
+    const t = $('#fbCode').textContent;
+    try { await navigator.clipboard.writeText(t); $('#fbCopy').textContent = 'คัดลอกแล้ว ✓'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('#fbCode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    setTimeout(() => { $('#fbCopy').textContent = 'คัดลอก'; }, 2000);
+  });
+  $('#trackForm').addEventListener('submit', trackFeedback);
+  window.addEventListener('beforeunload', e => { if (FB.busy) { e.preventDefault(); e.returnValue = ''; } });
+}
 function initSubmit() {
   $('#sf-type').innerHTML = Object.keys(LIB_TYPES).map(t => `<option>${esc(t)}</option>`).join('');
   resetSubmit();
@@ -2515,7 +2753,7 @@ function stepLightbox(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length
 function closeLightbox() { $('#lightbox').hidden = true; document.body.style.overflow = ''; if (LB.last) LB.last.focus({ preventScroll: true }); }
 
 /* ---------- router ---------- */
-const GROUP = { view: 'apps', home: 'home', about: 'about', leaders: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
+const GROUP = { feedback: 'apps', view: 'apps', home: 'home', about: 'about', leaders: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
 /* ลิงก์ Google Docs / Sheets / Slides / Forms / Drive → ลิงก์สำหรับฝังในหน้าเว็บ */
 function embedUrl(u) {
   const s = String(u || '').trim();
@@ -2586,6 +2824,7 @@ let INDEX = [];
 function buildIndex() {
   const pages = [
     ['หน้าแรก', 'ยินดีต้อนรับ สภานักเรียน', '#/'],
+    ['กล่องข้อเสนอแนะ', 'ส่งไอเดีย แจ้งปัญหา ชื่นชม ไม่ระบุตัวตน ติดตามเรื่อง เสียงของนักเรียน', '#/feedback'],
     ['พันธกิจและเป้าหมาย', 'วิสัยทัศน์ พันธกิจ ค่านิยม บทบาทหน้าที่ ประชาธิปไตย', '#/about'],
     ['ทำความรู้จักคณะกรรมการ', 'ประธาน รองประธาน เลขานุการ เหรัญญิก', '#/leaders'],
     ['ข่าวสภานักเรียน', 'ประกาศ ข่าว รายงานการประชุม', '#/news'],
@@ -2677,6 +2916,7 @@ function bind() {
     if (sc && !e.target.closest('[data-edit-open]')) { e.preventDefault(); const el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   initSubmit();
+  initFeedback();
   $('#burger').addEventListener('click', () => setMobileNav($('#mobileNav').hidden));
   $('#libSearch').addEventListener('input', renderLibrary);
   $('#libSubject').addEventListener('change', renderLibrary);
@@ -3055,6 +3295,16 @@ const SECTIONS = {
       { k: 'url', label: 'ลิงก์รายละเอียด / สมัคร', type: 'url' },
       { k: 'image', label: 'ภาพประกาศ (ไม่บังคับ)', type: 'image', max: 1400 }
     ] },
+  voices: { title: 'เสียงของนักเรียน', icon: 'message', desc: 'บอร์ดเรื่องที่นักเรียนเสนอ และสิ่งที่สภานักเรียนทำ (หน้ากล่องข้อเสนอแนะ)', list: 'voices', addLabel: 'เพิ่มเรื่อง', addTop: true,
+    label: v => v.text, sub: v => [v.cat, v.status, v.date ? fmtShort(v.date) : ''].filter(Boolean).join(' · '),
+    blank: () => ({ cat: 'ไอเดีย', text: '', reply: '', status: 'เสร็จแล้ว', date: todayISO() }),
+    fields: [
+      { k: 'text', label: 'เรื่องที่นักเรียนเสนอ', type: 'textarea', rows: 3, required: true, hint: 'ไม่ต้องใส่ชื่อผู้ส่ง' },
+      { k: 'reply', label: 'สิ่งที่สภานักเรียนทำ / คำตอบ', type: 'textarea', rows: 3 },
+      { k: 'cat', label: 'ประเภท', type: 'select', options: Object.keys(FB_CATS) },
+      { k: 'status', label: 'สถานะ', type: 'select', options: FB_STATUS },
+      { k: 'date', label: 'วันที่', type: 'date' }
+    ] },
   library: { title: 'คลังความรู้', icon: 'book', desc: 'ไฟล์สรุป แนวข้อสอบ โครงงาน และแต้มของผู้ส่ง', list: 'library', addLabel: 'เพิ่มไฟล์', addTop: true,
     label: x => x.title, sub: x => [x.type, x.subject, x.author, +x.points ? '+' + x.points + ' แต้ม' : ''].filter(Boolean).join(' · '),
     blank: () => ({ title: '', type: 'สรุปเนื้อหา', subject: '', grade: '', year: '', url: '', desc: '', author: '', points: '' }),
@@ -3082,7 +3332,7 @@ const SECTIONS = {
       { k: 'points.rewards', label: 'รางวัล', type: 'lines', rows: 3, hint: 'หนึ่งบรรทัดต่อหนึ่งข้อ' }
     ] }
 };
-const MENU = ['settings', 'news', 'events', 'gallery', 'projects', 'opportunities', 'library', 'points', 'leaders', 'committees', 'resources', 'apps'];
+const MENU = ['settings', 'news', 'events', 'gallery', 'projects', 'opportunities', 'library', 'points', 'voices', 'leaders', 'committees', 'resources', 'apps'];
 
 /* ---------- UI ---------- */
 const g0 = guessRepo();
@@ -3344,6 +3594,7 @@ $('#cmsLogout').addEventListener('click', () => {
   if ((TEXT_DIRTY.size || PENDING.size) && !window.confirm('ยังมีการแก้ไขที่ยังไม่ได้บันทึก ต้องการออกจากระบบเลยหรือไม่?')) return;
   SESSION = null; GH = null; PENDING.clear();
   Object.values(INBOX.blobs).forEach(u => URL.revokeObjectURL(u));
+  Object.assign(FBX, { items: null, at: 0, err: '', warn: '', busy: {}, msg: {}, draft: {}, metas: {} });
   Object.assign(INBOX, { info: null, items: null, at: 0, err: '', warn: '', keep: new Set(), busy: {}, msg: {}, pts: {}, blobs: {}, metas: {} });
   try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
   setUser(null); toast('ออกจากระบบแล้ว');
@@ -3385,6 +3636,7 @@ function show(view) {
   else if (view.type === 'list') showList(view.sec);
   else if (view.type === 'account') showAccount();
   else if (view.type === 'inbox') showInbox();
+  else if (view.type === 'fb') showFeedbackInbox();
   else showForm(view.sec, view.idx, view.focus);
   if (view.type !== 'form' || !view.focus) $('#drawerBody').scrollTop = 0;
 }
@@ -3395,6 +3647,7 @@ function showHome() {
   $('#drawerTitle').textContent = 'จัดการเว็บไซต์';
   $('#drawerBody').innerHTML = `<p class="d-note">แก้ไขแล้วกด “บันทึก” ระบบจะบันทึกลง GitHub ทันที และเว็บจริงจะอัปเดตภายในประมาณ 1 นาที</p>
     <div class="d-menu">
+      <button type="button" class="d-menu-item" data-go-fb><span class="d-mi">${icon('message', 22)}</span><span><b>ข้อเสนอแนะที่ส่งเข้ามา</b><small>${inboxUrl() ? 'อ่านเรื่องจากนักเรียน ตั้งสถานะ ตอบกลับ และเลือกขึ้นบอร์ด' : 'ใช้ระบบเดียวกับการรับสรุป — ตั้งค่าลิงก์ระบบรับสรุปก่อน'}</small></span><span class="d-count" id="fbCount2" hidden></span>${icon('right', 18)}</button>
       <button type="button" class="d-menu-item" data-go-inbox><span class="d-mi">${icon('inbox', 22)}</span><span><b>สรุปที่ส่งเข้ามา</b><small>${inboxUrl() ? 'ตรวจสรุปจากนักเรียน แล้วเลือกชิ้นที่จะแสดงบนเว็บ' : 'ตั้งค่าให้นักเรียนอัปโหลดสรุปผ่านเว็บได้'}</small></span><span class="d-count" id="ibCount" hidden></span>${icon('right', 18)}</button>
       ${MENU.map(k => { const s = SECTIONS[k]; const n = s.single ? '' : (SITE[s.list] || []).length;
       return `<button type="button" class="d-menu-item" data-go="${k}"><span class="d-mi">${icon(s.icon, 22)}</span><span><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></span>${n !== '' ? `<span class="d-count">${n}</span>` : '<span></span>'}${icon('right', 18)}</button>`; }).join('')}
@@ -3405,7 +3658,8 @@ function showHome() {
       <a class="btn btn-ghost btn-sm" href="${repoUrl()}/commits/${encodeURIComponent(SESSION ? SESSION.branch : '')}" target="_blank" rel="noopener">${icon('clock', 16)} ประวัติการแก้ไขบน GitHub</a>
       <button type="button" class="btn btn-ghost btn-sm" id="dBackup">${icon('download', 16)} ดาวน์โหลดไฟล์สำรอง</button>
     </div>`;
-  updateIbCount();
+  updateIbCount(); updateFbCount();
+  if (inboxUrl() && SESSION && !FBX.loading && (!FBX.items || Date.now() - FBX.at > 60000)) loadFeedbackInbox();
   if (inboxUrl() && SESSION && !INBOX.loading && (!INBOX.items || Date.now() - INBOX.at > 60000)) loadInbox();
 }
 function showList(k) {
@@ -3817,12 +4071,183 @@ async function ibDelete(btn) {
   if (isView('inbox')) renderInbox();
 }
 
+/* ---------- ข้อเสนอแนะที่ส่งเข้ามา ---------- */
+const FBX = { items: null, at: 0, loading: false, err: '', warn: '', filter: 'open', busy: {}, msg: {}, draft: {}, metas: {} };
+const voiceOf = id => (SITE.voices || []).find(v => v.id === id);
+const fbCodeOf = id => String(id).split('-').pop().toUpperCase().replace(/^(.{4})(.{4})$/, '$1-$2');
+function updateFbCount() {
+  const el = $('#fbCount2'); if (!el) return;
+  const n = FBX.items ? FBX.items.filter(x => (x.st.status || 'ใหม่') === 'ใหม่').length : 0;
+  el.hidden = !n; el.textContent = `${n} ใหม่`;
+}
+function showFeedbackInbox() {
+  $('#drawerTitle').textContent = 'ข้อเสนอแนะที่ส่งเข้ามา';
+  if (!inboxUrl()) {
+    $('#drawerBody').innerHTML = `<p class="d-note">กล่องข้อเสนอแนะใช้ตัวกลางบน Cloudflare และ repo ส่วนตัวชุดเดียวกับระบบรับสรุป ตั้งค่าระบบรับสรุปให้เสร็จก่อน แล้วกล่องนี้จะใช้ได้ทันที</p>
+      <button type="button" class="btn btn-orange btn-sm" data-go-inbox>${icon('inbox', 16)} ไปที่ระบบรับสรุป</button>`;
+    return;
+  }
+  renderFeedbackInbox();
+  if (!FBX.loading && (!FBX.items || Date.now() - FBX.at > 60000)) loadFeedbackInbox();
+}
+async function loadFeedbackInbox(force) {
+  FBX.loading = true; FBX.err = '';
+  if (isView('fb')) renderFeedbackInbox();
+  try {
+    const info = await inboxInfo(force);
+    FBX.warn = (info.v || 0) < 3 ? 'โค้ดตัวกลางบน Cloudflare ยังเป็นรุ่นเก่า นักเรียนจะยังส่งข้อเสนอแนะไม่ได้ — คัดลอกโค้ดใหม่จาก cloudflare/worker.js ไปวางแทนใน Cloudflare แล้วกด Deploy'
+      : info.check && info.check !== 'ok' ? (CHECK_MSG[info.check] || 'ตัวกลางบน Cloudflare ตั้งค่าไม่ครบ: ' + info.check) : '';
+    const gh = inboxGH();
+    let t;
+    try { t = await gh.get(`/git/trees/${segs(info.branch || 'main')}?recursive=1`); } catch (e) { throw ghErrInbox(e); }
+    const byDir = {};
+    (t.tree || []).filter(x => x.type === 'blob').forEach(x => { const m = x.path.match(/^feedback\/([^/]+)\/(.+)$/); if (m) (byDir[m[1]] = byDir[m[1]] || []).push(x); });
+    const ids = Object.keys(byDir).filter(id => byDir[id].some(x => x.path.endsWith('/meta.json')));
+    const readJ = async sha => { if (!FBX.metas[sha]) FBX.metas[sha] = JSON.parse(b64Text((await readBlob(gh, sha)).content)); return FBX.metas[sha]; };
+    const items = [];
+    for (let i = 0; i < ids.length; i += 6) {
+      await Promise.all(ids.slice(i, i + 6).map(async id => {
+        const ent = byDir[id], mf = ent.find(x => x.path.endsWith('/meta.json')), sf = ent.find(x => x.path.endsWith('/status.json'));
+        let meta, st = {};
+        try { meta = await readJ(mf.sha); if (sf) st = await readJ(sf.sha); } catch (e) { if (e.code) throw e; return; }
+        const shaOf = p => (ent.find(x => x.path === p) || {}).sha;
+        items.push(Object.assign({}, meta, { id, st, paths: ent.map(x => x.path), files: (meta.files || []).map(fl => Object.assign({}, fl, { sha: shaOf(fl.path) })).filter(fl => fl.sha) }));
+      }));
+    }
+    items.sort((a, b) => String(b.at || b.id).localeCompare(String(a.at || a.id)));
+    FBX.items = items; FBX.at = Date.now();
+  } catch (e) { FBX.err = errMsg(e); console.warn(e); }
+  FBX.loading = false;
+  if (isView('fb')) renderFeedbackInbox();
+  else if (isView('home')) updateFbCount();
+}
+function fbDraft(x) {
+  const v = voiceOf(x.id);
+  return FBX.draft[x.id] || { status: x.st.status || 'ใหม่', reply: x.st.reply || '', pub: !!v, pubText: v ? v.text : x.message || '' };
+}
+function fbItem(x) {
+  const d = fbDraft(x), busy = !!FBX.busy[x.id], m = FBX.msg[x.id], k = stIdx(x.st.status);
+  const who = x.anonymous ? 'ไม่ระบุตัวตน' : `${x.name || ''}${x.grade ? ` (${x.grade})` : ''}${x.contact ? ` · ติดต่อ: ${x.contact}` : ''}`;
+  return `<li class="ib" data-fb="${esc(x.id)}">
+    <div class="ib-top"><b>${icon(FB_CATS[x.cat] || 'message', 16)} ${esc(x.cat || 'ไอเดีย')}</b><span class="st-badge st-${k}">${esc(x.st.status || 'ใหม่')}</span>${voiceOf(x.id) ? '<span class="ib-badge">บนบอร์ด</span>' : ''}</div>
+    <p class="ib-meta">ส่งเมื่อ ${esc(ibWhen(x.at))} · รหัส ${esc(fbCodeOf(x.id))}</p>
+    <p class="fb-who-line">${icon(x.anonymous ? 'shield' : 'users', 14)} ${esc(who)}</p>
+    <p class="ib-note">${esc(x.message || '')}</p>
+    ${(x.files || []).length ? `<div class="ib-files">${x.files.map(fl => INBOX.blobs[fl.sha] ? `<a class="ib-file ready" href="${INBOX.blobs[fl.sha]}" target="_blank" rel="noopener">${icon('image', 15)}<span>${esc(fl.name)}</span><small>เปิด ↗</small></a>`
+      : `<button type="button" class="ib-file" data-fb-file="${esc(fl.sha)}" data-mime="${esc(fl.mime)}">${icon('image', 15)}<span>${esc(fl.name)}</span><small>${fmtSize(fl.size || 0)}</small></button>`).join('')}</div>
+    <div class="ib-prev">${x.files.filter(fl => INBOX.blobs[fl.sha]).map(fl => `<img src="${INBOX.blobs[fl.sha]}" alt="${esc(fl.name)}">`).join('')}</div>` : ''}
+    <div class="fb-edit">
+      <span class="d-label">สถานะ</span>
+      <select data-fb-status${busy ? ' disabled' : ''}>${FB_STATUS.map(st => `<option${st === d.status ? ' selected' : ''}>${esc(st)}</option>`).join('')}</select>
+      <span class="d-label">คำตอบถึงผู้ส่ง <span class="opt">(ผู้ส่งเห็นเมื่อใส่รหัสติดตาม)</span></span>
+      <textarea rows="3" maxlength="1000" data-fb-reply${busy ? ' disabled' : ''} placeholder="เช่น ได้รับเรื่องแล้ว กำลังประสานกับฝ่ายอาคารสถานที่">${esc(d.reply)}</textarea>
+      <label class="check"><input type="checkbox" data-fb-pub${d.pub ? ' checked' : ''}${busy ? ' disabled' : ''}><span>แสดงบนบอร์ด “เสียงของนักเรียน” (ไม่แสดงชื่อผู้ส่ง)</span></label>
+      ${d.pub ? `<span class="d-label">ข้อความบนบอร์ด <span class="opt">(แก้ให้กระชับหรือตัดข้อมูลส่วนตัวได้)</span></span><textarea rows="3" maxlength="600" data-fb-pubtext${busy ? ' disabled' : ''}>${esc(d.pubText)}</textarea>` : ''}
+      <div class="ib-act">
+        <button type="button" class="btn btn-orange btn-sm" data-fb-save${busy ? ' disabled' : ''}>${icon('check', 16)} บันทึก</button>
+        <button type="button" class="icon-btn sm danger" data-fb-del aria-label="ลบเรื่องนี้"${busy ? ' disabled' : ''}>${icon('trash', 18)}</button>
+        <p class="ib-status${m && m.err ? ' err' : ''}" aria-live="polite">${esc(m ? m.text : '')}</p>
+      </div>
+    </div>
+  </li>`;
+}
+function renderFeedbackInbox() {
+  const body = $('#drawerBody'), st = body.scrollTop, all = FBX.items || [], f = FBX.filter;
+  const group = x => { const s = x.st.status || 'ใหม่'; return s === 'ใหม่' ? 'new' : s === 'เสร็จแล้ว' ? 'done' : 'open'; };
+  const n = g => all.filter(x => group(x) === g).length;
+  const list = all.filter(x => f === 'all' || (f === 'open' ? group(x) !== 'done' : group(x) === f));
+  body.innerHTML = `<p class="d-note">เรื่องทั้งหมดเก็บใน repo ส่วนตัว เห็นเฉพาะผู้ดูแล · ผู้ส่งใช้รหัสติดตามดู<b>สถานะ</b>และ<b>คำตอบ</b>ได้ทันทีหลังกดบันทึก</p>
+    <div class="ib-tabs" role="group" aria-label="กรองรายการ">
+      <button type="button" class="filter" data-fbx-filter="open" aria-pressed="${f === 'open'}">ยังไม่เสร็จ <span class="count">${n('new') + n('open')}</span></button>
+      <button type="button" class="filter" data-fbx-filter="new" aria-pressed="${f === 'new'}">ใหม่ <span class="count">${n('new')}</span></button>
+      <button type="button" class="filter" data-fbx-filter="done" aria-pressed="${f === 'done'}">เสร็จแล้ว <span class="count">${n('done')}</span></button>
+      <button type="button" class="filter" data-fbx-filter="all" aria-pressed="${f === 'all'}">ทั้งหมด</button>
+      <button type="button" class="icon-btn sm" data-fbx-refresh aria-label="โหลดรายการใหม่"${FBX.loading ? ' disabled' : ''}>${icon('refresh', 18)}</button>
+    </div>
+    ${FBX.warn ? `<p class="form-error" role="alert">${esc(FBX.warn)}</p>` : ''}
+    ${FBX.err ? `<p class="form-error" role="alert">${esc(FBX.err)}</p>` : ''}
+    ${FBX.loading && !FBX.items ? '<p class="empty">กำลังโหลดรายการ…</p>'
+      : list.length ? `<ul class="ib-list">${list.map(fbItem).join('')}</ul>`
+      : `<p class="empty">${FBX.items ? (all.length ? 'ไม่มีรายการในแท็บนี้' : 'ยังไม่มีใครส่งข้อเสนอแนะเข้ามา') : ''}</p>`}`;
+  body.scrollTop = st;
+}
+const setFbMsg = (id, text, err) => { if (text) FBX.msg[id] = { text, err: !!err }; else delete FBX.msg[id]; };
+function fbSetDraft(el, patch) {
+  const id = el.closest('[data-fb]').dataset.fb, x = (FBX.items || []).find(i => i.id === id);
+  if (!x) return null;
+  FBX.draft[id] = Object.assign(fbDraft(x), patch);
+  return id;
+}
+async function fbSave(btn) {
+  const id = btn.closest('[data-fb]').dataset.fb, x = (FBX.items || []).find(i => i.id === id);
+  if (!x) return;
+  if (saving) return toast('กำลังบันทึกอยู่ กรุณารอสักครู่');
+  const d = fbDraft(x);
+  const st = { status: d.status, reply: d.reply.trim(), updatedAt: new Date().toISOString(), by: SESSION.user };
+  FBX.busy[id] = true; setFbMsg(id, 'กำลังบันทึก…'); renderFeedbackInbox();
+  try {
+    if (st.status !== (x.st.status || 'ใหม่') || st.reply !== (x.st.reply || '')) {
+      try { await inboxGH().commit(`อัปเดตข้อเสนอแนะ ${fbCodeOf(id)}: ${st.status} — โดย ${SESSION.user}`, [{ path: `feedback/${id}/status.json`, text: JSON.stringify(st, null, 2) + '\n' }]); }
+      catch (e) { throw ghErrInbox(e); }
+      x.st = st;
+    }
+    const cur = voiceOf(id);
+    const want = d.pub ? { id, cat: x.cat || 'ไอเดีย', text: (d.pubText || x.message || '').trim(), reply: st.reply, status: st.status, date: cur && cur.date || todayISO() } : null;
+    if (JSON.stringify(want) !== JSON.stringify(cur || null)) {
+      const ok = await commit(() => {
+        const list = SITE.voices = (SITE.voices || []).slice();
+        const i = list.findIndex(v => v.id === id);
+        if (!want) { if (i >= 0) list.splice(i, 1); }
+        else if (i >= 0) list[i] = want; else list.unshift(want);
+      }, want ? 'อัปเดตบอร์ดเสียงของนักเรียนแล้ว ✓' : 'นำออกจากบอร์ดแล้ว', `${want ? 'บอร์ดเสียงของนักเรียน' : 'นำออกจากบอร์ด'}: ${fbCodeOf(id)}`);
+      if (!ok) throw new Error('บันทึกบอร์ดไม่สำเร็จ ลองใหม่อีกครั้ง');
+    } else toast('บันทึกแล้ว ✓');
+    delete FBX.draft[id]; setFbMsg(id, '');
+  } catch (e) { setFbMsg(id, e.code ? errMsg(e) : e.message, true); }
+  delete FBX.busy[id];
+  if (isView('fb')) renderFeedbackInbox();
+}
+async function fbDelete(btn) {
+  if (!confirmTap(btn, 'ยืนยันลบ?')) return;
+  const id = btn.closest('[data-fb]').dataset.fb, x = (FBX.items || []).find(i => i.id === id);
+  if (!x) return;
+  if (saving) return toast('กำลังบันทึกอยู่ กรุณารอสักครู่');
+  FBX.busy[id] = true; setFbMsg(id, 'กำลังลบ…'); renderFeedbackInbox();
+  let ok = true;
+  if (voiceOf(id)) ok = await commit(() => { SITE.voices = SITE.voices.filter(v => v.id !== id); }, 'นำออกจากบอร์ดแล้ว', `นำออกจากบอร์ด: ${fbCodeOf(id)}`);
+  if (!ok) setFbMsg(id, 'ลบไม่สำเร็จ ลองใหม่อีกครั้ง', true);
+  else {
+    try {
+      try { await inboxGH().commit(`ลบข้อเสนอแนะ ${fbCodeOf(id)} — โดย ${SESSION.user}`, (x.paths || []).map(p => ({ path: p, delete: true }))); } catch (e) { throw ghErrInbox(e); }
+      FBX.items = FBX.items.filter(i => i.id !== id); delete FBX.draft[id]; setFbMsg(id, '');
+      toast('ลบเรื่องนี้แล้ว');
+    } catch (e) { setFbMsg(id, errMsg(e), true); }
+  }
+  delete FBX.busy[id];
+  if (isView('fb')) renderFeedbackInbox();
+}
+async function fbFile(btn) {
+  const sha = btn.dataset.fbFile, sp = $('span', btn), label = sp.textContent;
+  btn.disabled = true; sp.textContent = 'กำลังโหลด…';
+  try {
+    const b = await readBlob(inboxGH(), sha);
+    INBOX.blobs[sha] = URL.createObjectURL(new Blob([b64ToBytes(String(b.content || '').replace(/\s/g, ''))], { type: btn.dataset.mime || 'image/jpeg' }));
+    if (isView('fb')) renderFeedbackInbox();
+  } catch (e) { toast(errMsg(e)); if (btn.isConnected) { btn.disabled = false; sp.textContent = label; } }
+}
+
 $('#drawer').addEventListener('click', async e => {
   const t = e.target;
   if (t.closest('[data-drawer-close]')) return closeDrawer();
   if (t.closest('#drawerBack')) return back();
   if (t.closest('[data-go-account]')) return go({ type: 'account' });
   if (t.closest('[data-go-inbox]')) return go({ type: 'inbox' });
+  if (t.closest('[data-go-fb]')) return go({ type: 'fb' });
+  const fbf = t.closest('[data-fbx-filter]'); if (fbf) { FBX.filter = fbf.dataset.fbxFilter; return renderFeedbackInbox(); }
+  if (t.closest('[data-fbx-refresh]')) return loadFeedbackInbox(true);
+  const fbs = t.closest('[data-fb-save]'); if (fbs) return fbSave(fbs);
+  const fbd = t.closest('[data-fb-del]'); if (fbd) return fbDelete(fbd);
+  const fbfile = t.closest('[data-fb-file]'); if (fbfile) return fbFile(fbfile);
   if (t.closest('[data-go-inbox-url]')) return go({ type: 'form', sec: 'points', idx: null, focus: 'points.inbox' });
   const ibf = t.closest('[data-ib-filter]'); if (ibf) { INBOX.filter = ibf.dataset.ibFilter; INBOX.keep.clear(); return renderInbox(); }
   if (t.closest('[data-ib-refresh]')) { INBOX.keep.clear(); return loadInbox(true); }
@@ -3862,12 +4287,16 @@ $('#drawer').addEventListener('click', async e => {
 });
 $('#drawer').addEventListener('change', e => {
   if (e.target.matches('[data-ib-toggle]')) return ibToggle(e.target);
+  if (e.target.matches('[data-fb-status]')) { fbSetDraft(e.target, { status: e.target.value }); return; }
+  if (e.target.matches('[data-fb-pub]')) { if (fbSetDraft(e.target, { pub: e.target.checked })) renderFeedbackInbox(); return; }
   if (e.target.matches('input[type=file]')) return handleFiles(e.target);
   if (e.target.matches('.img-url')) { const v = cleanUrl(e.target.value); if (hasLink(v)) { setImageValue(e.target.closest('.img-field'), v); e.target.hidden = true; e.target.value = ''; } }
   if (form) form.dirty = true;
 });
 $('#drawer').addEventListener('input', e => {
   if (e.target.matches('[data-ib-pts]')) { INBOX.pts[e.target.closest('[data-ib]').dataset.ib] = e.target.value; return; }
+  if (e.target.matches('[data-fb-reply]')) { fbSetDraft(e.target, { reply: e.target.value }); return; }
+  if (e.target.matches('[data-fb-pubtext]')) { fbSetDraft(e.target, { pubText: e.target.value }); return; }
   if (form) form.dirty = true;
 });
 $('#drawer').addEventListener('keydown', e => {

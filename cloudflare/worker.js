@@ -1,8 +1,10 @@
 /**
- * ระบบรับสรุป “ทุกสรุปมีค่า” — ตัวกลางบน Cloudflare Workers
+ * ตัวกลางของเว็บสภานักเรียน PCSHSSK บน Cloudflare Workers
  * ------------------------------------------------------------------
- * รับไฟล์ PDF / รูปภาพ จากหน้า “ทุกสรุปมีค่า” แล้วเก็บลง GitHub repo แบบส่วนตัว (private)
- * คนทั่วไปมองไม่เห็นไฟล์ จนกว่าผู้ดูแลเว็บจะเปิด “แสดงบนเว็บ”
+ * • ระบบรับสรุป “ทุกสรุปมีค่า”: รับไฟล์ PDF / รูปภาพ แล้วเก็บลง GitHub repo แบบส่วนตัว (private)
+ *   คนทั่วไปมองไม่เห็นไฟล์ จนกว่าผู้ดูแลเว็บจะเปิด “แสดงบนเว็บ”
+ * • กล่องข้อเสนอแนะ: รับข้อความ (+ รูปประกอบ) เก็บใน repo ส่วนตัวเดียวกัน
+ *   และให้นักเรียนใช้รหัสติดตามเช็กสถานะเรื่องที่ส่งได้
  *
  * ทำไมต้องมีตัวกลาง: การเขียนไฟล์ลง GitHub ต้องใช้โทเคน ถ้าใส่โทเคนไว้ในหน้าเว็บ
  * ใครก็ขโมยไปใช้ได้ ตัวกลางนี้เก็บโทเคนเป็นความลับใน Cloudflare แทน
@@ -25,7 +27,9 @@ const MAX_FILES = 10;
 const MAX_BYTES = 10 * 1024 * 1024;   // ขนาดไฟล์รวมต่อการส่งหนึ่งครั้ง (10 MB)
 const TYPES = ['สรุปเนื้อหา', 'แนวข้อสอบ', 'โครงงาน'];
 const EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic' };
-const VERSION = 2;
+const FB_CATS = ['ไอเดีย', 'แจ้งปัญหา', 'ชื่นชม', 'อื่น ๆ'];
+const FB_MAX_FILES = 3;
+const VERSION = 3;
 const te = new TextEncoder();
 
 export default {
@@ -40,6 +44,10 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') return new Response(null, { status: allowed ? 204 : 403, headers: cors });
+    if (request.method === 'GET' && url.pathname === '/track') {
+      if (!env.GITHUB_TOKEN) return json(fail('not-ready'));
+      try { return json(await track(url, env)); } catch (e) { return json(fail(e.code || 'server')); }
+    }
     if (request.method === 'GET') {
       const info = { ok: true, app: 'pcshssk-inbox', v: VERSION, repo: REPO, branch: BRANCH };
       if (url.searchParams.has('check')) info.check = await selfCheck(env);
@@ -51,6 +59,7 @@ export default {
     try {
       if (url.pathname === '/file') return json(await putFile(request, url, env));
       if (url.pathname === '/finish') return json(await finish(request, env));
+      if (url.pathname === '/feedback') return json(await feedback(request, env));
       return json(fail('bad-request'), 404);
     } catch (e) {
       return json(fail(e.code || 'server', e.detail || String((e && e.message) || e)));
@@ -146,6 +155,65 @@ async function finish(request, env) {
   await commitTree(env, tree, `สรุปใหม่: ${meta.title} — ${meta.name}`);
   return { ok: true, id };
 }
+
+/* ---------- 3) กล่องข้อเสนอแนะ: บันทึกข้อความ (+ รูปที่ส่งผ่าน /file มาก่อน) ---------- */
+async function feedback(request, env) {
+  if (Number(request.headers.get('Content-Length') || 0) > 64 * 1024) return fail('bad-request');
+  let r;
+  try { r = JSON.parse(await request.text()); } catch (e) { return fail('bad-request'); }
+  if (r.website) return { ok: true, code: 'ABCD-EFGH' };   // ช่องลับกันบอต
+  const anon = r.anonymous !== false;
+  const meta = {
+    v: VERSION, kind: 'feedback', at: new Date().toISOString(),
+    cat: FB_CATS.includes(r.cat) ? r.cat : FB_CATS[0],
+    message: clean(r.message, 2000, true),
+    anonymous: anon,
+    name: anon ? '' : clean(r.name, 80),
+    grade: anon ? '' : clean(r.grade, 20),
+    contact: anon ? '' : clean(r.contact, 120),
+    files: []
+  };
+  if (meta.message.length < 5) return fail('missing');
+  const files = Array.isArray(r.files) ? r.files : [];
+  if (files.length > FB_MAX_FILES) return fail('too-many-files');
+  let total = 0;
+  for (const f of files) {
+    if (!f || !/^[0-9a-f]{40,64}$/.test(f.sha) || !/^image\//.test(f.mime || '') || !EXT[f.mime] || !(f.size > 0)) return fail('bad-file');
+    if (!(await verify(env, `${f.sha}|${f.mime}|${f.size}`, f.sig))) return fail('bad-file');
+    total += f.size;
+  }
+  if (total > MAX_BYTES + 16) return fail('too-large');
+  const code = rand(8), dir = `feedback/${stamp()}-${code}`;
+  const tree = files.map((f, i) => {
+    const name = fileName(f.name, f.mime, i), path = `${dir}/${String(i + 1).padStart(2, '0')}-${name}`;
+    meta.files.push({ name, path, mime: f.mime, size: f.size });
+    return { path, mode: '100644', type: 'blob', sha: f.sha };
+  });
+  tree.push({ path: `${dir}/meta.json`, mode: '100644', type: 'blob', content: JSON.stringify(meta, null, 2) + '\n' });
+  await commitTree(env, tree, `ข้อเสนอแนะใหม่: ${meta.cat}`);
+  return { ok: true, code: fmtCode(code) };
+}
+
+/* ---------- 4) ติดตามสถานะด้วยรหัส (ไม่ส่งข้อความเดิมกลับไป) ---------- */
+async function track(url, env) {
+  const code = String(url.searchParams.get('code') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!/^[a-hjkmnp-z2-9]{8}$/.test(code)) return fail('not-found');
+  const t = await gh(env, `/git/trees/${BRANCH}?recursive=1`);
+  const items = t.tree || [];
+  const metaEntry = items.find(x => new RegExp(`^feedback/[^/]+-${code}/meta\\.json$`).test(x.path));
+  if (!metaEntry) return fail('not-found');
+  const dir = metaEntry.path.slice(0, -'/meta.json'.length);
+  const meta = await readJson(env, metaEntry.sha);
+  const stEntry = items.find(x => x.path === `${dir}/status.json`);
+  const st = stEntry ? await readJson(env, stEntry.sha) : {};
+  return { ok: true, code: fmtCode(code), cat: meta.cat || '', at: meta.at || '', status: st.status || 'ใหม่', reply: st.reply || '', updatedAt: st.updatedAt || '' };
+}
+async function readJson(env, sha) {
+  const b = await gh(env, `/git/blobs/${sha}`);
+  const bin = atob(String(b.content || '').replace(/\s/g, ''));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+}
+const fmtCode = c => c.toUpperCase().replace(/^(.{4})(.{4})$/, '$1-$2');
 
 async function commitTree(env, tree, message) {
   for (let attempt = 0; ; attempt++) {
