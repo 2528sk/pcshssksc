@@ -15,6 +15,9 @@
  *  3) Settings → Variables and Secrets → Add → Type: Secret
  *       Name: GITHUB_TOKEN   Value: โทเคน GitHub ที่เข้าได้เฉพาะ repo ด้านล่าง (Contents: Read and write)
  *  4) คัดลอกลิงก์ .workers.dev ไปใส่ในเว็บ: จัดการเว็บไซต์ → ทุกสรุปมีค่า → ลิงก์ระบบรับสรุป
+ *
+ * Worker นี้เชื่อมกับ GitHub แล้ว (Settings → Builds, Root directory: cloudflare)
+ * แก้ไฟล์นี้ใน repo แล้ว Cloudflare จะ Deploy ให้อัตโนมัติ ไม่ต้องคัดลอกไปวางเอง
  */
 
 // ▼▼▼ ตรวจให้ตรงกับของสภา ▼▼▼
