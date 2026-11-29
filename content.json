@@ -292,7 +292,9 @@
         "label": "สมัครเลย",
         "href": "#/contact/join"
       },
-      "gallery": [],
+      "gallery": [
+        "uploads/2026-11/img-mx1uum1i4rs6.jpg"
+      ],
       "coverStyle": "โปสเตอร์ A4 แนวตั้ง"
     },
     {
@@ -600,5 +602,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1795957683759
+  "_updated": 1795957713323
 }
