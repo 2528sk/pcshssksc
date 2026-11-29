@@ -1,0 +1,10 @@
+// การตั้งค่าสำหรับ Cloudflare Workers Builds (เชื่อม Worker กับ GitHub repo นี้)
+// เมื่อเชื่อมแล้ว ทุกครั้งที่โค้ดใน cloudflare/ เปลี่ยน Cloudflare จะ Deploy ให้อัตโนมัติ
+// ชื่อ "name" ต้องตรงกับชื่อ Worker ใน Cloudflare
+{
+  "name": "pcshssk-inbox",
+  "main": "worker.js",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "keep_vars": true
+}

@@ -69,6 +69,7 @@
 - ไฟล์ที่เคยเปิด “แสดงบนเว็บ” แล้ว แม้ปิดสวิตช์ภายหลัง สำเนายังอยู่ในประวัติ (Commits) ของ repo เว็บซึ่งเป็นสาธารณะ ควรตรวจก่อนเปิดทุกครั้ง
 - GitHub แนะนำให้ repo มีขนาดไม่เกินประมาณ 1 GB (สรุปชิ้นละ 1–2 MB เก็บได้หลายร้อยชิ้น)
 - ถ้าโทเคนของตัวกลางหมดอายุ นักเรียนจะส่งไม่ได้ และหน้า **สรุปที่ส่งเข้ามา** จะเตือน ให้ทำข้อ 3 ใหม่แล้วใส่แทนใน Cloudflare (Settings → Variables and Secrets)
+- **ให้ตัวกลางอัปเดตเองอัตโนมัติ (แนะนำ):** Cloudflare → Workers & Pages → `pcshssk-inbox` → **Settings → Builds → Connect** → เลือก GitHub → repo `pcshssksc` → branch `main` → Root directory: `cloudflare` → Deploy command: `npx wrangler deploy` → บันทึก จากนั้นเมื่อโค้ดใน `cloudflare/` เปลี่ยน Cloudflare จะ Deploy ให้เอง ไม่ต้องคัดลอกโค้ดไปวางอีก (Secret `GITHUB_TOKEN` ยังอยู่เหมือนเดิม)
 
 ## กล่องข้อเสนอแนะ (หน้า `#/feedback`)
 ใช้ตัวกลางบน Cloudflare และ repo ส่วนตัว `pcshssksc-inbox` ชุดเดียวกับระบบรับสรุป ไม่ต้องตั้งค่าเพิ่ม นอกจาก**อัปเดตโค้ดตัวกลาง**ครั้งเดียว:
