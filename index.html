@@ -230,6 +230,17 @@ button{font:inherit;color:inherit}
 .crumbs a:hover{text-decoration:underline}
 .page-hero h1{position:relative;font-size:clamp(36px,5.4vw,64px);margin:10px 0 10px}
 .page-hero p{position:relative;max-width:760px;font-size:clamp(17px,1.7vw,20px);color:#dbe3f0;line-height:1.8}
+.page-hero.slim{padding:30px 0 34px}
+.page-hero.slim h1{font-size:clamp(28px,3.6vw,44px);margin:6px 0 4px}
+.page-hero.slim p{font-size:clamp(15px,1.5vw,18px)}
+/* เปิดดูเอกสาร Google ในเว็บ */
+.viewer-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.viewer-bar .note{margin-right:auto;font-family:var(--sans);font-size:14px;color:var(--muted)}
+.viewer-frame{position:relative;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(29,52,97,.08)}
+.viewer-frame iframe{display:block;width:100%;height:max(560px,calc(100vh - 230px));height:max(560px,calc(100dvh - 230px));border:0;background:transparent;position:relative;z-index:1}
+.viewer-frame .loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--sans);font-size:15px;color:var(--muted)}
+.section.viewer-sec{padding:28px 0 56px}
+@media (max-width:680px){.viewer-frame iframe{height:max(480px,calc(100dvh - 190px))}.section.viewer-sec{padding:18px 0 40px}}
 
 /* ---------- about ---------- */
 .split{display:grid;grid-template-columns:1fr 2fr;gap:56px}
@@ -1267,6 +1278,26 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 <!-- =========================================================
      บริการออนไลน์
      ========================================================= -->
+<section class="page" data-page="view" data-title="บริการออนไลน์" hidden>
+  <header class="page-hero slim">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/apps">บริการออนไลน์</a></nav>
+      <h1 id="viewTitle"></h1>
+      <p id="viewDesc"></p>
+    </div>
+  </header>
+  <section class="section viewer-sec">
+    <div class="container">
+      <div class="viewer-bar">
+        <span class="note">อัปเดตตามเอกสารต้นฉบับอัตโนมัติ · ถ้าไม่ขึ้น ลองกดเปิดในแท็บใหม่</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="viewReload"><i data-icon="refresh" data-size="16"></i> โหลดใหม่</button>
+        <a class="btn btn-sm" id="viewOpen" target="_blank" rel="noopener">เปิดในแท็บใหม่ <i data-icon="external" data-size="15"></i></a>
+      </div>
+      <div class="viewer-frame" id="viewFrame"></div>
+    </div>
+  </section>
+</section>
+
 <section class="page" data-page="apps" data-title="บริการออนไลน์" hidden>
   <header class="page-hero">
     <div class="container">
@@ -2123,7 +2154,7 @@ function renderStatic() {
   $('#appList').innerHTML = SITE.apps.map((a, i) => `<article class="app">${soonBadge(a.url)}${editChip('apps', i)}
       <div class="a-icon">${icon(a.icon, 28)}</div>
       <h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p>
-      <a class="btn" ${linkAttrs(a.url)}>เปิดใช้งาน ${icon('arrow', 16)}</a>
+      ${embedUrl(a.url) ? `<a class="btn" href="#/view/${i}">เปิดดู ${icon('arrow', 16)}</a>` : `<a class="btn" ${linkAttrs(a.url)}>เปิดใช้งาน ${icon('arrow', 16)}</a>`}
     </article>`).join('');
 
   // gallery
@@ -2484,7 +2515,34 @@ function stepLightbox(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length
 function closeLightbox() { $('#lightbox').hidden = true; document.body.style.overflow = ''; if (LB.last) LB.last.focus({ preventScroll: true }); }
 
 /* ---------- router ---------- */
-const GROUP = { home: 'home', about: 'about', leaders: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
+const GROUP = { view: 'apps', home: 'home', about: 'about', leaders: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
+/* ลิงก์ Google Docs / Sheets / Slides / Forms / Drive → ลิงก์สำหรับฝังในหน้าเว็บ */
+function embedUrl(u) {
+  const s = String(u || '').trim();
+  let m;
+  if ((m = s.match(/^https:\/\/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/e\/([\w-]+)\/(pub|pubhtml)\b/)))
+    return m[1] === 'presentation' ? `https://docs.google.com/presentation/d/e/${m[2]}/embed`
+      : `https://docs.google.com/${m[1]}/d/e/${m[2]}/${m[3]}?${m[1] === 'spreadsheets' ? 'widget=true&headers=false' : 'embedded=true'}`;
+  if ((m = s.match(/^https:\/\/docs\.google\.com\/forms\/d\/e\/([\w-]+)\/viewform/))) return `https://docs.google.com/forms/d/e/${m[1]}/viewform?embedded=true`;
+  if ((m = s.match(/^https:\/\/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]{20,})/)))
+    return /[?&]rtpof=true/.test(s) ? `https://drive.google.com/file/d/${m[2]}/preview` : `https://docs.google.com/${m[1]}/d/${m[2]}/preview`;
+  if ((m = s.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]{20,})/))) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return '';
+}
+function renderViewer(param) {
+  const a = (SITE.apps || [])[+param], src = a && embedUrl(a.url);
+  if (!src) return '';
+  $('#viewTitle').textContent = a.title;
+  $('#viewDesc').textContent = a.desc || '';
+  $('#viewDesc').hidden = !a.desc;
+  $('#viewOpen').href = cleanUrl(a.url);
+  const box = $('#viewFrame'), cur = $('iframe', box);
+  if (!cur || cur.dataset.src !== src) {
+    box.innerHTML = `<div class="loading">กำลังโหลดเอกสาร…</div><iframe title="${esc(a.title)}" data-src="${esc(src)}" src="${esc(src)}" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    $('iframe', box).addEventListener('load', () => { const l = $('.loading', box); if (l) l.remove(); });
+  }
+  return a.title;
+}
 function currentRoute() {
   const h = location.hash.startsWith('#/') ? location.hash : '#/';
   const [p = '', param] = h.replace(/^#\/?/, '').split('/');
@@ -2495,6 +2553,8 @@ function route() {
   if (h && !h.startsWith('#/')) return;
   let { page, param } = currentRoute(), title;
   if (page === 'article') { title = renderArticle(param); if (!title) page = 'notfound'; }
+  if (page === 'view') { title = renderViewer(param); if (!title) page = 'notfound'; }
+  else if ($('#viewFrame iframe')) $('#viewFrame').innerHTML = '';
   if (!$(`.page[data-page="${page}"]`)) page = 'notfound';
   $$('.page').forEach(el => { el.hidden = el.dataset.page !== page; });
   fitLines($(`.page[data-page="${page}"]`));
@@ -2514,6 +2574,7 @@ function refresh() {
   renderNav(); renderStatic(); buildIndex();
   const { page, param } = currentRoute();
   if (page === 'article' && !renderArticle(param)) { location.hash = '#/news'; return; }
+  if (page === 'view' && !renderViewer(param)) { location.hash = '#/apps'; return; }
   setActive(GROUP[page]);
   const head = document.title.split(' | ')[0];
   document.title = page === 'home' ? `${brandText()} | PCSHSSK Student Council` : `${head} | ${brandText()}`;
@@ -2546,7 +2607,7 @@ function buildIndex() {
     ...(SITE.gallery || []).filter(g => g.caption).map(g => ({ t: g.caption, d: g.date ? fmtShort(g.date) : 'ภาพกิจกรรม', h: '#/gallery', type: 'รูปภาพ' })),
     ...SITE.committees.map(c => ({ t: c.name, d: c.desc + ' ' + (c.tasks || []).join(' '), h: '#/committees', type: 'ฝ่ายงาน' })),
     ...SITE.resources.flatMap(g => (g.items || []).map(it => ({ t: it.title, d: `${g.title} · ${it.desc}`, h: hasLink(it.url) ? cleanUrl(it.url) : '#/resources/' + g.id, type: 'แหล่งข้อมูล' }))),
-    ...SITE.apps.map(a => ({ t: a.title, d: a.desc, h: hasLink(a.url) ? cleanUrl(a.url) : '#/apps', type: 'บริการ' })),
+    ...SITE.apps.map((a, i) => ({ t: a.title, d: a.desc, h: embedUrl(a.url) ? `#/view/${i}` : hasLink(a.url) ? cleanUrl(a.url) : '#/apps', type: 'บริการ' })),
     ...(SITE.opportunities || []).map(o => ({ t: o.title, d: [o.category, o.org, o.desc].filter(Boolean).join(' · '), h: '#/opportunities', type: 'โอกาส' })),
     ...(SITE.library || []).map(x => ({ t: x.title, d: [x.type, x.subject, x.author].filter(Boolean).join(' · '), h: hasLink(x.url) ? cleanUrl(x.url) : '#/library', type: 'คลังความรู้' }))
   ];
@@ -2611,6 +2672,7 @@ function bind() {
     if (tab && tab.dataset.when) renderEventList(tab.dataset.when);
     if (tab && tab.dataset.oppWhen) { VIEW.oppWhen = tab.dataset.oppWhen; renderOpportunities(); }
     if (e.target.closest('#shareBtn')) share();
+    if (e.target.closest('#viewReload')) { const f = $('#viewFrame iframe'); if (f) { f.dataset.src = ''; renderViewer(currentRoute().param); } }   // สร้าง iframe ใหม่ ไม่ให้เพิ่มประวัติของปุ่มย้อนกลับ
     const sc = e.target.closest('[data-scroll]');
     if (sc && !e.target.closest('[data-edit-open]')) { e.preventDefault(); const el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
@@ -2967,7 +3029,7 @@ const SECTIONS = {
       { k: 'title', label: 'ชื่อบริการ', type: 'text', required: true },
       { k: 'icon', label: 'ไอคอน', type: 'icon' },
       { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
-      { k: 'url', label: 'ลิงก์', type: 'url', hint: 'เช่น ลิงก์ Google Form, Glide หรือเว็บแอปอื่น' }
+      { k: 'url', label: 'ลิงก์', type: 'url', hint: 'เช่น ลิงก์ Google Form, Glide หรือเว็บแอปอื่น · ลิงก์ Google Docs / Sheets / Slides / Forms จะเปิดดูในเว็บได้เลย (ตั้งการแชร์เป็น “ทุกคนที่มีลิงก์”)' }
     ] },
   projects: { title: 'โครงการ', icon: 'flag', desc: 'นโยบายและโครงการที่แสดงในหน้าแรก', list: 'projects', addLabel: 'เพิ่มโครงการ', sortable: true,
     label: p => p.title, sub: p => p.linkLabel || '',
