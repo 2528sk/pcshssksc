@@ -185,6 +185,12 @@ button{font:inherit;color:inherit}
 .cover::after{content:"";position:absolute;height:62%;aspect-ratio:1/1;border-radius:50%;left:7%;bottom:-24%;background:var(--accent,#e57a2e);opacity:.92}
 .cover>.ic{position:relative;z-index:1;width:30%;height:auto;max-width:84px;opacity:.95}
 .cover.has-img::before,.cover.has-img::after{display:none}
+.cover.poster img{object-position:50% 6%}
+.poster-figure{margin:0 auto 34px;width:min(100%,560px)}
+.poster-figure .g-open{display:block;width:100%;padding:0;background:#fff;cursor:zoom-in;box-shadow:0 18px 40px rgba(29,52,97,.18);border:1px solid var(--line)}
+.article .poster-figure .g-open{aspect-ratio:auto;overflow:visible}
+.article .poster-figure .g-open img{display:block;width:100%;height:auto;object-fit:contain;transform:none}
+.poster-figure figcaption{margin-top:10px;text-align:center;font-family:var(--sans);font-size:13.5px;color:var(--muted)}
 .tone-navy{background:linear-gradient(135deg,#1d3461,#2f4f86)}
 .tone-orange{background:linear-gradient(135deg,#e57a2e,#c45e1c);--accent:#1d3461}
 .tone-slate{background:linear-gradient(135deg,#2a3449,#4a5876);--accent:#f3a96b}
@@ -2099,10 +2105,12 @@ function fitNav() {
 
 /* ---------- renderers ---------- */
 const chip = n => `<span class="chip">${icon((CAT[n.category] || CAT['ประกาศ']).icon, 14)}${esc(n.category)}</span>`;
+const isPoster = n => !!n.image && /โปสเตอร์|poster/i.test(n.coverStyle || '');
 function cover(n, big) {
   const c = CAT[n.category] || CAT['ประกาศ'];
   const ch = big ? '' : chip(n);
-  if (n.image) return `<div class="cover has-img"><img ${imgAttrs(n.image)}>${ch}</div>`;
+  if (n.image && big && isPoster(n)) return `<figure class="poster-figure"><button type="button" class="g-open" data-lightbox="cover:${esc(n.id)}" data-index="0" aria-label="ดูโปสเตอร์ขนาดใหญ่"><img ${imgAttrs(n.image, n.title)}></button><figcaption>แตะที่โปสเตอร์เพื่อดูขนาดใหญ่</figcaption></figure>`;
+  if (n.image) return `<div class="cover has-img${isPoster(n) ? ' poster' : ''}"><img ${imgAttrs(n.image)}>${ch}</div>`;
   return `<div class="cover tone-${c.tone}">${icon(c.icon, 64)}${ch}</div>`;
 }
 function newsCard(n) {
@@ -2733,6 +2741,7 @@ function presetContact(param) {
 const LB = { items: [], i: 0, last: null };
 function lightboxItems(source) {
   if (source === 'gallery') return SITE.gallery || [];
+  if (String(source).startsWith('cover:')) { const p = SITE.news.find(x => 'cover:' + x.id === source); return p && p.image ? [{ image: p.image, caption: p.title }] : []; }
   const n = SITE.news.find(x => 'news:' + x.id === source);
   return n ? (n.gallery || []).map(image => ({ image })) : [];
 }
@@ -3201,7 +3210,8 @@ const SECTIONS = {
       { k: 'title', label: 'หัวข้อข่าว', type: 'text', required: true },
       { k: 'date', label: 'วันที่', type: 'date', required: true },
       { k: 'category', label: 'หมวดหมู่', type: 'select', options: ['ประกาศ', 'กิจกรรม', 'รายงานการประชุม'] },
-      { k: 'image', label: 'ภาพปก', type: 'image', max: 1600, hint: 'เว้นว่าง = ใช้ภาพกราฟิกตามหมวดหมู่' },
+      { k: 'image', label: 'ภาพปก', type: 'image', max: 2200, hint: 'เว้นว่าง = ใช้ภาพกราฟิกตามหมวดหมู่' },
+      { k: 'coverStyle', label: 'รูปแบบภาพปก', type: 'select', options: ['ภาพแนวนอน', 'โปสเตอร์ A4 แนวตั้ง'], hint: 'โปสเตอร์ A4 แนวตั้ง = หน้าข่าวแสดงโปสเตอร์เต็มทั้งแผ่นไม่ถูกตัด แตะเพื่อดูขนาดใหญ่ได้ · การ์ดข่าวจะแสดงส่วนบนของโปสเตอร์' },
       { k: 'excerpt', label: 'คำโปรย (แสดงบนการ์ดข่าว)', type: 'textarea', rows: 3, required: true },
       { k: 'body', label: 'เนื้อหาข่าว', type: 'body', rows: 10, hint: 'เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่ · ขึ้นต้นบรรทัดด้วย - เพื่อทำรายการหัวข้อย่อย' },
       { k: 'gallery', label: 'รูปภาพประกอบในข่าว', type: 'images', max: 1600, hint: 'เลือกได้หลายรูปพร้อมกัน แสดงท้ายข่าว แตะเพื่อดูภาพใหญ่' },
