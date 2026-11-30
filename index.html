@@ -159,6 +159,7 @@ button{font:inherit;color:inherit}
 .qmark{display:block;font-family:Georgia,serif;font-size:120px;line-height:.6;height:52px;color:var(--orange)}
 .quote-band blockquote{margin:14px auto 0;font-size:clamp(25px,3.3vw,42px);line-height:1.55;font-weight:500;max-width:980px}
 .quote-by{margin-top:30px;font-size:19px;color:var(--peach)}
+.quote-by .qb-name{white-space:nowrap}
 .quote-by small{display:block;font-family:var(--sans);font-size:15px;color:#a9b7cf;margin-top:4px}
 
 .mission{padding:96px 0}
@@ -2326,13 +2327,17 @@ function renderStatic() {
   $('#homeNews').innerHTML = newsSorted().slice(0, 3).map(newsCard).join('') || '<p class="empty">ยังไม่มีข่าว</p>';
   const { up } = splitEvents();
   $('#homeEvents').innerHTML = up.length ? up.slice(0, 3).map(e => eventRow(e)).join('') : '<p class="empty">ยังไม่มีกิจกรรมที่กำลังจะมาถึง ติดตามประกาศได้เร็ว ๆ นี้</p>';
-  const [pres, vp] = SITE.leaders;
+  const [pres] = SITE.leaders;
+  const LG = leaderGroups();
+  // ผู้กล่าวคำคม = ประธานและรองประธานทุกคน (คนที่ตั้งการ์ดเป็น "ใหญ่")
+  const heads = (LG.big.length ? LG.big.map(i => SITE.leaders[i]) : SITE.leaders.slice(0, 2)).filter(p => p && p.name);
+  const nameList = heads.map((p, i) => `<span class="qb-name">${i && i === heads.length - 1 ? 'และ ' : ''}${esc(p.name)}</span>`).join(' ');
+  const headRoles = [...new Set(heads.map(p => String(p.role || '').trim()).filter(Boolean))];
   $('#homeQuote').textContent = SITE.leaderQuote || '';
-  $('#homeQuoteBy').innerHTML = pres ? `${esc(pres.name)}${vp ? ' และ ' + esc(vp.name) : ''}<small>${esc(pres.role)}${vp ? 'และ' + esc(vp.role) : ''} ปีการศึกษา ${esc(SITE.academicYear)}</small>` : '';
+  $('#homeQuoteBy').innerHTML = heads.length ? `${nameList}<small>${esc(headRoles.join('และ'))} ปีการศึกษา ${esc(SITE.academicYear)}</small>` : '';
 
   // leaders
   $('#leadersSub').textContent = `คณะกรรมการสภานักเรียน ปีการศึกษา ${SITE.academicYear} ผู้ทำหน้าที่เป็นตัวแทนและกระบอกเสียงของนักเรียนทุกคน`;
-  const LG = leaderGroups();
   $('#featuredLeaders').innerHTML = LG.big.map((i, k) => person(SITE.leaders[i], true, i, k, LG.big.length)).join('');
   $('#people').innerHTML = LG.small.map((i, k) => person(SITE.leaders[i], false, i, k, LG.small.length)).join('')
     + (EDITING ? `<button type="button" class="person add-person" data-cms-add="leaders">${icon('plus', 28)}เพิ่มสมาชิกสภา</button>` : '');
