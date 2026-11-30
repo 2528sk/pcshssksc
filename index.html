@@ -318,6 +318,8 @@ button{font:inherit;color:inherit}
 
 /* ---------- leaders ---------- */
 .featured-leaders{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:28px}
+.featured-leaders:empty{display:none}
+.featured-leaders>.person:first-child:nth-last-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}
 .person{background:var(--paper);border:1px solid var(--line);text-align:center;padding-bottom:20px}
 .person .photo{aspect-ratio:4/5;overflow:hidden;background:#dfe6f1;margin-bottom:16px}
 .person .photo img,.person .photo svg{width:100%;height:100%;object-fit:cover}
@@ -869,6 +871,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   .foot-grid{grid-template-columns:1fr 1fr}
   .contact-grid{grid-template-columns:1fr}
   .featured-leaders{grid-template-columns:1fr}
+  .featured-leaders>.person:first-child:nth-last-child(odd){width:100%}
   .people{grid-template-columns:repeat(3,1fr)}
   .split{grid-template-columns:1fr;gap:20px}
   .committees{grid-template-columns:1fr}
@@ -2001,6 +2004,8 @@ const ICONS = {
   flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
   refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>',
+  expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  shrink:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
   crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'
 };
 const CAT = {
@@ -2205,15 +2210,23 @@ function splitEvents() {
 }
 const silhouette = big => `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="125" fill="${big ? '#f6dcc2' : '#dfe6f1'}"/><circle cx="50" cy="50" r="20" fill="${big ? '#e9b98d' : '#a9bcd6'}"/><path d="M12 125c0-25 17-42 38-42s38 17 38 42z" fill="${big ? '#e9b98d' : '#a9bcd6'}"/></svg>`;
 /* ปุ่มจัดการบนการ์ด (เห็นเฉพาะตอนเข้าสู่ระบบผู้ดูแล): แก้ไข · เลื่อนก่อน/หลัง · ลบ */
-const editTools = (sec, idx, total) => EDITING ? `<div class="edit-tools">
-    ${editChip(sec, idx)}
-    <button type="button" class="edit-tool" data-edit-move="${sec}" data-edit-key="${idx}" data-dir="-1" aria-label="เลื่อนไปก่อนหน้า"${idx <= 0 ? ' disabled' : ''}>${icon('left', 16)}</button>
-    <button type="button" class="edit-tool" data-edit-move="${sec}" data-edit-key="${idx}" data-dir="1" aria-label="เลื่อนไปถัดไป"${idx >= total - 1 ? ' disabled' : ''}>${icon('right', 16)}</button>
+const editTools = (sec, idx, total, pos = idx, extra = '') => EDITING ? `<div class="edit-tools">
+    ${editChip(sec, idx)}${extra}
+    <button type="button" class="edit-tool" data-edit-move="${sec}" data-edit-key="${idx}" data-dir="-1" aria-label="เลื่อนไปก่อนหน้า"${pos <= 0 ? ' disabled' : ''}>${icon('left', 16)}</button>
+    <button type="button" class="edit-tool" data-edit-move="${sec}" data-edit-key="${idx}" data-dir="1" aria-label="เลื่อนไปถัดไป"${pos >= total - 1 ? ' disabled' : ''}>${icon('right', 16)}</button>
     <button type="button" class="edit-tool del" data-edit-del="${sec}" data-edit-key="${idx}" aria-label="ลบ">${icon('trash', 16)}</button>
   </div>` : '';
-function person(p, big, idx) {
+/* ขนาดการ์ดกรรมการ: กำหนดได้ทีละคน (ถ้ายังไม่กำหนด 2 คนแรกเป็นการ์ดใหญ่) */
+const leaderBig = (p, i) => p && p.size ? p.size === 'ใหญ่' : i < 2;
+function leaderGroups() {
+  const big = [], small = [];
+  (SITE.leaders || []).forEach((p, i) => (leaderBig(p, i) ? big : small).push(i));
+  return { big, small };
+}
+function person(p, big, idx, pos = 0, len = 1) {
   const photo = p.photo ? `<img ${imgAttrs(p.photo, p.name)}>` : silhouette(big);
-  const ch = editTools('leaders', idx, SITE.leaders.length);
+  const sizeBtn = `<button type="button" class="edit-tool" data-edit-size="${idx}" aria-label="${big ? 'ย่อเป็นการ์ดปกติ' : 'ขยายเป็นการ์ดใหญ่'}" title="${big ? 'ย่อเป็นการ์ดปกติ' : 'ขยายเป็นการ์ดใหญ่ (ประธาน/รองประธาน)'}">${icon(big ? 'shrink' : 'expand', 16)}</button>`;
+  const ch = editTools('leaders', idx, len, pos, sizeBtn);
   return big
     ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="info"><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="grade">${esc(p.grade)}</p></div></article>`
     : `<article class="person">${ch}<div class="photo">${photo}</div><h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p><p class="grade">${esc(p.grade)}</p></article>`;
@@ -2303,8 +2316,9 @@ function renderStatic() {
 
   // leaders
   $('#leadersSub').textContent = `คณะกรรมการสภานักเรียน ปีการศึกษา ${SITE.academicYear} ผู้ทำหน้าที่เป็นตัวแทนและกระบอกเสียงของนักเรียนทุกคน`;
-  $('#featuredLeaders').innerHTML = SITE.leaders.slice(0, 2).map((p, i) => person(p, true, i)).join('');
-  $('#people').innerHTML = SITE.leaders.slice(2).map((p, i) => person(p, false, i + 2)).join('')
+  const LG = leaderGroups();
+  $('#featuredLeaders').innerHTML = LG.big.map((i, k) => person(SITE.leaders[i], true, i, k, LG.big.length)).join('');
+  $('#people').innerHTML = LG.small.map((i, k) => person(SITE.leaders[i], false, i, k, LG.small.length)).join('')
     + (EDITING ? `<button type="button" class="person add-person" data-cms-add="leaders">${icon('plus', 28)}เพิ่มสมาชิกสภา</button>` : '');
   $('#leaderMsg').innerHTML = SITE.leaderMessage ? `<span class="qmark" aria-hidden="true" style="font-size:90px;height:36px">“</span><p>${esc(SITE.leaderMessage)}</p>${pres ? `<p class="by">— ${esc(pres.name)}, ${esc(pres.role)}</p>` : ''}` : '';
   $('#leaderMsg').hidden = !SITE.leaderMessage;
@@ -3298,13 +3312,14 @@ const SECTIONS = {
       { k: 'date', label: 'วันที่', type: 'date' }
     ] },
   leaders: { title: 'คณะกรรมการ', icon: 'users', desc: 'รายชื่อ ตำแหน่ง และรูปกรรมการ', list: 'leaders', addLabel: 'เพิ่มกรรมการ', sortable: true,
-    hint: '2 คนแรกในรายการจะแสดงเป็นประธานและรองประธาน', label: p => p.name, sub: p => p.role, thumb: p => p.photo || '',
-    blank: () => ({ name: '', role: '', grade: '', photo: '' }),
+    hint: 'เลือก “ขนาดการ์ด: ใหญ่” ให้ประธานและรองประธาน (กี่คนก็ได้) การ์ดใหญ่จะแสดงแถวบนสุด', label: p => p.name, sub: p => [p.role, p.size === 'ใหญ่' ? 'การ์ดใหญ่' : ''].filter(Boolean).join(' · '), thumb: p => p.photo || '',
+    blank: () => ({ name: '', role: '', grade: '', photo: '', size: 'ปกติ' }),
     fields: [
       { k: 'photo', label: 'รูปถ่าย', type: 'image', max: 800, crop: 0.8, hint: 'แนะนำภาพแนวตั้งสัดส่วน 4:5' },
       { k: 'name', label: 'ชื่อ–นามสกุล', type: 'text', required: true },
       { k: 'role', label: 'ตำแหน่ง', type: 'text', required: true },
-      { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ชั้น ม.5/1' }
+      { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ชั้น ม.5/1' },
+      { k: 'size', label: 'ขนาดการ์ด', type: 'select', options: ['ปกติ', 'ใหญ่'], hint: 'ใหญ่ = แสดงแถวบนเป็นการ์ดใหญ่ เหมาะกับประธานและรองประธาน' }
     ] },
   committees: { title: 'ฝ่ายงาน', icon: 'clipboard', desc: 'ฝ่ายต่าง ๆ และหน้าที่', list: 'committees', addLabel: 'เพิ่มฝ่าย', sortable: true,
     label: c => c.name, sub: c => c.lead ? 'หัวหน้าฝ่าย: ' + c.lead : '',
@@ -3696,12 +3711,33 @@ document.addEventListener('click', e => {
     removeItem(sec, idx);
     return;
   }
+  const sz = e.target.closest('[data-edit-size]');
+  if (sz) {
+    e.preventDefault(); e.stopPropagation();
+    const i = +sz.dataset.editSize, p = SITE.leaders[i]; if (!p) return;
+    const big = !leaderBig(p, i);
+    commit(() => {
+      SITE.leaders.forEach((x, j) => { if (!x.size) x.size = leaderBig(x, j) ? 'ใหญ่' : 'ปกติ'; });   // ล็อกขนาดเดิมของทุกคนก่อน
+      SITE.leaders[i].size = big ? 'ใหญ่' : 'ปกติ';
+    }, big ? 'ขยายเป็นการ์ดใหญ่แล้ว ✓' : 'ย่อเป็นการ์ดปกติแล้ว ✓', `${big ? 'ขยาย' : 'ย่อ'}การ์ดคณะกรรมการ: ${p.name}`);
+    return;
+  }
   const mv = e.target.closest('[data-edit-move]');
   if (mv) {
     e.preventDefault(); e.stopPropagation();
-    const sec = mv.dataset.editMove, i = +mv.dataset.editKey, j = i + +mv.dataset.dir, s = SECTIONS[sec], arr = s && SITE[s.list];
-    if (!arr || j < 0 || j >= arr.length) return;
-    commit(() => { const a = SITE[s.list]; [a[i], a[j]] = [a[j], a[i]]; }, 'เรียงลำดับใหม่แล้ว ✓', `เรียงลำดับ${s.title}`);
+    const sec = mv.dataset.editMove, i = +mv.dataset.editKey, dir = +mv.dataset.dir, s = SECTIONS[sec], arr = s && SITE[s.list];
+    if (!arr) return;
+    let j = i + dir;
+    if (sec === 'leaders') {   // เลื่อนภายในกลุ่มการ์ดขนาดเดียวกัน
+      const g = leaderGroups(), grp = g.big.includes(i) ? g.big : g.small, k = grp.indexOf(i) + dir;
+      j = grp[k];
+    }
+    if (j == null || j < 0 || j >= arr.length) return;
+    commit(() => {
+      const a = SITE[s.list];
+      if (sec === 'leaders') a.forEach((x, n) => { if (!x.size) x.size = leaderBig(x, n) ? 'ใหญ่' : 'ปกติ'; });
+      [a[i], a[j]] = [a[j], a[i]];
+    }, 'เรียงลำดับใหม่แล้ว ✓', `เรียงลำดับ${s.title}`);
   }
 }, true);
 
