@@ -425,6 +425,10 @@ button{font:inherit;color:inherit}
 .foot-links a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
 .foot-contact{font-family:var(--sans);font-size:15px;line-height:1.75}
 .foot-contact a{color:#e6ebf3}
+.foot-addr{display:grid;grid-template-columns:18px 1fr;gap:8px;margin-top:12px}
+.foot-addr .ic{margin-top:5px;color:var(--orange)}
+.foot-addr a{text-decoration:none}
+.foot-addr a:hover{text-decoration:underline}
 .foot-bottom{margin-top:52px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;color:#94a3bd}
 .foot-credit{font-family:var(--serif);font-size:17px;color:#dfe6f2}
 
@@ -1762,7 +1766,7 @@ const SITE = {
     email: 'studentcouncil@example.com',
     room: 'ห้องสภานักเรียน',
     hours: 'วันจันทร์–ศุกร์ ช่วงพักกลางวัน',
-    address: 'โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว จังหวัดสระแก้ว'
+    address: '486 หมู่ 4 ตำบลวัฒนานคร อำเภอวัฒนานคร จังหวัดสระแก้ว 27160'
   },
 
   social: [
@@ -2294,14 +2298,17 @@ function renderStatic() {
 
   // contact & footer
   const c = SITE.contact || {};
+  const addr = String(c.address || '').trim();
+  const fullAddr = addr && !addr.includes('โรงเรียน') ? `${SITE.school || ''} ${addr}`.trim() : addr;
+  const mapUrl = fullAddr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullAddr) : '';
   const socials = (SITE.social || []).map(s => `<a class="social" ${linkAttrs(s.url)} aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon, 20)}</a>`).join('');
   $('#contactInfo').innerHTML = `
     <div class="info"><div class="ii">${icon('mail', 22)}</div><div><h3>อีเมล</h3><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></div>
-    <div class="info"><div class="ii">${icon('pin', 22)}</div><div><h3>${esc(c.room)}</h3><p>${esc(c.address)}</p></div></div>
+    <div class="info"><div class="ii">${icon('pin', 22)}</div><div><h3>${esc(c.room)}</h3><p>${esc(fullAddr)}</p>${mapUrl ? `<a href="${esc(mapUrl)}" target="_blank" rel="noopener">ดูแผนที่ ${icon('external', 14)}</a>` : ''}</div></div>
     <div class="info"><div class="ii">${icon('clock', 22)}</div><div><h3>เวลาที่พบเราได้</h3><p>${esc(c.hours)}</p></div></div>
     <div class="info"><div class="ii">${icon('users', 22)}</div><div><h3>ติดตามเรา</h3><div class="socials">${socials}</div></div></div>`;
   $('#footSocials').innerHTML = socials;
-  $('#footContact').innerHTML = `<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p><p style="margin-top:8px">${esc(c.room)}<br>${esc(c.hours)}</p>`;
+  $('#footContact').innerHTML = `<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p><p style="margin-top:8px">${esc(c.room)}<br>${esc(c.hours)}</p>${addr ? `<p class="foot-addr">${icon('pin', 16)}<a href="${esc(mapUrl)}" target="_blank" rel="noopener" title="เปิดใน Google Maps">${esc(addr)}</a></p>` : ''}`;
   $('#footCredit').textContent = SITE.credit || '';
   $('#footCopy').textContent = `© ${new Date().getFullYear() + 543} สภานักเรียน ${SITE.school} · สงวนลิขสิทธิ์`;
   ['#constitutionBtn', '#footConstitution'].forEach(sel => {
@@ -3194,7 +3201,7 @@ const SECTIONS = {
       { h: 'ข้อมูลติดต่อ' },
       { k: 'contact.email', label: 'อีเมล', type: 'text' },
       { k: 'contact.room', label: 'ชื่อสถานที่', type: 'text' },
-      { k: 'contact.address', label: 'ที่อยู่', type: 'text' },
+      { k: 'contact.address', label: 'ที่อยู่โรงเรียน', type: 'text', hint: 'แสดงในส่วนติดต่อท้ายเว็บและหน้าติดต่อเรา แตะแล้วเปิด Google Maps' },
       { k: 'contact.hours', label: 'เวลาที่พบได้', type: 'text' },
       { h: 'โซเชียลมีเดียและลิงก์' },
       ...(SITE.social || []).map((s, i) => ({ k: `social.${i}.url`, label: s.name, type: 'url' })),
