@@ -328,14 +328,14 @@ button{font:inherit;color:inherit}
 .person h3{font-size:19px;color:var(--navy);padding:0 12px}
 .person .role{font-family:var(--sans);font-size:14.5px;color:var(--orange-dk);margin-top:4px;padding:0 12px}
 .person .grade{font-family:var(--sans);font-size:13.5px;color:var(--muted)}
-.person.big{display:grid;grid-template-columns:200px 1fr;text-align:left;padding:0;align-items:stretch}
+.person.big{display:grid;grid-template-columns:200px minmax(0,1fr);text-align:left;padding:0;align-items:stretch}
 .person.big .photo{margin:0;aspect-ratio:auto;min-height:240px}
-.person.big .info{padding:28px 28px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.person.big .p-info{padding:28px 28px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .person.big h3{font-size:26px;padding:0}
 .person h3{height:1.5em;display:flex;align-items:center;justify-content:center}
 .person.big h3{justify-content:flex-start}
 .person h3 .fit-line{width:100%;line-height:1.5;padding:.18em 0;margin:-.18em 0}
-.people>*,.featured-leaders>*,.person.big .info{min-width:0}
+.people>*,.featured-leaders>*,.person.big .p-info{min-width:0}
 .person.big .role{font-size:16px;padding:0}
 .people{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .leader-msg{margin-top:36px;background:var(--navy);color:#fff;padding:40px 44px;position:relative}
@@ -352,6 +352,17 @@ button{font:inherit;color:inherit}
 .committee>p{color:var(--muted);font-size:17px;line-height:1.75}
 .committee .ticks{font-size:16.5px;gap:8px}
 .c-lead{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:14.5px;color:var(--muted)}
+.c-lead.c-empty{font-style:italic;color:var(--orange-dk)}
+.c-team{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.c-members{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 16px}
+.c-members li{display:flex;align-items:center;gap:12px;min-width:0}
+.c-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#dfe6f1;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--line)}
+.c-members li.lead .c-av{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--orange)}
+.c-av img,.c-av svg{display:block;width:100%;height:100%;object-fit:cover}
+.c-mi{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.c-mi b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--navy)}
+.c-mi small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.c-members li.lead small{color:var(--orange-dk);font-weight:500}
 .join{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--peach);padding:32px 36px}
 .join h3{font-size:26px;color:var(--navy)}
 .join p{color:var(--navy-dk);margin-top:4px}
@@ -909,9 +920,9 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   .row2{grid-template-columns:1fr}
   .form-card{padding:26px 20px}
   .duties{grid-template-columns:1fr}
-  .person.big{grid-template-columns:130px 1fr}
+  .person.big{grid-template-columns:130px minmax(0,1fr)}
   .person.big .photo{min-height:170px}
-  .person.big .info{padding:20px}
+  .person.big .p-info{padding:20px}
   .person.big h3{font-size:21px}
   .foot-grid{grid-template-columns:1fr}
   .numbered li{grid-template-columns:48px 1fr;font-size:17.5px}
@@ -2225,12 +2236,62 @@ function leaderGroups() {
   (SITE.leaders || []).forEach((p, i) => (leaderBig(p, i) ? big : small).push(i));
   return { big, small };
 }
+/* ---------- สมาชิกแต่ละฝ่าย (ดึงจากหน้าคณะกรรมการ) ---------- */
+const TEAM_AUTO = 'อัตโนมัติ (ดูจากตำแหน่ง)', TEAM_NONE = 'ไม่อยู่ฝ่ายใด';
+const LEAD_PLACEHOLDER = 'ชื่อ–นามสกุล';
+const normTeam = t => String(t || '').replace(/^\s*ฝ่าย/, '').replace(/\s+|และ/g, '');
+function teamSimilarity(a, b) {   // ความคล้ายของชื่อฝ่าย (นับตัวอักษรคู่ที่ตรงกัน)
+  const pairs = x => { const out = []; for (let i = 0; i < x.length - 1; i++) out.push(x.slice(i, i + 2)); return out; };
+  const A = pairs(a), B = pairs(b), left = new Map();
+  if (!A.length || !B.length) return 0;
+  B.forEach(x => left.set(x, (left.get(x) || 0) + 1));
+  let hit = 0; A.forEach(x => { const c = left.get(x); if (c) { hit++; left.set(x, c - 1); } });
+  return 2 * hit / (A.length + B.length);
+}
+function guessTeam(role) {
+  role = String(role || ''); const cs = SITE.committees || [];
+  const m = role.match(/ฝ่าย(.+)$/);
+  if (m) {
+    const r = normTeam(m[1]); let best = -1, score = 0;
+    cs.forEach((c, i) => { const sc = normTeam(c.name) === r ? 2 : teamSimilarity(r, normTeam(c.name)); if (sc > score) { score = sc; best = i; } });
+    return score >= 0.5 ? best : -1;
+  }
+  if (/เลขานุการ|เหรัญญิก/.test(role)) return cs.findIndex(c => /บริหาร|เลขานุการ/.test(c.name));
+  return -1;
+}
+function teamOf(p) {
+  const t = p && String(p.team || '').trim();
+  if (t && t !== TEAM_AUTO) {
+    if (t === TEAM_NONE) return -1;
+    const i = (SITE.committees || []).findIndex(c => c.name === t);
+    if (i >= 0) return i;
+  }
+  return guessTeam(p && p.role);
+}
+const isTeamLead = p => /^หัวหน้า/.test(String(p.role || '').trim());
+function teamMembers(ci) {
+  const list = (SITE.leaders || []).filter(p => p && p.name && teamOf(p) === ci);
+  return [...list.filter(isTeamLead), ...list.filter(p => !isTeamLead(p))];
+}
+function teamRoleShort(role) {
+  role = String(role || '').trim();
+  if (!role.includes('ฝ่าย')) return role;
+  const pre = role.split('ฝ่าย')[0].trim();
+  return /หัวหน้า$/.test(pre) ? pre + 'ฝ่าย' : (pre || 'สมาชิก');
+}
+function committeeTeam(c, ci) {
+  const ms = teamMembers(ci);
+  if (ms.length) return `<div class="c-team"><ul class="c-members">${ms.map(p => `<li${isTeamLead(p) ? ' class="lead"' : ''}><span class="c-av">${p.photo ? `<img ${imgAttrs(p.photo, '')}>` : silhouette(isTeamLead(p))}</span><span class="c-mi"><b>${esc(p.name)}</b><small>${esc(teamRoleShort(p.role))}</small></span></li>`).join('')}</ul></div>`;
+  const lead = String(c.lead || '').trim();
+  if (lead && lead !== LEAD_PLACEHOLDER) return `<p class="c-lead">หัวหน้าฝ่าย: ${esc(lead)}</p>`;
+  return EDITING ? `<p class="c-lead c-empty">ยังไม่มีสมาชิกในฝ่ายนี้ · ตั้งได้ที่การ์ดสมาชิกในหน้าคณะกรรมการ (ช่อง "ฝ่าย")</p>` : '';
+}
 function person(p, big, idx, pos = 0, len = 1) {
   const photo = p.photo ? `<img ${imgAttrs(p.photo, p.name)}>` : silhouette(big);
   const sizeBtn = `<button type="button" class="edit-tool" data-edit-size="${idx}" aria-label="${big ? 'ย่อเป็นการ์ดปกติ' : 'ขยายเป็นการ์ดใหญ่'}" title="${big ? 'ย่อเป็นการ์ดปกติ' : 'ขยายเป็นการ์ดใหญ่ (ประธาน/รองประธาน)'}">${icon(big ? 'shrink' : 'expand', 16)}</button>`;
   const ch = editTools('leaders', idx, len, pos, sizeBtn);
   return big
-    ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="info"><p class="role">${esc(p.role)}</p><h3><span class="fit-line" data-min="14">${esc(p.name)}</span></h3><p class="grade">${esc(p.grade)}</p></div></article>`
+    ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="p-info"><p class="role">${esc(p.role)}</p><h3><span class="fit-line" data-min="14">${esc(p.name)}</span></h3><p class="grade">${esc(p.grade)}</p></div></article>`
     : `<article class="person">${ch}<div class="photo">${photo}</div><h3><span class="fit-line" data-min="10">${esc(p.name)}</span></h3><p class="role">${esc(p.role)}</p><p class="grade">${esc(p.grade)}</p></article>`;
 }
 function galleryHTML(items, source, chips) {
@@ -2351,7 +2412,7 @@ function renderStatic() {
       <div class="committee-head"><div class="c-icon">${icon(c.icon, 26)}</div><h3>${esc(c.name)}</h3></div>
       <p>${esc(c.desc)}</p>
       <ul class="ticks">${(c.tasks || []).map(t => `<li>${icon('check', 18)}<span>${esc(t)}</span></li>`).join('')}</ul>
-      ${c.lead ? `<p class="c-lead">หัวหน้าฝ่าย: ${esc(c.lead)}</p>` : ''}
+      ${committeeTeam(c, i)}
     </article>`).join('');
 
   // resources
@@ -3343,17 +3404,18 @@ const SECTIONS = {
       { k: 'name', label: 'ชื่อ–นามสกุล', type: 'text', required: true },
       { k: 'role', label: 'ตำแหน่ง', type: 'text', required: true },
       { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ชั้น ม.5/1' },
+      { k: 'team', label: 'ฝ่าย', type: 'select', get options() { return [TEAM_AUTO, ...(SITE.committees || []).map(c => c.name).filter(Boolean), TEAM_NONE]; }, hint: 'ชื่อจะไปขึ้นในการ์ดฝ่ายนั้นที่หน้าฝ่ายงาน · อัตโนมัติ = ดูจากคำว่า "ฝ่าย…" ในตำแหน่ง' },
       { k: 'size', label: 'ขนาดการ์ด', type: 'select', options: ['ปกติ', 'ใหญ่'], hint: 'ใหญ่ = แสดงแถวบนเป็นการ์ดใหญ่ เหมาะกับประธานและรองประธาน' }
     ] },
   committees: { title: 'ฝ่ายงาน', icon: 'clipboard', desc: 'ฝ่ายต่าง ๆ และหน้าที่', list: 'committees', addLabel: 'เพิ่มฝ่าย', sortable: true,
-    label: c => c.name, sub: c => c.lead ? 'หัวหน้าฝ่าย: ' + c.lead : '',
+    label: c => c.name, sub: c => { const n = teamMembers((SITE.committees || []).indexOf(c)).length; return n ? `สมาชิก ${n} คน` : (c.lead && c.lead !== LEAD_PLACEHOLDER ? 'หัวหน้าฝ่าย: ' + c.lead : 'ยังไม่มีสมาชิก'); },
     blank: () => ({ name: '', icon: 'star', desc: '', tasks: [], lead: '' }),
     fields: [
       { k: 'name', label: 'ชื่อฝ่าย', type: 'text', required: true },
       { k: 'icon', label: 'ไอคอน', type: 'icon' },
       { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
       { k: 'tasks', label: 'งานที่รับผิดชอบ', type: 'lines', rows: 4, hint: 'หนึ่งบรรทัดต่อหนึ่งงาน' },
-      { k: 'lead', label: 'หัวหน้าฝ่าย', type: 'text' }
+      { k: 'lead', label: 'หัวหน้าฝ่าย (ถ้ายังไม่มีสมาชิก)', type: 'text', hint: 'ปกติไม่ต้องกรอก ชื่อสมาชิกจะขึ้นเองจากหน้าคณะกรรมการ ตามช่อง "ฝ่าย" ของแต่ละคน' }
     ] },
   resources: { title: 'แหล่งข้อมูล', icon: 'file', desc: 'เอกสาร ตาราง แบบฟอร์ม คู่มือ', list: 'resources', addLabel: 'เพิ่มหมวด', sortable: true,
     label: g => g.title, sub: g => `${(g.items || []).length} รายการ`,
