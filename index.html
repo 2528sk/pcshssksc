@@ -80,7 +80,8 @@ button{font:inherit;color:inherit}
 .brand.two .bt-1{display:block;white-space:nowrap}
 .brand.two .bt-2{font-size:15px;line-height:1.4;color:#e9eef6}
 .brand.two .brand-name small{width:0;min-width:100%;font-size:10px;letter-spacing:.06em;white-space:nowrap;margin-top:2px}
-.fit-line{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fit-line{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:clip;max-width:100%}
+.fit-line.cut{text-overflow:ellipsis}
 .site-header.collapsed .brand{flex:0 1 auto;min-width:0}
 /* เมนูยาวเกินหนึ่งแถว: ย้ายเมนูลงแถวที่สอง */
 .site-header.stacked .nav{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:4px}
@@ -2265,17 +2266,24 @@ function brandParts() {
 }
 const brandText = () => brandParts().join(' ');
 /* ย่อตัวอักษรให้พอดีหนึ่งบรรทัด (ใช้กับ .fit-line) */
+/* วัดความกว้างจริงของตัวอักษร (ละเอียดถึงเศษพิกเซล ไม่ขึ้นกับ … ของ Safari) */
+function textWidth(el) {
+  const r = document.createRange(); r.selectNodeContents(el);
+  return Math.max(el.scrollWidth, Math.ceil(r.getBoundingClientRect().width - 0.01));
+}
 function fitLines(root) {
   $$('.fit-line', root || document).forEach(el => {
-    el.style.fontSize = '';
-    for (let i = 0; i < 8; i++) {
-      const avail = el.clientWidth, need = el.scrollWidth;
-      if (!avail || need <= avail) break;
-      const fs = parseFloat(getComputedStyle(el).fontSize), min = +el.dataset.min || 9;
-      const next = Math.max(min, Math.floor(fs * avail / need * 10) / 10 - (i ? 0.4 : 0.1));
-      el.style.fontSize = next + 'px';
-      if (next <= min) break;
+    el.style.fontSize = ''; el.classList.remove('cut');
+    const avail = el.clientWidth, min = +el.dataset.min || 9;
+    if (!avail) return;
+    for (let i = 0; i < 10; i++) {
+      const need = textWidth(el);
+      if (need <= avail) return;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs <= min) break;
+      el.style.fontSize = Math.max(min, Math.floor(fs * avail / need * 10) / 10 - (i ? 0.4 : 0.1)) + 'px';
     }
+    if (textWidth(el) > avail) el.classList.add('cut');   // เล็กสุดแล้วยังไม่พอ ค่อยใส่ …
   });
 }
 /* ฟอนต์จากเน็ตมักมาถึงหลังหน้าเว็บแสดงแล้ว (โดยเฉพาะ Safari บน iPad/iPhone)
@@ -3064,6 +3072,8 @@ route();
 fitNav();
 window.addEventListener('resize', refit);
 window.addEventListener('load', refit);
+window.addEventListener('pageshow', refit);
+window.addEventListener('orientationchange', () => setTimeout(refit, 300));
 if (document.fonts) {
   if (document.fonts.ready) document.fonts.ready.then(refit);
   if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
