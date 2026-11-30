@@ -416,6 +416,7 @@ button{font:inherit;color:inherit}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:40px}
 .foot-name{font-size:30px;color:#fff;line-height:1.3}
 .foot-school{font-family:var(--sans);font-size:15px;color:#a9b7cf;margin-top:8px}
+.foot-grid>*{min-width:0}
 .site-footer .socials{margin-top:22px}
 .site-footer .social{color:#fff}
 .site-footer .social:hover{background:var(--orange);color:#fff;box-shadow:inset 0 0 0 1.5px var(--orange)}
@@ -1662,7 +1663,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     <div class="foot-grid">
       <div>
         <p class="foot-name">สภานักเรียน</p>
-        <p class="foot-school">โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว<br>Princess Chulabhorn Science High School Sa Kaeo</p>
+        <p class="foot-school"><span class="fit-line" data-min="10">โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว</span><span class="fit-line" data-min="10">Princess Chulabhorn Science High School Sa Kaeo</span></p>
         <div class="socials" id="footSocials"></div>
       </div>
       <div><h4>เกี่ยวกับเรา</h4><ul class="foot-links">
