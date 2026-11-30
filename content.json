@@ -5,7 +5,7 @@
   "brandTitle": "คณะกรรมการนักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
   "brandSub": "Princess Chulabhorn Science High School Sakaeo",
   "logo": "uploads/2026-11/img-mwz1ytg8fc8y.png",
-  "heroImage": "",
+  "heroImage": "uploads/2026-11/img-mx2mxeitdi1e.jpg",
   "missionImage": "",
   "text": {
     "home.title": "คณะกรรมการนักเรียน",
@@ -593,5 +593,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1796004519450
+  "_updated": 1796004875565
 }
