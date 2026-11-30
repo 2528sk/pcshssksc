@@ -2268,16 +2268,20 @@ const brandText = () => brandParts().join(' ');
 function fitLines(root) {
   $$('.fit-line', root || document).forEach(el => {
     el.style.fontSize = '';
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 8; i++) {
       const avail = el.clientWidth, need = el.scrollWidth;
-      if (!avail || need <= avail + 1) break;
+      if (!avail || need <= avail) break;
       const fs = parseFloat(getComputedStyle(el).fontSize), min = +el.dataset.min || 9;
-      const next = Math.max(min, Math.floor(fs * avail / need * 10) / 10 - (i ? 0.3 : 0));
+      const next = Math.max(min, Math.floor(fs * avail / need * 10) / 10 - (i ? 0.4 : 0.1));
       el.style.fontSize = next + 'px';
       if (next <= min) break;
     }
   });
 }
+/* ฟอนต์จากเน็ตมักมาถึงหลังหน้าเว็บแสดงแล้ว (โดยเฉพาะ Safari บน iPad/iPhone)
+   ตัวอักษรจริงกว้างกว่าฟอนต์สำรอง → ต้องย่อใหม่ทุกครั้งที่ฟอนต์โหลดเสร็จ */
+let fitRaf;
+const refit = () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => fitNav()); };
 const TEXT_DEFAULTS = {};
 function applyTexts() {
   const t = SITE.text || {};
@@ -2880,6 +2884,7 @@ function route() {
   if (!$(`.page[data-page="${page}"]`)) page = 'notfound';
   $$('.page').forEach(el => { el.hidden = el.dataset.page !== page; });
   fitLines($(`.page[data-page="${page}"]`));
+  setTimeout(refit, 700); setTimeout(refit, 2500);
   if (page === 'contact') presetContact(param);
   setActive(GROUP[page]);
   closeDropdowns(); setMobileNav(false);
@@ -3057,8 +3062,12 @@ bind();
 window.addEventListener('hashchange', route);
 route();
 fitNav();
-let fitRaf; window.addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitNav); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+window.addEventListener('resize', refit);
+window.addEventListener('load', refit);
+if (document.fonts) {
+  if (document.fonts.ready) document.fonts.ready.then(refit);
+  if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+}
 </script>
 <script>
 /* =====================================================================
