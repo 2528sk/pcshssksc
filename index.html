@@ -587,6 +587,36 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .img-url{margin-top:10px}
 .img-status{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:6px}
 .img-status:empty{display:none}
+/* ครอปรูป */
+.cropper{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#11192b;color:#fff;font-family:var(--sans)}
+.cropper[hidden]{display:none}
+.cr-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.cr-top b{font-size:17px;font-weight:600}
+.cr-size{font-size:13px;color:#a9b7cf;margin-right:auto}
+.cr-top .icon-btn{color:#fff;background:rgba(255,255,255,.1);border-color:transparent}
+.cr-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.cr-stage canvas{position:absolute;display:block}
+.cr-box{position:absolute;box-shadow:0 0 0 9999px rgba(8,12,22,.62);outline:2px solid #fff;cursor:move;touch-action:none}
+.cr-box::before,.cr-box::after{content:"";position:absolute;inset:0;pointer-events:none;border:0 solid rgba(255,255,255,.45)}
+.cr-box::before{left:33.33%;right:33.33%;border-left-width:1px;border-right-width:1px}
+.cr-box::after{top:33.33%;bottom:33.33%;border-top-width:1px;border-bottom-width:1px}
+.cr-box i{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:1}
+.cr-box i::after{content:"";position:absolute;left:8px;top:8px;width:14px;height:14px;background:#fff;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.cr-box i[data-h="nw"]{left:0;top:0;cursor:nwse-resize}.cr-box i[data-h="ne"]{left:100%;top:0;cursor:nesw-resize}
+.cr-box i[data-h="sw"]{left:0;top:100%;cursor:nesw-resize}.cr-box i[data-h="se"]{left:100%;top:100%;cursor:nwse-resize}
+.cr-box i[data-h="n"]{left:50%;top:0;cursor:ns-resize}.cr-box i[data-h="s"]{left:50%;top:100%;cursor:ns-resize}
+.cr-box i[data-h="w"]{left:0;top:50%;cursor:ew-resize}.cr-box i[data-h="e"]{left:100%;top:50%;cursor:ew-resize}
+.cr-box i[data-h="n"]::after,.cr-box i[data-h="s"]::after{left:5px;top:12px;width:20px;height:6px}
+.cr-box i[data-h="w"]::after,.cr-box i[data-h="e"]::after{left:12px;top:5px;width:6px;height:20px}
+.cr-box.locked i[data-h="n"],.cr-box.locked i[data-h="s"],.cr-box.locked i[data-h="w"],.cr-box.locked i[data-h="e"]{display:none}
+.cr-bar{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12);display:grid;gap:12px}
+.cr-ratios{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.cr-ratios button{flex:none;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.cr-ratios button[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.cr-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cr-actions .spacer{flex:1}
+.cr-actions .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+.imgs-thumb .imgs-crop{position:absolute;left:4px;top:4px;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(17,25,43,.75);color:#fff;cursor:pointer}
 .imgs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:10px}
 .imgs-grid:empty{display:none}
 .imgs-thumb{position:relative;aspect-ratio:1;background:#fff;border:1px solid var(--line);overflow:hidden}
@@ -1960,7 +1990,8 @@ const ICONS = {
   landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',
   flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-  refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>'
+  refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>',
+  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'
 };
 const CAT = {
   'ประกาศ': { icon: 'megaphone', tone: 'navy' },
@@ -3131,6 +3162,7 @@ function setPath(o, p, v) {
 function collectRefs(o) { const s = new Set(); JSON.stringify(o, (k, v) => { if (typeof v === 'string' && v.startsWith(CMS.uploadDir)) s.add(v); return v; }); return s; }
 function errMsg(e) {
   const c = String((e && (e.code || e.message)) || e || ''), st = e && e.status;
+  if (c === 'crop-external') return 'ครอปรูปจากลิงก์ภายนอกไม่ได้ — ดาวน์โหลดรูปแล้วกด “อัปโหลดรูป” แทน';
   if (/^inbox-/.test(c)) return ({
     'inbox-url': 'ยังไม่ได้ใส่ลิงก์ระบบรับสรุป — ไปที่ จัดการเว็บไซต์ → ทุกสรุปมีค่า: กติกาและรางวัล',
     'inbox-network': 'เชื่อมต่อตัวกลางบน Cloudflare ไม่ได้ — ตรวจสอบลิงก์ .workers.dev ว่าถูกต้องและกด Deploy แล้ว',
@@ -3185,7 +3217,7 @@ const SECTIONS = {
   settings: { title: 'โลโก้และข้อมูลเว็บไซต์', icon: 'sliders', desc: 'โลโก้ ชื่อเว็บ รูปหน้าแรก แถบประกาศ ข้อมูลติดต่อ', single: true,
     fields: () => [
       { h: 'โลโก้และชื่อเว็บไซต์' },
-      { k: 'logo', label: 'โลโก้', type: 'image', max: 512, png: true, hint: 'แนะนำรูปสี่เหลี่ยมจัตุรัส พื้นหลังโปร่งใส (PNG) · เว้นว่าง = ใช้โลโก้วงกลม SC เดิม' },
+      { k: 'logo', label: 'โลโก้', type: 'image', max: 512, png: true, crop: 1, hint: 'แนะนำรูปสี่เหลี่ยมจัตุรัส พื้นหลังโปร่งใส (PNG) · เว้นว่าง = ใช้โลโก้วงกลม SC เดิม' },
       { k: 'brandTitle', label: 'ชื่อเว็บไซต์ (บนแถบเมนู)', type: 'textarea', rows: 2, required: true, hint: 'กด Enter เพื่อแยกเป็น 2 บรรทัด · ถ้าไม่แยก ระบบจะขึ้นบรรทัดใหม่ก่อนคำว่า “โรงเรียน” ให้เอง' },
       { k: 'brandSub', label: 'ชื่อรองใต้ชื่อเว็บ', type: 'text' },
       { k: 'academicYear', label: 'ปีการศึกษาปัจจุบัน', type: 'text' },
@@ -3218,7 +3250,7 @@ const SECTIONS = {
       { k: 'title', label: 'หัวข้อข่าว', type: 'text', required: true },
       { k: 'date', label: 'วันที่', type: 'date', required: true },
       { k: 'category', label: 'หมวดหมู่', type: 'select', options: ['ประกาศ', 'กิจกรรม', 'รายงานการประชุม'] },
-      { k: 'image', label: 'ภาพปก', type: 'image', max: 2200, hint: 'เว้นว่าง = ใช้ภาพกราฟิกตามหมวดหมู่' },
+      { k: 'image', label: 'ภาพปก', type: 'image', max: 2200, crop: 'cover', hint: 'เว้นว่าง = ใช้ภาพกราฟิกตามหมวดหมู่' },
       { k: 'coverStyle', label: 'รูปแบบภาพปก', type: 'select', options: ['ภาพแนวนอน', 'โปสเตอร์ A4 แนวตั้ง'], hint: 'โปสเตอร์ A4 แนวตั้ง = หน้าข่าวแสดงโปสเตอร์เต็มทั้งแผ่นไม่ถูกตัด แตะเพื่อดูขนาดใหญ่ได้ · การ์ดข่าวจะแสดงส่วนบนของโปสเตอร์' },
       { k: 'excerpt', label: 'คำโปรย (แสดงบนการ์ดข่าว)', type: 'textarea', rows: 3, required: true },
       { k: 'body', label: 'เนื้อหาข่าว', type: 'body', rows: 10, hint: 'เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่ · ขึ้นต้นบรรทัดด้วย - เพื่อทำรายการหัวข้อย่อย' },
@@ -3251,7 +3283,7 @@ const SECTIONS = {
     hint: '2 คนแรกในรายการจะแสดงเป็นประธานและรองประธาน', label: p => p.name, sub: p => p.role, thumb: p => p.photo || '',
     blank: () => ({ name: '', role: '', grade: '', photo: '' }),
     fields: [
-      { k: 'photo', label: 'รูปถ่าย', type: 'image', max: 800, hint: 'แนะนำภาพแนวตั้งสัดส่วน 4:5' },
+      { k: 'photo', label: 'รูปถ่าย', type: 'image', max: 800, crop: 0.8, hint: 'แนะนำภาพแนวตั้งสัดส่วน 4:5' },
       { k: 'name', label: 'ชื่อ–นามสกุล', type: 'text', required: true },
       { k: 'role', label: 'ตำแหน่ง', type: 'text', required: true },
       { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ชั้น ม.5/1' }
@@ -3767,10 +3799,11 @@ function fieldHTML(f, val) {
   }
 }
 function imageField(val, f) {
-  return `<div class="img-field" data-value="${esc(val || '')}" data-max="${f.max || 1600}"${f.png ? ' data-png' : ''}>
+  return `<div class="img-field" data-value="${esc(val || '')}" data-max="${f.max || 1600}"${f.png ? ' data-png' : ''}${f.crop ? ` data-crop="${f.crop}"` : ''}>
     <div class="img-prev">${val ? `<img ${imgAttrs(val)}>` : `<span>${icon('image', 28)}ยังไม่มีรูป</span>`}</div>
     <div class="img-actions">
       <label class="btn btn-sm">${icon('upload', 16)} อัปโหลดรูป<input type="file" accept="image/*" class="sr-only"></label>
+      <button type="button" class="btn btn-sm btn-ghost" data-img-crop${val ? '' : ' hidden'}>${icon('crop', 15)} ครอปรูป</button>
       <button type="button" class="btn btn-sm btn-ghost" data-img-url>ใส่ลิงก์รูป</button>
       <button type="button" class="btn btn-sm btn-ghost danger" data-img-clear${val ? '' : ' hidden'}>${icon('trash', 15)} เอารูปออก</button>
     </div>
@@ -3778,7 +3811,7 @@ function imageField(val, f) {
     <p class="img-status" aria-live="polite"></p>
   </div>`;
 }
-const thumbHTML = ref => `<span class="imgs-thumb" data-ref="${esc(ref)}"><img ${imgAttrs(ref)}><button type="button" class="imgs-x" aria-label="เอารูปนี้ออก">${icon('x', 14)}</button></span>`;
+const thumbHTML = ref => `<span class="imgs-thumb" data-ref="${esc(ref)}"><img ${imgAttrs(ref)}><button type="button" class="imgs-crop" aria-label="ครอปรูปนี้">${icon('crop', 14)}</button><button type="button" class="imgs-x" aria-label="เอารูปนี้ออก">${icon('x', 14)}</button></span>`;
 function subItemHTML(it, f) {
   return `<div class="sub-item" data-orig="${esc(JSON.stringify(it || {}))}"><div class="sub-grid">${f.fields.map(sf => {
     const v = (it || {})[sf.k] || '';
@@ -3852,6 +3885,17 @@ function cleanupForm() {
   form.uploaded.forEach(p => { if (!refs.has(p)) { PENDING.delete(p); delete LOCAL_IMAGES[p]; } });
   form = null;
 }
+function cropAspectFor(box) {
+  const c = box.dataset.crop;
+  if (c === 'cover') { const sel = $('#dForm [data-k="coverStyle"] select'); return sel && /โปสเตอร์/.test(sel.value) ? 1 / Math.SQRT2 : 16 / 9; }
+  return c ? +c : 0;
+}
+async function storeImage(f, file, max, png) {
+  const data = await compressImage(file, max, png);
+  const path = `${CMS.uploadDir}${todayISO().slice(0, 7)}/${newId('img-')}.${data.startsWith('data:image/png') ? 'png' : 'jpg'}`;
+  LOCAL_IMAGES[path] = data; PENDING.add(path); f.uploaded.add(path);
+  return { path, kb: Math.round(data.length * 0.75 / 1024) };
+}
 async function handleFiles(input) {
   const f = form; if (!f) return;
   const files = [...input.files]; input.value = '';
@@ -3860,22 +3904,186 @@ async function handleFiles(input) {
   const max = +box.dataset.max || 1600, png = box.hasAttribute('data-png');
   for (const file of (single ? files.slice(0, 1) : files)) {
     f.busy++; f.dirty = true;
-    status.textContent = `กำลังย่อรูป “${file.name}”…`;
     try {
-      const data = await compressImage(file, max, png);
-      const path = `${CMS.uploadDir}${todayISO().slice(0, 7)}/${newId('img-')}.${data.startsWith('data:image/png') ? 'png' : 'jpg'}`;
-      LOCAL_IMAGES[path] = data; PENDING.add(path); f.uploaded.add(path);
+      let src = file;
+      if (single) {   // รูปเดี่ยว: เปิดหน้าครอปก่อน (เลือก “ใช้ทั้งรูป” ได้)
+        status.textContent = '';
+        const r = await openCropper(file, { aspect: cropAspectFor(single), png, name: file.name });
+        if (!r) { status.textContent = 'ยกเลิกการเลือกรูป'; continue; }
+        if (r !== 'full') src = r;
+      }
+      status.textContent = `กำลังย่อรูป “${file.name}”…`;
+      const { path, kb } = await storeImage(f, src, max, png);
       if (single) setImageValue(single, path);
       else $('.imgs-grid', multi).insertAdjacentHTML('beforeend', thumbHTML(path));
-      status.textContent = `พร้อมแล้ว (${Math.round(data.length * 0.75 / 1024)} KB) — รูปจะขึ้น GitHub เมื่อกดบันทึก`;
+      status.textContent = `พร้อมแล้ว (${kb} KB) — รูปจะขึ้น GitHub เมื่อกดบันทึก${multi ? ' · แตะ ✂ ที่รูปเพื่อครอป' : ''}`;
     } catch (e) { status.textContent = errMsg(e); console.error(e); }
     finally { f.busy--; }
   }
+}
+/* ครอปรูปที่มีอยู่แล้ว (ทั้งรูปเดี่ยวและรูปในแกลเลอรี) */
+async function cropExisting(box, ref, done) {
+  const f = form; if (!f || !ref) return;
+  const status = $('.img-status', box), max = +box.dataset.max || 1600, png = box.hasAttribute('data-png');
+  f.busy++;
+  try {
+    const r = await openCropper(LOCAL_IMAGES[ref] || ref, { aspect: box.classList.contains('img-field') ? cropAspectFor(box) : 0, png });
+    if (!r || r === 'full') return;
+    status.textContent = 'กำลังย่อรูป…';
+    const { path, kb } = await storeImage(f, r, max, png);
+    done(path); f.dirty = true;
+    status.textContent = `ครอปแล้ว (${kb} KB) — รูปจะขึ้น GitHub เมื่อกดบันทึก`;
+  } catch (e) { status.textContent = errMsg(e); console.error(e); }
+  finally { f.busy--; }
+}
+
+/* ---------- เครื่องมือครอปรูป ---------- */
+const CROP_RATIOS = [['อิสระ', 0], ['1:1', 1], ['4:3', 4 / 3], ['16:9', 16 / 9], ['4:5', 0.8], ['A4 แนวตั้ง', 1 / Math.SQRT2], ['A4 แนวนอน', Math.SQRT2]];
+const CR = { src: null, aspect: 0, box: null, resolve: null, png: false, drag: null };
+function cropperEl() {
+  let el = $('#cropper');
+  if (el) return el;
+  document.body.insertAdjacentHTML('beforeend', `<div class="cropper" id="cropper" role="dialog" aria-modal="true" aria-label="ครอปรูป" hidden>
+    <div class="cr-top"><b>ครอปรูป</b><span class="cr-size" id="crSize"></span><button type="button" class="icon-btn" data-cr="cancel" aria-label="ยกเลิก">${icon('x', 20)}</button></div>
+    <div class="cr-stage" id="crStage"><div class="cr-box" id="crBox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i><i data-h="n"></i><i data-h="s"></i><i data-h="w"></i><i data-h="e"></i></div></div>
+    <div class="cr-bar">
+      <div class="cr-ratios" role="group" aria-label="สัดส่วน">${CROP_RATIOS.map(([l, a]) => `<button type="button" data-ratio="${a}">${l}</button>`).join('')}</div>
+      <div class="cr-actions">
+        <button type="button" class="btn btn-sm btn-ghost" data-cr="rotate">${icon('refresh', 15)} หมุน 90°</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-cr="reset">รีเซ็ต</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-sm btn-ghost" data-cr="full">ใช้ทั้งรูป ไม่ครอป</button>
+        <button type="button" class="btn btn-orange" data-cr="apply">${icon('check', 16)} ใช้รูปที่ครอป</button>
+      </div>
+    </div></div>`);
+  el = $('#cropper');
+  el.addEventListener('click', e => {
+    const r = e.target.closest('[data-ratio]'); if (r) return setCropAspect(+r.dataset.ratio);
+    const a = e.target.closest('[data-cr]'); if (!a) return;
+    const act = a.dataset.cr;
+    if (act === 'cancel') closeCropper(null);
+    else if (act === 'full') closeCropper('full');
+    else if (act === 'rotate') rotateCrop();
+    else if (act === 'reset') setCropAspect(CR.aspect);
+    else if (act === 'apply') applyCrop();
+  });
+  const boxEl = $('#crBox');
+  boxEl.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const h = e.target.closest('[data-h]');
+    CR.drag = { id: e.pointerId, h: h ? h.dataset.h : '', x0: e.clientX, y0: e.clientY, b0: Object.assign({}, CR.box) };
+    boxEl.setPointerCapture(e.pointerId);
+  });
+  boxEl.addEventListener('pointermove', e => { if (CR.drag && CR.drag.id === e.pointerId) dragCrop(e); });
+  const end = e => { if (CR.drag && CR.drag.id === e.pointerId) CR.drag = null; };
+  boxEl.addEventListener('pointerup', end); boxEl.addEventListener('pointercancel', end);
+  window.addEventListener('resize', () => { if (!el.hidden) layoutCrop(); });
+  document.addEventListener('keydown', e => { if (!el.hidden && e.key === 'Escape') { e.stopPropagation(); closeCropper(null); } }, true);
+  return el;
+}
+function loadCropSource(source) {
+  return new Promise((res, rej) => {
+    const img = new Image(), isBlob = source instanceof Blob, url = isBlob ? URL.createObjectURL(source) : String(source);
+    if (!isBlob && /^https?:/i.test(url) && new URL(url, location.href).origin !== location.origin) img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const MAXW = 3200, k = Math.min(1, MAXW / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      if (isBlob) URL.revokeObjectURL(url);
+      try { c.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { return rej(code('crop-external')); }
+      res(c);
+    };
+    img.onerror = () => { if (isBlob) URL.revokeObjectURL(url); rej(code(isBlob ? 'image-decode' : 'crop-external')); };
+    img.src = url;
+  });
+}
+async function openCropper(source, opts) {
+  const el = cropperEl();
+  CR.src = await loadCropSource(source);
+  CR.png = !!(opts && opts.png);
+  const stage = $('#crStage');
+  $$('canvas', stage).forEach(c => c.remove());
+  stage.prepend(CR.src);
+  el.hidden = false; document.body.style.overflow = 'hidden';
+  setCropAspect(opts && opts.aspect || 0);
+  $('[data-cr="apply"]', el).focus();
+  return new Promise(res => { CR.resolve = res; });
+}
+function closeCropper(result) {
+  const el = $('#cropper'); el.hidden = true; document.body.style.overflow = '';
+  const r = CR.resolve; CR.resolve = null; CR.drag = null;
+  if (r) r(result);
+}
+function setCropAspect(a) {
+  CR.aspect = a || 0;
+  $$('#cropper [data-ratio]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ratio === CR.aspect)));
+  const W = CR.src.width, H = CR.src.height;
+  if (!CR.aspect) CR.box = { x: 0, y: 0, w: 1, h: 1 };
+  else {   // กรอบใหญ่ที่สุดตามสัดส่วน อยู่กลางภาพ (ค่าเป็นสัดส่วน 0–1 ของภาพ)
+    let w = W, h = W / CR.aspect;
+    if (h > H) { h = H; w = H * CR.aspect; }
+    CR.box = { x: (W - w) / 2 / W, y: (H - h) / 2 / H, w: w / W, h: h / H };
+  }
+  $('#crBox').classList.toggle('locked', !!CR.aspect);
+  layoutCrop();
+}
+function layoutCrop() {
+  const stage = $('#crStage'), c = CR.src; if (!c) return;
+  const pad = 24, sw = stage.clientWidth - pad * 2, sh = stage.clientHeight - pad * 2;
+  const k = Math.min(sw / c.width, sh / c.height);
+  const dw = c.width * k, dh = c.height * k, ox = (stage.clientWidth - dw) / 2, oy = (stage.clientHeight - dh) / 2;
+  Object.assign(c.style, { width: dw + 'px', height: dh + 'px', left: ox + 'px', top: oy + 'px' });
+  CR.view = { dw, dh, ox, oy };
+  const b = CR.box, el = $('#crBox');
+  Object.assign(el.style, { left: ox + b.x * dw + 'px', top: oy + b.y * dh + 'px', width: b.w * dw + 'px', height: b.h * dh + 'px' });
+  $('#crSize').textContent = `${Math.round(b.w * c.width)} × ${Math.round(b.h * c.height)} px`;
+}
+function dragCrop(e) {
+  const d = CR.drag, v = CR.view, b0 = d.b0, MIN = 40;
+  const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+  let x = b0.x * v.dw, y = b0.y * v.dh, w = b0.w * v.dw, h = b0.h * v.dh;
+  const A = CR.aspect ? CR.aspect * CR.src.height / CR.src.width * v.dw / v.dh : 0;   // สัดส่วนในหน่วยพิกเซลบนจอ
+  if (!d.h) {
+    x = Math.min(Math.max(0, x + dx), v.dw - w); y = Math.min(Math.max(0, y + dy), v.dh - h);
+  } else {
+    const sx = d.h.includes('w') ? -1 : d.h.includes('e') ? 1 : 0, sy = d.h.includes('n') ? -1 : d.h.includes('s') ? 1 : 0;
+    const ax = sx < 0 ? x + w : x, ay = sy < 0 ? y + h : y;
+    const maxW = sx < 0 ? ax : sx > 0 ? v.dw - ax : v.dw, maxH = sy < 0 ? ay : sy > 0 ? v.dh - ay : v.dh;
+    let nw = sx ? w + sx * dx : w, nh = sy ? h + sy * dy : h;
+    if (A) {
+      nw = Math.max(nw, nh * A);
+      nw = Math.min(Math.max(nw, MIN), maxW, maxH * A); nh = nw / A;
+    } else {
+      nw = Math.min(Math.max(nw, MIN), sx ? maxW : v.dw); nh = Math.min(Math.max(nh, MIN), sy ? maxH : v.dh);
+    }
+    x = sx < 0 ? ax - nw : sx > 0 ? ax : x; y = sy < 0 ? ay - nh : sy > 0 ? ay : y; w = nw; h = nh;
+  }
+  CR.box = { x: x / v.dw, y: y / v.dh, w: w / v.dw, h: h / v.dh };
+  layoutCrop();
+}
+function rotateCrop() {
+  const s = CR.src, c = document.createElement('canvas');
+  c.width = s.height; c.height = s.width;
+  const ctx = c.getContext('2d'); ctx.translate(c.width, 0); ctx.rotate(Math.PI / 2); ctx.drawImage(s, 0, 0);
+  s.replaceWith(c); CR.src = c;
+  setCropAspect(CR.aspect);
+}
+function applyCrop() {
+  const s = CR.src, b = CR.box;
+  const sx = Math.round(b.x * s.width), sy = Math.round(b.y * s.height);
+  const w = Math.max(1, Math.round(b.w * s.width)), h = Math.max(1, Math.round(b.h * s.height));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  if (!CR.png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
+  ctx.drawImage(s, sx, sy, w, h, 0, 0, w, h);
+  c.toBlob(blob => closeCropper(blob ? new File([blob], CR.png ? 'crop.png' : 'crop.jpg', { type: blob.type }) : null), CR.png ? 'image/png' : 'image/jpeg', 0.95);
 }
 function setImageValue(box, ref) {
   box.dataset.value = ref;
   $('.img-prev', box).innerHTML = ref ? `<img ${imgAttrs(ref)}>` : `<span>${icon('image', 28)}ยังไม่มีรูป</span>`;
   $('[data-img-clear]', box).hidden = !ref;
+  const cb = $('[data-img-crop]', box); if (cb) cb.hidden = !ref;
   if (form) form.dirty = true;
 }
 function confirmTap(btn, label) {
@@ -4298,6 +4506,8 @@ $('#drawer').addEventListener('click', async e => {
   const iu = t.closest('[data-img-url]');
   if (iu) { const inp = $('.img-url', iu.closest('.img-field')); inp.hidden = !inp.hidden; if (!inp.hidden) inp.focus(); return; }
   const ic = t.closest('[data-img-clear]'); if (ic) return setImageValue(ic.closest('.img-field'), '');
+  const icr = t.closest('[data-img-crop]'); if (icr) { const bx = icr.closest('.img-field'); return cropExisting(bx, bx.dataset.value, p => setImageValue(bx, p)); }
+  const tc = t.closest('.imgs-crop'); if (tc) { const th = tc.closest('.imgs-thumb'); return cropExisting(tc.closest('.imgs-field'), th.dataset.ref, p => { th.outerHTML = thumbHTML(p); }); }
   const ix = t.closest('.imgs-x'); if (ix) { ix.closest('.imgs-thumb').remove(); if (form) form.dirty = true; return; }
   const la = t.closest('[data-list-add]');
   if (la && form) { const w = la.closest('.d-field'); $('.list-items', w).insertAdjacentHTML('beforeend', subItemHTML({}, form.listDefs[w.dataset.k])); const inp = $('.list-items .sub-item:last-child input', w); if (inp) inp.focus(); return; }
