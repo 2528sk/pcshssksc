@@ -330,6 +330,10 @@ button{font:inherit;color:inherit}
 .person.big .photo{margin:0;aspect-ratio:auto;min-height:240px}
 .person.big .info{padding:28px 28px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .person.big h3{font-size:26px;padding:0}
+.person h3{height:1.5em;display:flex;align-items:center;justify-content:center}
+.person.big h3{justify-content:flex-start}
+.person h3 .fit-line{width:100%;line-height:1.5;padding:.18em 0;margin:-.18em 0}
+.people>*,.featured-leaders>*,.person.big .info{min-width:0}
 .person.big .role{font-size:16px;padding:0}
 .people{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .leader-msg{margin-top:36px;background:var(--navy);color:#fff;padding:40px 44px;position:relative}
@@ -2228,8 +2232,8 @@ function person(p, big, idx, pos = 0, len = 1) {
   const sizeBtn = `<button type="button" class="edit-tool" data-edit-size="${idx}" aria-label="${big ? 'ย่อเป็นการ์ดปกติ' : 'ขยายเป็นการ์ดใหญ่'}" title="${big ? 'ย่อเป็นการ์ดปกติ' : 'ขยายเป็นการ์ดใหญ่ (ประธาน/รองประธาน)'}">${icon(big ? 'shrink' : 'expand', 16)}</button>`;
   const ch = editTools('leaders', idx, len, pos, sizeBtn);
   return big
-    ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="info"><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="grade">${esc(p.grade)}</p></div></article>`
-    : `<article class="person">${ch}<div class="photo">${photo}</div><h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p><p class="grade">${esc(p.grade)}</p></article>`;
+    ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="info"><p class="role">${esc(p.role)}</p><h3><span class="fit-line" data-min="14">${esc(p.name)}</span></h3><p class="grade">${esc(p.grade)}</p></div></article>`
+    : `<article class="person">${ch}<div class="photo">${photo}</div><h3><span class="fit-line" data-min="10">${esc(p.name)}</span></h3><p class="role">${esc(p.role)}</p><p class="grade">${esc(p.grade)}</p></article>`;
 }
 function galleryHTML(items, source, chips) {
   return items.map((it, i) => `<figure class="g-item">
