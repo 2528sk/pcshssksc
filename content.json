@@ -96,7 +96,7 @@
     {
       "name": "Facebook",
       "icon": "facebook",
-      "url": ""
+      "url": "https://www.facebook.com/share/1KsztXwBnd/?mibextid=wwXIfr"
     },
     {
       "name": "TikTok",
@@ -602,5 +602,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1796002599256
+  "_updated": 1796003461717
 }
