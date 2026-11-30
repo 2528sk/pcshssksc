@@ -498,6 +498,16 @@ main,.topbar,.brand{transition:opacity .25s}
 .card,.event,.person,.committee,.res-head,.mission-figure,.panorama-wrap,.article{position:relative}
 .edit-chip{position:absolute;top:10px;right:10px;z-index:6;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-family:var(--sans);font-size:13px;line-height:1.3;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:background .15s,transform .15s}
 .edit-chip:hover{background:var(--orange-dk);transform:translateY(-1px)}
+.edit-tools{position:absolute;top:10px;right:10px;left:10px;z-index:6;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:none}
+.edit-tools>*{pointer-events:auto}
+.edit-tools .edit-chip{position:static}
+.edit-tool{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:rgba(17,25,43,.82);color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.edit-tool:hover{background:var(--navy)}
+.edit-tool:disabled{opacity:.35;cursor:default}
+.edit-tool.del{background:#b3261e}
+.edit-tool.del.confirm{width:auto;padding:0 12px;border-radius:999px;font-family:var(--sans);font-size:13px;font-weight:600}
+.person.add-person{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:220px;padding:20px;border:2px dashed var(--orange);background:var(--peach-lt);color:var(--orange-dk);font-family:var(--sans);font-size:16px;font-weight:600;cursor:pointer}
+.person.add-person:hover{background:var(--peach)}
 .event>.edit-chip,.committee>.edit-chip,.res-head>.edit-chip{top:-13px;right:14px}
 .app>.edit-chip{top:auto;bottom:18px;right:18px}
 .article>.edit-chip{top:12px;right:12px}
@@ -2194,9 +2204,16 @@ function splitEvents() {
   return { up, past };
 }
 const silhouette = big => `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="125" fill="${big ? '#f6dcc2' : '#dfe6f1'}"/><circle cx="50" cy="50" r="20" fill="${big ? '#e9b98d' : '#a9bcd6'}"/><path d="M12 125c0-25 17-42 38-42s38 17 38 42z" fill="${big ? '#e9b98d' : '#a9bcd6'}"/></svg>`;
+/* ปุ่มจัดการบนการ์ด (เห็นเฉพาะตอนเข้าสู่ระบบผู้ดูแล): แก้ไข · เลื่อนก่อน/หลัง · ลบ */
+const editTools = (sec, idx, total) => EDITING ? `<div class="edit-tools">
+    ${editChip(sec, idx)}
+    <button type="button" class="edit-tool" data-edit-move="${sec}" data-edit-key="${idx}" data-dir="-1" aria-label="เลื่อนไปก่อนหน้า"${idx <= 0 ? ' disabled' : ''}>${icon('left', 16)}</button>
+    <button type="button" class="edit-tool" data-edit-move="${sec}" data-edit-key="${idx}" data-dir="1" aria-label="เลื่อนไปถัดไป"${idx >= total - 1 ? ' disabled' : ''}>${icon('right', 16)}</button>
+    <button type="button" class="edit-tool del" data-edit-del="${sec}" data-edit-key="${idx}" aria-label="ลบ">${icon('trash', 16)}</button>
+  </div>` : '';
 function person(p, big, idx) {
   const photo = p.photo ? `<img ${imgAttrs(p.photo, p.name)}>` : silhouette(big);
-  const ch = editChip('leaders', idx);
+  const ch = editTools('leaders', idx, SITE.leaders.length);
   return big
     ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="info"><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="grade">${esc(p.grade)}</p></div></article>`
     : `<article class="person">${ch}<div class="photo">${photo}</div><h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p><p class="grade">${esc(p.grade)}</p></article>`;
@@ -2287,7 +2304,8 @@ function renderStatic() {
   // leaders
   $('#leadersSub').textContent = `คณะกรรมการสภานักเรียน ปีการศึกษา ${SITE.academicYear} ผู้ทำหน้าที่เป็นตัวแทนและกระบอกเสียงของนักเรียนทุกคน`;
   $('#featuredLeaders').innerHTML = SITE.leaders.slice(0, 2).map((p, i) => person(p, true, i)).join('');
-  $('#people').innerHTML = SITE.leaders.slice(2).map((p, i) => person(p, false, i + 2)).join('');
+  $('#people').innerHTML = SITE.leaders.slice(2).map((p, i) => person(p, false, i + 2)).join('')
+    + (EDITING ? `<button type="button" class="person add-person" data-cms-add="leaders">${icon('plus', 28)}เพิ่มสมาชิกสภา</button>` : '');
   $('#leaderMsg').innerHTML = SITE.leaderMessage ? `<span class="qmark" aria-hidden="true" style="font-size:90px;height:36px">“</span><p>${esc(SITE.leaderMessage)}</p>${pres ? `<p class="by">— ${esc(pres.name)}, ${esc(pres.role)}</p>` : ''}` : '';
   $('#leaderMsg').hidden = !SITE.leaderMessage;
 
@@ -3663,7 +3681,28 @@ document.addEventListener('click', e => {
     return;
   }
   const add = e.target.closest('[data-cms-add]');
-  if (add) openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' });
+  if (add) { e.preventDefault(); openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' }); return; }
+  const del = e.target.closest('[data-edit-del]');
+  if (del) {
+    e.preventDefault(); e.stopPropagation();
+    const sec = del.dataset.editDel, idx = +del.dataset.editKey, s = SECTIONS[sec], it = s && (SITE[s.list] || [])[idx];
+    if (!it) return;
+    if (!del.classList.contains('confirm')) {   // แตะครั้งแรก = ถามยืนยัน
+      $$('.edit-tool.del.confirm').forEach(b => { b.classList.remove('confirm'); b.innerHTML = icon('trash', 16); });
+      del.classList.add('confirm'); del.textContent = `ลบ${it.name ? ' ' + it.name : ''}?`;
+      setTimeout(() => { if (del.isConnected && del.classList.contains('confirm')) { del.classList.remove('confirm'); del.innerHTML = icon('trash', 16); } }, 4000);
+      return;
+    }
+    removeItem(sec, idx);
+    return;
+  }
+  const mv = e.target.closest('[data-edit-move]');
+  if (mv) {
+    e.preventDefault(); e.stopPropagation();
+    const sec = mv.dataset.editMove, i = +mv.dataset.editKey, j = i + +mv.dataset.dir, s = SECTIONS[sec], arr = s && SITE[s.list];
+    if (!arr || j < 0 || j >= arr.length) return;
+    commit(() => { const a = SITE[s.list]; [a[i], a[j]] = [a[j], a[i]]; }, 'เรียงลำดับใหม่แล้ว ✓', `เรียงลำดับ${s.title}`);
+  }
 }, true);
 
 /* ---------- แผงจัดการ ---------- */
