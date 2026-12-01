@@ -7,19 +7,19 @@
   "rewrites": [
     {
       "source": "/news/:id",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/contact/:topic",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/resources/:id",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/view/:id",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [
