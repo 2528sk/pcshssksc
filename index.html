@@ -2119,11 +2119,17 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const icon = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const cleanUrl = u => /^\s*(javascript|vbscript|data):/i.test(String(u || '')) ? '#' : String(u || '').trim();
 const hasLink = u => !!u && cleanUrl(u) !== '#';
-const isInternal = u => /^#\//.test(u);
+/* ลิงก์ภายในเว็บ: บน Vercel ใช้ลิงก์จริง (/news) ให้ Google เก็บทีละหน้าได้ · บน GitHub Pages ใช้ #/news เหมือนเดิม
+   ไฟล์ที่ build.mjs สร้างให้ Vercel จะมี <base href="/" data-path-routing> เป็นตัวบอกโหมด */
+const PATH_MODE = !!document.querySelector('base[data-path-routing]');
+const SITE_URL = 'https://pcshssksc.vercel.app';
+const HOME_DESC = 'เว็บไซต์ทางการของสภานักเรียน (PCSHSSK Student Council) โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — ข่าวสาร กิจกรรม ฝ่ายงาน แหล่งข้อมูล และบริการออนไลน์สำหรับนักเรียน';
+const routeHref = u => PATH_MODE && /^#\//.test(u) ? (u.slice(1) || '/') : u;   // '#/news' → '/news'
+const isInternal = u => /^#\//.test(u) || (PATH_MODE && /^\/(?!\/)/.test(u || ''));
 function linkAttrs(u) {
   u = cleanUrl(u);
   if (!hasLink(u)) return 'href="#" data-soon';
-  if (isInternal(u)) return `href="${esc(u)}"`;
+  if (isInternal(u)) return `href="${esc(routeHref(u))}"`;
   return `href="${esc(u)}" target="_blank" rel="noopener"`;
 }
 const soonBadge = u => hasLink(u) ? '' : '<span class="soon">เร็ว ๆ นี้</span>';
@@ -2407,6 +2413,7 @@ function brandParts() {
 }
 const brandText = () => brandParts().join(' ');
 const homeTitle = () => `PCSHSSK Student Council | ${SITE.shortName || brandText()}`;   // ชื่อที่ขึ้นใน Google
+const pageTitle = t => `${t} | ${SITE.shortName || brandText()}`;   // ต้องตรงกับ build.mjs
 /* ย่อตัวอักษรให้พอดีหนึ่งบรรทัด (ใช้กับ .fit-line) */
 /* วัดความกว้างจริงของตัวอักษร (ละเอียดถึงเศษพิกเซล ไม่ขึ้นกับ … ของ Safari) */
 function textWidth(el) {
@@ -3026,14 +3033,55 @@ function renderViewer(param) {
   }
   return a.title;
 }
+function routeHash() {   // ที่อยู่ปัจจุบันในรูป '#/news/abc' ทั้งสองโหมด
+  if (!PATH_MODE) return location.hash.startsWith('#/') ? location.hash : '#/';
+  let p = location.pathname || '/';
+  try { p = decodeURIComponent(p); } catch (e) { /* ใช้แบบเดิม */ }
+  return '#' + (p.replace(/\/+$/, '') || '/');
+}
 function currentRoute() {
-  const h = location.hash.startsWith('#/') ? location.hash : '#/';
-  const [p = '', param] = h.replace(/^#\/?/, '').split('/');
+  const [p = '', param] = routeHash().replace(/^#\/?/, '').split('/');
   return { page: p === 'news' && param ? 'article' : (p || 'home'), param };
+}
+/* ไปหน้าอื่นภายในเว็บ: navigate('#/news') */
+function navigate(h, replace) {
+  if (!PATH_MODE) { if (replace) { history.replaceState(null, '', location.pathname + location.search + h); route(); } else location.hash = h; return; }
+  const url = routeHref(h);
+  if (url !== location.pathname) history[replace ? 'replaceState' : 'pushState'](null, '', url);
+  route();
+}
+/* ลิงก์ #/... ในหน้า → /... (ทั้งในไฟล์ และที่วาดใหม่ภายหลัง) */
+function fixLinks(root) {
+  if (!PATH_MODE || !root) return;
+  const list = root.matches && root.matches('a[href^="#/"]') ? [root] : [];
+  if (root.querySelectorAll) list.push(...root.querySelectorAll('a[href^="#/"]'));
+  list.forEach(a => a.setAttribute('href', routeHref(a.getAttribute('href'))));
+}
+/* บอก Google ว่าหน้านี้คือลิงก์ไหน (เฉพาะบน Vercel) */
+function setPageMeta(page, desc) {
+  if (!PATH_MODE) return;
+  const path = page === 'home' ? '/' : encodeURI(routeHash().slice(1));
+  let link = $('link[rel="canonical"]');
+  if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+  link.href = SITE_URL + path;
+  const og = $('meta[property="og:url"]'); if (og) og.content = SITE_URL + path;
+  if (desc) { const m = $('meta[name="description"]'); if (m) m.content = desc; }
+  let robots = $('meta[name="robots"]');
+  if (page === 'notfound' || page === 'view') {
+    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
+    robots.content = 'noindex';
+  } else if (robots) robots.remove();
+}
+function pageDesc(page, param) {
+  if (page === 'home') return HOME_DESC;
+  const art = page === 'article' && (SITE.news || []).find(x => x.id === decodeURIComponent(param || ''));
+  if (art) return String(art.excerpt || art.body || '').trim().slice(0, 160);
+  const intro = $(`.page[data-page="${page}"] p`);
+  return intro ? intro.textContent.trim().slice(0, 160) : '';
 }
 function route() {
   const h = location.hash;
-  if (h && !h.startsWith('#/')) return;
+  if (!PATH_MODE && h && !h.startsWith('#/')) return;
   let { page, param } = currentRoute(), title;
   if (page === 'article') { title = renderArticle(param); if (!title) page = 'notfound'; }
   if (page === 'view') { title = renderViewer(param); if (!title) page = 'notfound'; }
@@ -3046,7 +3094,8 @@ function route() {
   setActive(GROUP[page]);
   closeDropdowns(); setMobileNav(false);
   title = title || $(`.page[data-page="${page}"]`).dataset.title;
-  document.title = page === 'home' ? homeTitle() : `${title} | ${brandText()}`;
+  document.title = page === 'home' ? homeTitle() : pageTitle(title);
+  setPageMeta(page, pageDesc(page, param));
   const target = page === 'resources' && param ? document.getElementById('res-' + param) : null;
   if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   else window.scrollTo(0, 0);
@@ -3057,11 +3106,13 @@ function route() {
 function refresh() {
   renderNav(); renderStatic(); buildIndex();
   const { page, param } = currentRoute();
-  if (page === 'article' && !renderArticle(param)) { location.hash = '#/news'; return; }
-  if (page === 'view' && !renderViewer(param)) { location.hash = '#/apps'; return; }
+  let t;
+  if (page === 'article' && !(t = renderArticle(param))) { navigate('#/news', true); return; }
+  if (page === 'view' && !(t = renderViewer(param))) { navigate('#/apps', true); return; }
   setActive(GROUP[page]);
-  const head = document.title.split(' | ')[0];
-  document.title = page === 'home' ? homeTitle() : `${head} | ${brandText()}`;
+  const head = t || document.title.split(' | ')[0];
+  document.title = page === 'home' ? homeTitle() : pageTitle(head);
+  setPageMeta(page, pageDesc(page, param));
   fitNav();
 }
 
@@ -3216,7 +3267,32 @@ $$('i[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, +el.data
 setMobileNav(false);
 buildIndex();
 bind();
-window.addEventListener('hashchange', route);
+if (PATH_MODE) {
+  // ลิงก์เก่าแบบ /#/news ยังใช้ได้: เปลี่ยนเป็น /news
+  if (location.hash.startsWith('#/')) history.replaceState(null, '', routeHref(location.hash) + location.search);
+  fixLinks(document.body);
+  new MutationObserver(ms => ms.forEach(m => {
+    if (m.type === 'attributes') fixLinks(m.target); else m.addedNodes.forEach(n => { if (n.nodeType === 1) fixLinks(n); });
+  })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  // กดลิงก์ภายในเว็บ → เปลี่ยนหน้าโดยไม่โหลดใหม่
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    const raw = a.getAttribute('href');
+    if (raw.startsWith('#') && !raw.startsWith('#/')) {   // ลิงก์ในหน้าเดียวกัน (มี <base> แล้วจะพาไปหน้าแรก)
+      e.preventDefault();
+      const el = raw.length > 1 && document.getElementById(decodeURIComponent(raw.slice(1)));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (a.origin !== location.origin || /\.[a-z0-9]{1,5}$/i.test(a.pathname)) return;   // ไฟล์ หรือเว็บอื่น
+    e.preventDefault();
+    navigate('#' + decodeURIComponent(a.pathname));
+  });
+  window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', () => { if (location.hash.startsWith('#/')) navigate(location.hash, true); });
+} else window.addEventListener('hashchange', route);
 route();
 fitNav();
 window.addEventListener('resize', refit);
@@ -4798,9 +4874,8 @@ function downloadBackup() {
 
 /* ---------- เปิดหน้า #/admin เพื่อเข้าสู่ระบบได้เร็ว ---------- */
 function adminShortcut() {
-  if (location.hash !== '#/admin') return;
-  history.replaceState(null, '', location.pathname + location.search + '#/');
-  route();
+  if (routeHash() !== '#/admin') return;
+  navigate('#/', true);
   $('#editSiteBtn').click();
 }
 window.addEventListener('hashchange', adminShortcut);
