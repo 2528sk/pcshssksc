@@ -301,6 +301,76 @@ button{font:inherit;color:inherit}
 .event-cal{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14.5px;color:var(--navy);text-decoration:none;padding:8px 14px;box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap;transition:box-shadow .15s,background .15s}
 .event-cal:hover{box-shadow:inset 0 0 0 1.5px var(--navy);background:#fff}
 .tabs{display:inline-flex;gap:4px;padding:4px;background:var(--cream-dk);margin-bottom:28px}
+/* ---------- ปฏิทินรายเดือน ---------- */
+:root{--c-act:#2f8a57;--c-exam:#e57a2e;--c-hol:#c9372c}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.cal-card,.cal-side{background:var(--paper);border:1px solid var(--line);padding:26px 26px 22px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.cal-head h2{font-size:30px;color:var(--navy);line-height:1.2}
+.cal-nav{display:flex;align-items:center;gap:6px}
+.cal-btn{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border:0;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--navy);font-family:var(--sans);font-size:16px;cursor:pointer;transition:box-shadow .15s,background .15s}
+.cal-btn:hover{box-shadow:inset 0 0 0 1.5px var(--navy);background:#fff}
+.cal-today{padding:0 16px}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-week span{text-align:center;font-family:var(--sans);font-size:15px;color:var(--muted);padding:6px 0 10px}
+.cal-week span:first-child,.cal-week span:last-child{color:var(--c-hol)}
+.cal-grid{border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal-cell{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:104px;min-width:0;padding:7px 6px 8px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:background .15s}
+.cal-cell:hover{background:var(--peach-lt)}
+.cal-cell.out{background:transparent;color:#a8aebb}
+.cal-cell.out .cal-chip{opacity:.55}
+.cal-num{font-family:var(--sans);font-size:17px;font-weight:700;line-height:1;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.cal-cell.today .cal-num{background:var(--orange);color:#fff}
+.cal-cell.sel{background:var(--peach-lt);box-shadow:inset 0 0 0 2px var(--navy);z-index:1}
+.cal-chips{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal-chip{display:block;font-family:var(--sans);font-size:13.5px;line-height:1.45;color:#fff;background:var(--c-act);padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px}
+.cal-chip.exam,.cal-dot.exam,.cal-mark.exam{background:var(--c-exam)}
+.cal-chip.hol,.cal-dot.hol,.cal-mark.hol{background:var(--c-hol)}
+.cal-more{font-family:var(--sans);font-size:13px;color:var(--muted);padding-left:4px}
+.cal-dots{display:none}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans);font-size:15px;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:8px}
+.cal-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c-act);flex:none}
+.cal-day{margin-top:16px;background:var(--cream);padding:18px 20px}
+.cal-day h3{font-size:19px;color:var(--navy);margin-bottom:10px}
+.cal-day .empty,.cal-list .empty{padding:0;border:0;background:none;font-size:16px;text-align:left}
+.cal-ev{position:relative;display:grid;grid-template-columns:12px 1fr auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.cal-ev:first-of-type{border-top:0;padding-top:2px}
+.cal-ev .cal-dot{margin-top:9px}
+.cal-ev h4{font-size:18px;line-height:1.45;color:var(--ink)}
+.cal-ev p{font-family:var(--sans);font-size:14.5px;color:var(--muted);line-height:1.6;display:flex;flex-wrap:wrap;gap:2px 16px}
+.cal-ev p span{display:inline-flex;align-items:center;gap:5px}
+.cal-ev .event-desc{display:block;font-size:15.5px;color:var(--ink);margin-top:2px}
+.cal-ev .event-cal{padding:6px 12px;font-size:14px}
+.cal-ev .edit-chip{position:static;display:inline-flex;margin-top:8px}
+.cms-on .cal-list>li .cal-item{padding-right:76px}
+.cal-add{margin-top:12px}
+.cal-side{position:sticky;top:110px;max-height:calc(100vh - 130px);display:flex;flex-direction:column}
+.cal-side h2{font-size:24px;color:var(--navy);margin-bottom:12px}
+.cal-side .tabs{margin-bottom:14px;align-self:flex-start}
+.cal-list{list-style:none;margin:0 -8px 0 0;padding:0 8px 0 0;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.cal-item{position:relative;display:grid;grid-template-columns:4px 1fr;gap:14px;padding:10px 6px 10px 0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.cal-item:hover h3{color:var(--orange-dk)}
+.cal-mark{width:4px;border-radius:2px;background:var(--c-act)}
+.cal-item h3{font-size:17.5px;line-height:1.45;color:var(--ink);transition:color .15s}
+.cal-item p{font-family:var(--sans);font-size:14px;color:var(--muted);line-height:1.6;display:flex;align-items:center;gap:6px}
+.cal-item.past{opacity:.7}
+.cal-list>li{position:relative}
+.cal-list>li>.edit-chip{top:2px;right:0}
+@media (max-width:1080px){.cal-wrap{grid-template-columns:1fr}.cal-side{position:static;max-height:none}.cal-list{overflow:visible;margin:0;padding:0}}
+@media (max-width:680px){
+  .cal-card,.cal-side{padding:18px 14px 16px}
+  .cal-head h2{font-size:24px}
+  .cal-btn{min-width:36px;height:36px}.cal-today{padding:0 12px}
+  .cal-cell{min-height:62px;padding:5px 3px 6px;align-items:center}
+  .cal-num{font-size:15px;width:26px;height:26px}
+  .cal-chips{display:none}
+  .cal-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+  .cal-dots .cal-dot{width:7px;height:7px}
+  .cal-day{padding:14px}
+  .cal-ev{grid-template-columns:12px 1fr}
+  .cal-ev .event-cal{grid-column:2;justify-self:start}
+}
 .tab{border:0;background:none;padding:9px 20px;font-family:var(--sans);font-size:15.5px;cursor:pointer;color:var(--muted)}
 .tab[aria-selected="true"]{background:var(--navy);color:#fff}
 .empty{padding:36px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line)}
@@ -1433,12 +1503,29 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     </div>
   </header>
   <section class="section">
-    <div class="container">
-      <div class="tabs" role="tablist" aria-label="ช่วงเวลา">
-        <button class="tab" role="tab" aria-selected="true" data-when="upcoming">กำลังจะมาถึง</button>
-        <button class="tab" role="tab" aria-selected="false" data-when="past">ที่ผ่านมา</button>
+    <div class="container cal-wrap">
+      <div class="cal-card">
+        <div class="cal-head">
+          <h2 id="calTitle">ปฏิทิน</h2>
+          <div class="cal-nav">
+            <button type="button" class="cal-btn" data-cal="-1" aria-label="เดือนก่อนหน้า"><i data-icon="left" data-size="20"></i></button>
+            <button type="button" class="cal-btn cal-today" data-cal="0">วันนี้</button>
+            <button type="button" class="cal-btn" data-cal="1" aria-label="เดือนถัดไป"><i data-icon="right" data-size="20"></i></button>
+          </div>
+        </div>
+        <div class="cal-week" aria-hidden="true"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend" id="calLegend"></div>
+        <div class="cal-day" id="calDay" aria-live="polite"></div>
       </div>
-      <div class="events" id="eventList"></div>
+      <aside class="cal-side">
+        <h2>กำหนดการ</h2>
+        <div class="tabs" role="tablist" aria-label="ช่วงเวลา">
+          <button class="tab" role="tab" aria-selected="true" data-when="upcoming">ใกล้ถึง</button>
+          <button class="tab" role="tab" aria-selected="false" data-when="past">ที่ผ่านมา</button>
+        </div>
+        <ol class="cal-list" id="eventList"></ol>
+      </aside>
     </div>
   </section>
 </section>
@@ -2061,6 +2148,7 @@ const ICONS = {
   clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>',
   mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  tag:'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
   globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
@@ -2496,7 +2584,7 @@ function renderStatic() {
   const cats = ['ทั้งหมด', ...new Set(SITE.news.map(n => n.category))];
   $('#newsFilters').innerHTML = cats.map((c, i) => `<button class="filter" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   renderNewsList('ทั้งหมด');
-  renderEventList('upcoming');
+  renderEventList(VIEW.evWhen || 'upcoming');
 
   // committees
   $('#committeeList').innerHTML = SITE.committees.map((c, i) => `<article class="committee">${editChip('committees', i)}
@@ -2953,11 +3041,123 @@ function renderNewsList(cat) {
   $('#newsList').innerHTML = list.length ? list.map(newsCard).join('') : '<p class="empty">ยังไม่มีข่าวในหมวดนี้</p>';
   $$('#newsFilters .filter').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
 }
+/* ---------- ปฏิทินรายเดือน ---------- */
+const CAL_CATS = { 'กิจกรรม': 'act', 'วิชาการ / สอบ': 'exam', 'วันหยุด / วันสำคัญ': 'hol' };
+const calCat = e => CAL_CATS[e.cat] || 'act';
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fmtTiny = iso => { const d = parseDate(iso); return `${d.getDate()} ${TH_MONTHS[d.getMonth()]} ${String(be(d)).slice(2)}`; };
+/* วันหยุดราชการที่วันที่ตายตัว + วันหยุดชดเชย (ตรงเสาร์–อาทิตย์ → วันทำการถัดไป)
+   วันหยุดทางพุทธศาสนาเปลี่ยนทุกปี ให้เพิ่มเองในหน้าแก้ไข */
+const TH_HOLIDAYS = [
+  ['01-01', 'วันขึ้นปีใหม่'], ['01-16', 'วันครู', 1], ['04-06', 'วันจักรี'], ['04-13', 'วันสงกรานต์'], ['04-14', 'วันสงกรานต์'], ['04-15', 'วันสงกรานต์'],
+  ['05-04', 'วันฉัตรมงคล'], ['06-03', 'วันเฉลิมพระชนมพรรษาสมเด็จพระราชินี'], ['07-28', 'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว'],
+  ['08-12', 'วันแม่แห่งชาติ'], ['10-13', 'วันนวมินทรมหาราช'], ['10-23', 'วันปิยมหาราช'], ['12-05', 'วันชาติและวันพ่อแห่งชาติ'], ['12-10', 'วันรัฐธรรมนูญ'], ['12-31', 'วันสิ้นปี']
+];
+const HOLI_CACHE = {};
+function holidaysOf(y) {
+  if (HOLI_CACHE[y]) return HOLI_CACHE[y];
+  const list = TH_HOLIDAYS.map(([md, title, noSub]) => ({ date: `${y}-${md}`, title, cat: 'วันหยุด / วันสำคัญ', auto: true, noSub }));
+  const taken = new Set(list.map(h => h.date));
+  list.slice().forEach(h => {
+    const d = parseDate(h.date), w = d.getDay();
+    if (h.noSub || (w !== 0 && w !== 6)) return;
+    const n = new Date(d);
+    do n.setDate(n.getDate() + 1); while (n.getDay() === 0 || n.getDay() === 6 || taken.has(isoOf(n)));
+    taken.add(isoOf(n));
+    list.push({ date: isoOf(n), title: 'วันหยุดชดเชย' + h.title, cat: 'วันหยุด / วันสำคัญ', auto: true });
+  });
+  return (HOLI_CACHE[y] = list);
+}
+function calEvents(fromY, toY) {
+  const own = (SITE.events || []).filter(e => e && e.date && e.title);
+  if ((SITE.calHolidays || 'แสดง') === 'ไม่แสดง') return own;
+  const auto = [];
+  for (let y = fromY; y <= toY; y++) auto.push(...holidaysOf(y));
+  // ถ้าลงวันหยุดเองแล้ว (ชื่อหรือวันเดียวกันในหมวดวันหยุด) ไม่ต้องใส่ซ้ำ
+  return own.concat(auto.filter(h => !own.some(e => e.date === h.date && (calCat(e) === 'hol' || e.title === h.title))));
+}
+const CAL = { y: 0, m: 0, sel: '' };
+function calDays(e) {   // ทุกวันที่กิจกรรมนี้ครอบคลุม
+  const out = [], d = parseDate(e.date), end = parseDate(e.end && e.end > e.date ? e.end : e.date);
+  for (let i = 0; d <= end && i < 120; i++, d.setDate(d.getDate() + 1)) out.push(isoOf(d));
+  return out;
+}
+function calRange(e) { return e.end && e.end > e.date ? `${fmtTiny(e.date)} – ${fmtTiny(e.end)}` : fmtTiny(e.date); }
+const CAT_ORDER = { hol: 0, exam: 1, act: 2 };
+function renderCalendar() {
+  if (!CAL.y) { const t = today(); CAL.y = t.getFullYear(); CAL.m = t.getMonth(); CAL.sel = todayISO(); }
+  const first = new Date(CAL.y, CAL.m, 1), start = new Date(first); start.setDate(1 - first.getDay());
+  const byDay = {};
+  calEvents(CAL.y - 1, CAL.y + 1).forEach(e => calDays(e).forEach(d => (byDay[d] = byDay[d] || []).push(e)));
+  Object.values(byDay).forEach(l => l.sort((a, b) => CAT_ORDER[calCat(a)] - CAT_ORDER[calCat(b)] || String(a.date).localeCompare(String(b.date))));
+  CAL.byDay = byDay;
+  $('#calTitle').textContent = `${TH_MONTHS_LONG[CAL.m]} ${CAL.y + 543}`;
+  const tISO = todayISO(), weeks = Math.ceil((first.getDay() + new Date(CAL.y, CAL.m + 1, 0).getDate()) / 7);
+  let html = '';
+  for (let i = 0, d = new Date(start); i < weeks * 7; i++, d.setDate(d.getDate() + 1)) {
+    const iso = isoOf(d), evs = byDay[iso] || [], out = d.getMonth() !== CAL.m;
+    const cls = ['cal-cell', out && 'out', iso === tISO && 'today', iso === CAL.sel && 'sel'].filter(Boolean).join(' ');
+    const label = `${d.getDate()} ${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}${evs.length ? ` มี ${evs.length} รายการ` : ''}`;
+    html += `<button type="button" class="${cls}" data-cal-day="${iso}" aria-label="${esc(label)}"${iso === CAL.sel ? ' aria-pressed="true"' : ''}>
+      <span class="cal-num">${d.getDate()}</span>
+      ${evs.length ? `<span class="cal-chips">${evs.slice(0, 3).map(e => `<span class="cal-chip ${calCat(e)}">${esc(e.title)}</span>`).join('')}${evs.length > 3 ? `<span class="cal-more">+${evs.length - 3} รายการ</span>` : ''}</span>
+      <span class="cal-dots">${evs.slice(0, 4).map(e => `<span class="cal-dot ${calCat(e)}"></span>`).join('')}</span>` : ''}
+    </button>`;
+  }
+  $('#calGrid').innerHTML = html;
+  $('#calLegend').innerHTML = Object.entries(CAL_CATS).map(([n, c]) => `<span><i class="cal-dot ${c}"></i>${esc(n)}</span>`).join('');
+  renderCalDay();
+}
+function renderCalDay() {
+  const box = $('#calDay'); if (!box) return;
+  if (!CAL.sel) { box.innerHTML = '<p class="empty">แตะวันที่ในปฏิทินเพื่อดูรายละเอียด</p>'; return; }
+  const d = parseDate(CAL.sel), evs = (CAL.byDay && CAL.byDay[CAL.sel]) || [];
+  box.innerHTML = `<h3>วัน${TH_DAYS[d.getDay()]}ที่ ${fmtLong(CAL.sel)}</h3>
+    ${evs.length ? evs.map(e => {
+      const idx = e.auto ? -1 : SITE.events.indexOf(e);
+      return `<div class="cal-ev"><i class="cal-dot ${calCat(e)}"></i>
+        <div><h4>${esc(e.title)}</h4>
+          <p>${e.end && e.end > e.date ? `<span>${icon('calendar', 14)}${calRange(e)}</span>` : ''}${e.time ? `<span>${icon('clock', 14)}${esc(e.time)}</span>` : ''}${e.place ? `<span>${icon('pin', 14)}${esc(e.place)}</span>` : ''}<span>${esc(e.cat || 'กิจกรรม')}${e.auto ? ' · ตามปฏิทินราชการ' : ''}</span></p>
+          ${e.desc ? `<p class="event-desc">${esc(e.desc)}</p>` : ''}${idx >= 0 ? editChip('events', idx) : ''}</div>
+        ${e.auto || parseDate(e.end || e.date) < today() ? '' : `<a class="event-cal" href="${gcalUrl(e)}" target="_blank" rel="noopener">${icon('calendar', 15)}เพิ่มลงปฏิทิน</a>`}
+      </div>`;
+    }).join('') : '<p class="empty">ไม่มีกิจกรรมในวันนี้</p>'}
+    ${EDITING ? `<button type="button" class="btn btn-sm cal-add" data-cms-add="events" data-cms-date="${CAL.sel}">${icon('plus', 16)} เพิ่มกิจกรรมวันนี้</button>` : ''}`;
+}
+function calGo(step) {
+  if (step === 0) { const t = today(); CAL.y = t.getFullYear(); CAL.m = t.getMonth(); CAL.sel = todayISO(); }
+  else {
+    const d = new Date(CAL.y, CAL.m + step, 1); CAL.y = d.getFullYear(); CAL.m = d.getMonth();
+    const tISO = todayISO();
+    CAL.sel = tISO.startsWith(isoOf(d).slice(0, 8)) ? tISO : '';
+  }
+  renderCalendar();
+  if (!CAL.sel) {   // เลือกวันแรกของเดือนที่มีกิจกรรมให้อัตโนมัติ
+    const firstDay = Object.keys(CAL.byDay).filter(k => k.startsWith(isoOf(new Date(CAL.y, CAL.m, 1)).slice(0, 8))).sort()[0];
+    if (firstDay) { CAL.sel = firstDay; renderCalendar(); }
+  }
+}
+function calSelect(iso) {
+  const d = parseDate(iso);
+  if (d.getFullYear() !== CAL.y || d.getMonth() !== CAL.m) { CAL.y = d.getFullYear(); CAL.m = d.getMonth(); }
+  CAL.sel = iso; renderCalendar();
+}
 function renderEventList(when) {
-  const { up, past } = splitEvents();
-  const list = when === 'past' ? past : up;
-  $('#eventList').innerHTML = list.length ? list.map(e => eventRow(e, when === 'past')).join('') : `<p class="empty">${when === 'past' ? 'ยังไม่มีกิจกรรมที่ผ่านมา' : 'ยังไม่มีกิจกรรมที่กำลังจะมาถึง'}</p>`;
-  $$('.tab[data-when]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.when === when)));
+  VIEW.evWhen = when;
+  const t = today(), all = calEvents(t.getFullYear() - 1, t.getFullYear() + 1);
+  const isPast = e => parseDate(e.end && e.end > e.date ? e.end : e.date) < t;
+  const list = all.filter(e => when === 'past' ? isPast(e) : !isPast(e))
+    .sort((a, b) => when === 'past' ? String(b.date).localeCompare(String(a.date)) : String(a.date).localeCompare(String(b.date)));
+  const shown = when === 'past' ? list.filter(e => !e.auto) : list.filter(e => !e.auto || parseDate(e.date) - t < 1000 * 60 * 60 * 24 * 120);
+  $('#eventList').innerHTML = shown.length ? shown.map(e => {
+    const idx = e.auto ? -1 : SITE.events.indexOf(e);
+    return `<li>${idx >= 0 ? editChip('events', idx) : ''}<button type="button" class="cal-item${when === 'past' ? ' past' : ''}" data-cal-go="${esc(e.date)}">
+      <span class="cal-mark ${calCat(e)}"></span>
+      <span><h3>${esc(e.title)}</h3><p>${icon('calendar', 14)}${calRange(e)}${e.time && e.time !== 'ทั้งวัน' ? ` · ${esc(e.time)}` : ''}</p><p>${icon('tag', 14)}${esc(e.cat || 'กิจกรรม')}</p></span>
+    </button></li>`;
+  }).join('') : `<li class="empty">${when === 'past' ? 'ยังไม่มีกิจกรรมที่ผ่านมา' : 'ยังไม่มีกำหนดการที่กำลังจะมาถึง'}</li>`;
+  $$('.tab[data-when]').forEach(t2 => t2.setAttribute('aria-selected', String(t2.dataset.when === when)));
+  if ($('#calGrid')) renderCalendar();
 }
 function renderArticle(id) {
   const n = SITE.news.find(x => x.id === decodeURIComponent(id || ''));
@@ -3206,6 +3406,12 @@ function bind() {
     if (filt && filt.dataset.libType != null) { VIEW.libType = filt.dataset.libType; renderLibrary(); }
     const tab = e.target.closest('.tab');
     if (tab && tab.dataset.when) renderEventList(tab.dataset.when);
+    const calBtn = e.target.closest('[data-cal]');
+    if (calBtn) calGo(+calBtn.dataset.cal);
+    const calDay = e.target.closest('[data-cal-day]');
+    if (calDay) { CAL.sel = calDay.dataset.calDay; const d = parseDate(CAL.sel); if (d.getMonth() !== CAL.m) { CAL.y = d.getFullYear(); CAL.m = d.getMonth(); } renderCalendar(); }
+    const calGoBtn = e.target.closest('[data-cal-go]');
+    if (calGoBtn) { calSelect(calGoBtn.dataset.calGo); const c = $('.cal-card'); if (c && window.innerWidth <= 1080) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     if (tab && tab.dataset.oppWhen) { VIEW.oppWhen = tab.dataset.oppWhen; renderOpportunities(); }
     if (e.target.closest('#shareBtn')) share();
     if (e.target.closest('#viewReload')) { const f = $('#viewFrame iframe'); if (f) { f.dataset.src = ''; renderViewer(currentRoute().param); } }   // สร้าง iframe ใหม่ ไม่ให้เพิ่มประวัติของปุ่มย้อนกลับ
@@ -3520,6 +3726,7 @@ const SECTIONS = {
       ...(SITE.social || []).map((s, i) => ({ k: `social.${i}.url`, label: s.name, type: 'url' })),
       { k: 'links.constitution', label: 'ลิงก์ธรรมนูญสภานักเรียน', type: 'url' },
       { k: 'links.school', label: 'เว็บไซต์โรงเรียน', type: 'url', hint: 'แสดงในเมนู "เกี่ยวกับเรา" ท้ายเว็บ และหน้าติดต่อเรา' },
+      { k: 'calHolidays', label: 'วันหยุดราชการในปฏิทินกิจกรรม', type: 'select', options: ['แสดง', 'ไม่แสดง'], hint: 'ใส่วันหยุดที่วันที่ตายตัวและวันหยุดชดเชยให้อัตโนมัติ · วันหยุดทางพุทธศาสนา (มาฆบูชา วิสาขบูชา ฯลฯ) ให้เพิ่มเองเป็นกิจกรรมประเภท "วันหยุด / วันสำคัญ"' },
       { k: 'credit', label: 'ข้อความขอบคุณท้ายเว็บ', type: 'text' }
     ] },
   news: { title: 'ข่าว', icon: 'megaphone', desc: 'เพิ่ม แก้ไข ลบข่าว พร้อมรูปภาพ', list: 'news', addLabel: 'เพิ่มข่าว',
@@ -3540,12 +3747,13 @@ const SECTIONS = {
       { k: 'link.href', label: 'ปุ่มท้ายข่าว: ลิงก์', type: 'url' }
     ] },
   events: { title: 'ปฏิทินกิจกรรม', icon: 'calendar', desc: 'กิจกรรมที่จะแสดงในปฏิทินและหน้าแรก', list: 'events', addLabel: 'เพิ่มกิจกรรม',
-    label: e => e.title, sub: e => fmtShort(e.date) + (e.end ? ' – ' + fmtShort(e.end) : ''),
+    label: e => e.title, sub: e => fmtShort(e.date) + (e.end ? ' – ' + fmtShort(e.end) : '') + ' · ' + (e.cat || 'กิจกรรม'),
     sort: (a, b) => String(b.date).localeCompare(String(a.date)),
-    blank: () => ({ date: todayISO(), end: '', title: '', time: '', place: '', desc: '' }),
+    blank: () => ({ date: todayISO(), end: '', title: '', cat: 'กิจกรรม', time: '', place: '', desc: '' }),
     after: e => { if (e.end && e.end <= e.date) e.end = ''; },
     fields: [
       { k: 'title', label: 'ชื่อกิจกรรม', type: 'text', required: true },
+      { k: 'cat', label: 'ประเภท (สีในปฏิทิน)', type: 'select', options: ['กิจกรรม', 'วิชาการ / สอบ', 'วันหยุด / วันสำคัญ'], hint: 'เขียว = กิจกรรม · ส้ม = วิชาการ/สอบ · แดง = วันหยุด/วันสำคัญ' },
       { k: 'date', label: 'วันที่เริ่ม', type: 'date', required: true },
       { k: 'end', label: 'วันที่สิ้นสุด (ถ้ามีหลายวัน)', type: 'date' },
       { k: 'time', label: 'เวลา', type: 'text', hint: 'เช่น 08:30–15:30 น. หรือ ทั้งวัน' },
@@ -3946,7 +4154,7 @@ document.addEventListener('click', e => {
     return;
   }
   const add = e.target.closest('[data-cms-add]');
-  if (add) { e.preventDefault(); openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' }); return; }
+  if (add) { e.preventDefault(); NEW_PRESET = add.dataset.cmsDate ? { date: add.dataset.cmsDate } : null; openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' }); return; }
   const del = e.target.closest('[data-edit-del]');
   if (del) {
     e.preventDefault(); e.stopPropagation();
@@ -3992,6 +4200,7 @@ document.addEventListener('click', e => {
 }, true);
 
 /* ---------- แผงจัดการ ---------- */
+let NEW_PRESET = null;   // ค่าเริ่มต้นของรายการใหม่ (เช่น วันที่ที่เลือกในปฏิทิน)
 function openDrawer(view) {
   if (!USER) return;
   $('#drawer').hidden = false; document.body.style.overflow = 'hidden';
@@ -4149,7 +4358,8 @@ function subItemHTML(it, f) {
 function showForm(k, idx, focus) {
   const s = SECTIONS[k];
   const isNew = idx === 'new';
-  const item = s.single ? SITE : (isNew ? s.blank() : (SITE[s.list] || [])[idx]);
+  const item = s.single ? SITE : (isNew ? Object.assign(s.blank(), NEW_PRESET || {}) : (SITE[s.list] || [])[idx]);
+  NEW_PRESET = null;
   if (!item) return back();
   form = { k, idx, uploaded: new Set(), busy: 0, listDefs: {}, dirty: false };
   $('#drawerTitle').textContent = s.single ? s.title : (isNew ? s.addLabel : `แก้ไข${s.title}`);
