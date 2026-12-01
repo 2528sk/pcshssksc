@@ -24,7 +24,11 @@
 const REPO = '2528sk/pcshssksc-inbox';                 // repo ส่วนตัวที่ใช้เก็บสรุป (เจ้าของ/ชื่อ repo)
 const BRANCH = 'main';
 const ALLOWED_ORIGINS = ['https://2528sk.github.io'];  // เว็บที่อนุญาตให้ส่งไฟล์เข้ามา
+// เว็บเดียวกันที่ขึ้นบน Vercel: pcshssksc.vercel.app และลิงก์พรีวิว pcshssksc-xxxx.vercel.app
+const ALLOWED_ORIGIN_PATTERNS = [/^https:\/\/pcshssksc(-[a-z0-9-]+)?\.vercel\.app$/];
+// ถ้าต่อโดเมนของตัวเองภายหลัง (เช่น https://sc.example.com) ให้เพิ่มลงใน ALLOWED_ORIGINS ด้านบน
 // ▲▲▲ ------------------------ ▲▲▲
+const isAllowedOrigin = o => ALLOWED_ORIGINS.includes(o) || ALLOWED_ORIGIN_PATTERNS.some(re => re.test(o));
 
 const MAX_FILES = 10;
 const MAX_BYTES = 10 * 1024 * 1024;   // ขนาดไฟล์รวมต่อการส่งหนึ่งครั้ง (10 MB)
@@ -32,13 +36,13 @@ const TYPES = ['สรุปเนื้อหา', 'แนวข้อสอบ
 const EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic' };
 const FB_CATS = ['ไอเดีย', 'แจ้งปัญหา', 'ชื่นชม', 'อื่น ๆ'];
 const FB_MAX_FILES = 3;
-const VERSION = 3;
+const VERSION = 4;
 const te = new TextEncoder();
 
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
-    const allowed = ALLOWED_ORIGINS.includes(origin);
+    const allowed = isAllowedOrigin(origin);
     const cors = allowed ? {
       'Access-Control-Allow-Origin': origin, 'Vary': 'Origin',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400'
