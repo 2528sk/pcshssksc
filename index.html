@@ -256,6 +256,9 @@ button{font:inherit;color:inherit}
 .kicker{font-family:var(--sans);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dk);margin-bottom:6px}
 .section-head h2,.h2{font-size:clamp(32px,4vw,48px);color:var(--navy)}
 .sub{color:var(--muted);font-size:18px;margin-top:8px;max-width:720px}
+.leaders-head{justify-content:center;text-align:center;margin-bottom:34px}
+.leaders-head h2{text-wrap:balance}
+.leaders-head h2::after{content:"";display:block;width:64px;height:4px;margin:16px auto 0;background:var(--orange)}
 
 /* ---------- news cards ---------- */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -1443,6 +1446,9 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   </header>
   <section class="section">
     <div class="container">
+      <div class="section-head leaders-head">
+        <div><p class="kicker" data-edit="leaders.kicker">PCSHSSK Student Committee</p><h2 id="leadersTitle">คณะกรรมการนักเรียน ประจำปีการศึกษา 2569</h2></div>
+      </div>
       <div class="featured-leaders" id="featuredLeaders"></div>
       <div class="people" id="people"></div>
       <div class="leader-msg" id="leaderMsg"></div>
@@ -2574,6 +2580,7 @@ function renderStatic() {
 
   // leaders
   $('#leadersSub').textContent = `คณะกรรมการสภานักเรียน ปีการศึกษา ${SITE.academicYear} ผู้ทำหน้าที่เป็นตัวแทนและกระบอกเสียงของนักเรียนทุกคน`;
+  $('#leadersTitle').textContent = `คณะกรรมการนักเรียน ประจำปีการศึกษา ${SITE.academicYear}`;   // ปีเปลี่ยนตาม "ปีการศึกษาปัจจุบัน" ในหน้าแก้ไข
   $('#featuredLeaders').innerHTML = LG.big.map((i, k) => person(SITE.leaders[i], true, i, k, LG.big.length)).join('');
   $('#people').innerHTML = LG.small.map((i, k) => person(SITE.leaders[i], false, i, k, LG.small.length)).join('')
     + (EDITING ? `<button type="button" class="person add-person" data-cms-add="leaders">${icon('plus', 28)}เพิ่มสมาชิกสภา</button>` : '');
