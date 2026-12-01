@@ -103,6 +103,7 @@ Cloudflare → Workers & Pages → `pcshssk-inbox` → **Edit code** → ลบ�
 | `uploads/summaries/` | ไฟล์สรุปที่เปิด “แสดงบนเว็บ” แล้ว (จัดการอัตโนมัติ) |
 | `cloudflare/worker.js` | โค้ดตัวกลางของระบบรับสรุป สำหรับวางใน Cloudflare Workers (ไม่ได้ทำงานบน GitHub) |
 | `.nojekyll` | ให้ GitHub Pages อัปเดตเร็วขึ้น |
+| `robots.txt`, `sitemap.xml`, `favicon.ico`, `icons/` | ให้ Google ค้นเจอเว็บ: แผนผังเว็บ ไอคอน และภาพเวลาแชร์ลิงก์ (ถ้าเปลี่ยนโลโก้ ต้องสร้างไอคอนใหม่) |
 | `vercel.json`, `.vercelignore` | ตั้งค่าสำหรับ Vercel (เก็บแคชฟอนต์ และไม่เอาโค้ด Cloudflare ขึ้นเว็บ) |
 
 ## ปัญหาที่พบบ่อย

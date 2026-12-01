@@ -3,9 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>สภานักเรียน จภ.สระแก้ว | PCSHSSK Student Council</title>
-<meta name="description" content="เว็บไซต์สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — ข่าวสาร กิจกรรม ฝ่ายงาน แหล่งข้อมูล และบริการออนไลน์สำหรับนักเรียน">
+<title>PCSHSSK Student Council | สภานักเรียน จภ.สระแก้ว</title>
+<meta name="description" content="เว็บไซต์ทางการของสภานักเรียน (PCSHSSK Student Council) โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — ข่าวสาร กิจกรรม ฝ่ายงาน แหล่งข้อมูล และบริการออนไลน์สำหรับนักเรียน">
 <meta name="theme-color" content="#1d3461">
+<!-- ให้ Google รู้จักเว็บ: ลิงก์หลัก ไอคอน ภาพเวลาแชร์ลิงก์ และข้อมูลองค์กร (แก้ลิงก์หลักที่นี่ถ้าย้ายโดเมน) -->
+<link rel="canonical" href="https://pcshssksc.vercel.app/">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PCSHSSK Student Council">
+<meta property="og:title" content="PCSHSSK Student Council | สภานักเรียน จภ.สระแก้ว">
+<meta property="og:description" content="เว็บไซต์ทางการของสภานักเรียน (PCSHSSK Student Council) โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — ข่าวสาร กิจกรรม ฝ่ายงาน แหล่งข้อมูล และบริการออนไลน์สำหรับนักเรียน">
+<meta property="og:url" content="https://pcshssksc.vercel.app/">
+<meta property="og:image" content="https://pcshssksc.vercel.app/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://pcshssksc.vercel.app/#website",
+   "url": "https://pcshssksc.vercel.app/",
+   "name": "PCSHSSK Student Council",
+   "alternateName": [
+    "สภานักเรียน จภ.สระแก้ว",
+    "สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
+    "คณะกรรมการนักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
+    "PCSHSSK SC",
+    "Princess Chulabhorn Science High School Sakaeo Student Council"
+   ],
+   "inLanguage": "th",
+   "publisher": {
+    "@id": "https://pcshssksc.vercel.app/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://pcshssksc.vercel.app/#org",
+   "name": "PCSHSSK Student Council",
+   "alternateName": [
+    "สภานักเรียน จภ.สระแก้ว",
+    "สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
+    "คณะกรรมการนักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
+    "PCSHSSK SC",
+    "Princess Chulabhorn Science High School Sakaeo Student Council"
+   ],
+   "url": "https://pcshssksc.vercel.app/",
+   "logo": "https://pcshssksc.vercel.app/icons/icon-512.png",
+   "email": "students.council.pcshssk@gmail.com",
+   "sameAs": [
+    "https://www.instagram.com/studentcouncil.pcshssk/",
+    "https://www.tiktok.com/@pcshssk_students_council",
+    "https://www.facebook.com/share/1KsztXwBnd/"
+   ],
+   "parentOrganization": {
+    "@type": "HighSchool",
+    "name": "โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
+    "alternateName": "Princess Chulabhorn Science High School Sakaeo",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "486 หมู่ 4 ตำบลวัฒนานคร",
+     "addressLocality": "อำเภอวัฒนานคร",
+     "addressRegion": "สระแก้ว",
+     "postalCode": "27160",
+     "addressCountry": "TH"
+    }
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" href="fonts/THSarabunPSK.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/THSarabunPSK-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <!--
@@ -2328,6 +2400,7 @@ function brandParts() {
   return m ? [m[1], m[2]] : [t];
 }
 const brandText = () => brandParts().join(' ');
+const homeTitle = () => `PCSHSSK Student Council | ${SITE.shortName || brandText()}`;   // ชื่อที่ขึ้นใน Google
 /* ย่อตัวอักษรให้พอดีหนึ่งบรรทัด (ใช้กับ .fit-line) */
 /* วัดความกว้างจริงของตัวอักษร (ละเอียดถึงเศษพิกเซล ไม่ขึ้นกับ … ของ Safari) */
 function textWidth(el) {
@@ -2964,7 +3037,7 @@ function route() {
   setActive(GROUP[page]);
   closeDropdowns(); setMobileNav(false);
   title = title || $(`.page[data-page="${page}"]`).dataset.title;
-  document.title = page === 'home' ? `${brandText()} | PCSHSSK Student Council` : `${title} | ${brandText()}`;
+  document.title = page === 'home' ? homeTitle() : `${title} | ${brandText()}`;
   const target = page === 'resources' && param ? document.getElementById('res-' + param) : null;
   if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   else window.scrollTo(0, 0);
@@ -2979,7 +3052,7 @@ function refresh() {
   if (page === 'view' && !renderViewer(param)) { location.hash = '#/apps'; return; }
   setActive(GROUP[page]);
   const head = document.title.split(' | ')[0];
-  document.title = page === 'home' ? `${brandText()} | PCSHSSK Student Council` : `${head} | ${brandText()}`;
+  document.title = page === 'home' ? homeTitle() : `${head} | ${brandText()}`;
   fitNav();
 }
 
