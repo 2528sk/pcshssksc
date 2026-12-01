@@ -103,7 +103,8 @@
     }
   ],
   "links": {
-    "constitution": ""
+    "constitution": "",
+    "school": "https://www.pcshssk.ac.th"
   },
   "credit": "ขอขอบคุณฝ่ายประชาสัมพันธ์ ที่ดูแลเว็บไซต์นี้",
   "leaders": [
@@ -414,5 +415,5 @@
       "url": "#"
     }
   ],
-  "_updated": 1796091682496
+  "_updated": 1796111764110
 }

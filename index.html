@@ -64,6 +64,7 @@
    "parentOrganization": {
     "@type": "HighSchool",
     "name": "โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว",
+    "url": "https://www.pcshssk.ac.th/",
     "alternateName": "Princess Chulabhorn Science High School Sakaeo",
     "address": {
      "@type": "PostalAddress",
@@ -486,6 +487,7 @@ button{font:inherit;color:inherit}
 .info .ii{display:grid;place-items:center;width:48px;height:48px;background:var(--navy);color:#fff}
 .info h3{font-size:18px;color:var(--navy)}
 .info p,.info a{font-family:var(--sans);font-size:15.5px;color:var(--muted);line-height:1.65;word-break:break-word}
+.info a .ic{display:inline-block;vertical-align:-2px;margin-left:2px}
 .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .social{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;text-decoration:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .15s,color .15s}
 .info .social{color:var(--navy)}
@@ -1910,7 +1912,7 @@ const SITE = {
     { name: 'LINE OpenChat', icon: 'line',  url: '#' }
   ],
 
-  links: { constitution: '#' },
+  links: { constitution: '#', school: 'https://www.pcshssk.ac.th' },
 
   credit: 'ขอขอบคุณฝ่ายสารสนเทศและเทคโนโลยี สภานักเรียน ที่ดูแลเว็บไซต์นี้',
 
@@ -2057,6 +2059,7 @@ const ICONS = {
   clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>',
   mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
   form:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
@@ -2181,7 +2184,8 @@ function navItems() {
       { label: 'พันธกิจและเป้าหมาย', href: '#/about' },
       { label: 'ทำความรู้จักคณะกรรมการ', href: '#/leaders' },
       { label: 'ฝ่ายงาน', href: '#/committees' },
-      { label: 'ธรรมนูญสภานักเรียน', href: (SITE.links || {}).constitution, ext: true }
+      { label: 'ธรรมนูญสภานักเรียน', href: (SITE.links || {}).constitution, ext: true },
+      ...(hasLink((SITE.links || {}).school) ? [{ label: 'เว็บไซต์โรงเรียน', href: SITE.links.school, ext: true }] : [])
     ]},
     { label: 'ข่าวและกิจกรรม', group: 'news', items: [
       { label: 'ข่าวสภานักเรียน', href: '#/news' },
@@ -2521,14 +2525,17 @@ function renderStatic() {
   const addr = String(c.address || '').trim();
   const fullAddr = addr && !addr.includes('โรงเรียน') ? `${SITE.school || ''} ${addr}`.trim() : addr;
   const mapUrl = fullAddr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullAddr) : '';
+  const school = cleanUrl((SITE.links || {}).school);
+  const schoolHost = hasLink(school) ? school.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
   const socials = (SITE.social || []).map(s => `<a class="social" ${linkAttrs(s.url)} aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon, 20)}</a>`).join('');
   $('#contactInfo').innerHTML = `
     <div class="info"><div class="ii">${icon('mail', 22)}</div><div><h3>อีเมล</h3><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></div>
     <div class="info"><div class="ii">${icon('pin', 22)}</div><div><h3>${esc(c.room)}</h3><p>${esc(fullAddr)}</p>${mapUrl ? `<a href="${esc(mapUrl)}" target="_blank" rel="noopener">ดูแผนที่ ${icon('external', 14)}</a>` : ''}</div></div>
+    ${schoolHost ? `<div class="info"><div class="ii">${icon('globe', 22)}</div><div><h3>เว็บไซต์โรงเรียน</h3><a ${linkAttrs(school)}>${esc(schoolHost)} ${icon('external', 14)}</a></div></div>` : ''}
     <div class="info"><div class="ii">${icon('clock', 22)}</div><div><h3>เวลาที่พบเราได้</h3><p>${esc(c.hours)}</p></div></div>
     <div class="info"><div class="ii">${icon('users', 22)}</div><div><h3>ติดตามเรา</h3><div class="socials">${socials}</div></div></div>`;
   $('#footSocials').innerHTML = socials;
-  $('#footContact').innerHTML = `<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p><p style="margin-top:8px">${esc(c.room)}<br>${esc(c.hours)}</p>${addr ? `<p class="foot-addr">${icon('pin', 16)}<a href="${esc(mapUrl)}" target="_blank" rel="noopener" title="เปิดใน Google Maps">${esc(addr)}</a></p>` : ''}`;
+  $('#footContact').innerHTML = `<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p><p style="margin-top:8px">${esc(c.room)}<br>${esc(c.hours)}</p>${addr ? `<p class="foot-addr">${icon('pin', 16)}<a href="${esc(mapUrl)}" target="_blank" rel="noopener" title="เปิดใน Google Maps">${esc(addr)}</a></p>` : ''}${schoolHost ? `<p class="foot-addr">${icon('globe', 16)}<a ${linkAttrs(school)} title="เว็บไซต์โรงเรียน">${esc(schoolHost)}</a></p>` : ''}`;
   $('#footCredit').textContent = SITE.credit || '';
   $('#footCopy').textContent = `© ${new Date().getFullYear() + 543} สภานักเรียน ${SITE.school} · สงวนลิขสิทธิ์`;
   ['#constitutionBtn', '#footConstitution'].forEach(sel => {
@@ -3434,6 +3441,7 @@ const SECTIONS = {
       { h: 'โซเชียลมีเดียและลิงก์' },
       ...(SITE.social || []).map((s, i) => ({ k: `social.${i}.url`, label: s.name, type: 'url' })),
       { k: 'links.constitution', label: 'ลิงก์ธรรมนูญสภานักเรียน', type: 'url' },
+      { k: 'links.school', label: 'เว็บไซต์โรงเรียน', type: 'url', hint: 'แสดงในเมนู "เกี่ยวกับเรา" ท้ายเว็บ และหน้าติดต่อเรา' },
       { k: 'credit', label: 'ข้อความขอบคุณท้ายเว็บ', type: 'text' }
     ] },
   news: { title: 'ข่าว', icon: 'megaphone', desc: 'เพิ่ม แก้ไข ลบข่าว พร้อมรูปภาพ', list: 'news', addLabel: 'เพิ่มข่าว',
