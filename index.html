@@ -6,9 +6,8 @@
 <title>สภานักเรียน จภ.สระแก้ว | PCSHSSK Student Council</title>
 <meta name="description" content="เว็บไซต์สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — ข่าวสาร กิจกรรม ฝ่ายงาน แหล่งข้อมูล และบริการออนไลน์สำหรับนักเรียน">
 <meta name="theme-color" content="#1d3461">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/THSarabunPSK.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/THSarabunPSK-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <!--
   ============================================================
   วิธีแก้ไขเว็บไซต์ (ฉบับย่อ)
@@ -25,14 +24,20 @@
   ============================================================
 -->
 <style>
+/* ฟอนต์ TH Sarabun PSK (ฟอนต์แห่งชาติ ของกรมทรัพย์สินทางปัญญาและ SIPA ใช้และแจกจ่ายได้ฟรี) ไฟล์อยู่ในโฟลเดอร์ fonts/
+   ตัวอักษรของฟอนต์นี้เล็กกว่าฟอนต์ทั่วไปมาก จึงขยาย 135% ให้ขนาดที่ตั้งไว้ในเว็บอ่านง่ายเท่าเดิม */
+@font-face{font-family:"TH Sarabun PSK";src:url(fonts/THSarabunPSK.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap;size-adjust:135%}
+@font-face{font-family:"TH Sarabun PSK";src:url(fonts/THSarabunPSK-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap;size-adjust:135%}
+@font-face{font-family:"TH Sarabun PSK";src:url(fonts/THSarabunPSK-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap;size-adjust:135%}
+@font-face{font-family:"TH Sarabun PSK";src:url(fonts/THSarabunPSK-BoldItalic.ttf) format("truetype");font-weight:700;font-style:italic;font-display:swap;size-adjust:135%}
 :root{
   --navy:#1d3461; --navy-dk:#14264a; --navy-lt:#2f4f86; --blue:#5f7fb3;
   --orange:#e57a2e; --orange-dk:#b5561a; --orange-lt:#f3a96b;
   --peach:#f6dcc2; --peach-lt:#fbeee0;
   --cream:#f3eee6; --cream-dk:#ebe3d6; --paper:#fbf8f3;
   --ink:#1b2a44; --muted:#5a6476; --line:#ddd3c4;
-  --serif:"Noto Serif","Noto Serif Thai",Georgia,"Times New Roman",serif;
-  --sans:"Noto Sans Thai","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"TH Sarabun PSK",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"TH Sarabun PSK",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1200px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -972,7 +977,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
         <span class="brand-logo" id="brandLogo"><svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="none" stroke="#fff" stroke-width="2"/>
           <circle cx="32" cy="32" r="25.5" fill="none" stroke="#f3a96b" stroke-width="1"/>
-          <text x="32" y="37.5" text-anchor="middle" font-family="Noto Serif, Georgia, serif" font-size="21" fill="#fff">SC</text>
+          <text x="32" y="37.5" text-anchor="middle" font-family="TH Sarabun PSK, sans-serif" font-size="21" fill="#fff">SC</text>
           <text x="32" y="48.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.4" letter-spacing=".8" fill="#f6dcc2">PCSHSSK</text>
         </svg></span>
         <span class="brand-name"><span id="brandTitle">สภานักเรียน จภ.สระแก้ว</span><small id="brandSub">PCSHSSK Student Council</small></span>
@@ -1070,7 +1075,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
       <rect x="690" y="178" width="220" height="10" fill="#1d3461"/>
       <rect x="716" y="198" width="168" height="96" fill="url(#pWinC)"/>
       <rect x="712" y="302" width="176" height="34" fill="#1d3461"/>
-      <text x="800" y="325" text-anchor="middle" fill="#f6dcc2" font-family="Noto Serif, Georgia, serif" font-size="17" letter-spacing="6">PCSHSSK</text>
+      <text x="800" y="325" text-anchor="middle" fill="#f6dcc2" font-family="TH Sarabun PSK, sans-serif" font-size="17" letter-spacing="6">PCSHSSK</text>
       <rect x="724" y="348" width="152" height="104" fill="#14264a"/>
       <rect x="766" y="372" width="32" height="80" fill="#2f4f86"/><rect x="802" y="372" width="32" height="80" fill="#2f4f86"/>
       <rect x="766" y="372" width="68" height="14" fill="#5f7fb3"/>
@@ -1142,7 +1147,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
           <rect x="180" y="18" width="3" height="52" fill="#1d3461"/><rect x="183" y="20" width="30" height="18" fill="#e57a2e"/>
           <rect x="417" y="18" width="3" height="52" fill="#1d3461"/><rect x="420" y="20" width="30" height="18" fill="#2f4f86"/>
           <rect x="40" y="436" width="520" height="58" fill="#1d3461"/>
-          <text x="300" y="474" text-anchor="middle" fill="#f6dcc2" font-family="Noto Serif, Georgia, serif" font-size="25" letter-spacing="13">PCSHSSK</text>
+          <text x="300" y="474" text-anchor="middle" fill="#f6dcc2" font-family="TH Sarabun PSK, sans-serif" font-size="25" letter-spacing="13">PCSHSSK</text>
           <rect x="40" y="494" width="520" height="156" fill="#14264a"/>
           <g fill="#2f4f86">
             <rect x="96" y="514" width="48" height="136"/><rect x="186" y="514" width="48" height="136"/>
