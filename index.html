@@ -491,6 +491,9 @@ button{font:inherit;color:inherit}
 .people>*,.featured-leaders>*,.person.big .p-info{min-width:0}
 .person.big .role{font-size:16px;padding:0}
 .people{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.advisors{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,230px));justify-content:center;gap:24px}
+.advisors>*{min-width:0}
+.advisors .empty{grid-column:1/-1;text-align:center}
 .leader-msg{margin-top:36px;background:var(--navy);color:#fff;padding:40px 44px;position:relative}
 .leader-msg p{font-size:clamp(19px,2vw,23px);line-height:1.85}
 .leader-msg .by{margin-top:18px;font-size:16px;color:var(--peach)}
@@ -1459,6 +1462,27 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 </section>
 
 <!-- =========================================================
+     เกี่ยวกับเรา — คณะครูที่ปรึกษา
+     ========================================================= -->
+<section class="page" data-page="advisors" data-title="คณะครูที่ปรึกษา" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/about">เกี่ยวกับเรา</a><span>/</span><span>คณะครูที่ปรึกษา</span></nav>
+      <h1>คณะครูที่ปรึกษา</h1>
+      <p data-edit="advisors.intro">คณะครูที่ปรึกษาสภานักเรียน ผู้ให้คำแนะนำ ดูแล และสนับสนุนการทำงานของสภานักเรียนตลอดปีการศึกษา</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="section-head leaders-head">
+        <div><p class="kicker" data-edit="advisors.kicker">Student Council Advisors</p><h2 id="advisorsTitle">คณะครูที่ปรึกษาสภานักเรียน</h2></div>
+      </div>
+      <div class="advisors" id="advisorList"></div>
+    </div>
+  </section>
+</section>
+
+<!-- =========================================================
      ข่าวสภานักเรียน
      ========================================================= -->
 <section class="page" data-page="news" data-title="ข่าวสภานักเรียน" hidden>
@@ -1899,7 +1923,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
         <div class="socials" id="footSocials"></div>
       </div>
       <div><h4>เกี่ยวกับเรา</h4><ul class="foot-links">
-        <li><a href="#/about">พันธกิจและเป้าหมาย</a></li><li><a href="#/leaders">คณะกรรมการ</a></li><li><a href="#/committees">ฝ่ายงาน</a></li><li><a href="#" id="footConstitution">ธรรมนูญสภานักเรียน</a></li>
+        <li><a href="#/about">พันธกิจและเป้าหมาย</a></li><li><a href="#/leaders">คณะกรรมการ</a></li><li><a href="#/advisors">คณะครูที่ปรึกษา</a></li><li><a href="#/committees">ฝ่ายงาน</a></li><li><a href="#" id="footConstitution">ธรรมนูญสภานักเรียน</a></li>
       </ul></div>
       <div><h4>สำหรับนักเรียน</h4><ul class="foot-links">
         <li><a href="#/news">ข่าวสภานักเรียน</a></li><li><a href="#/events">ปฏิทินกิจกรรม</a></li><li><a href="#/gallery">ภาพกิจกรรม</a></li><li><a href="#/opportunities">ศูนย์รวมโอกาส</a></li><li><a href="#/library">คลังความรู้</a></li><li><a href="#/resources">แหล่งข้อมูล</a></li><li><a href="#/apps">บริการออนไลน์</a></li>
@@ -2028,6 +2052,8 @@ const SITE = {
     { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายจิตอาสาฯ', grade: 'ชั้น ม.__', photo: '' },
     { name: 'ชื่อ–นามสกุล', role: 'ผู้ช่วยเลขานุการ', grade: 'ชั้น ม.__', photo: '' }
   ],
+  /* คณะครูที่ปรึกษา (แก้ได้ที่แผงจัดการ → คณะครูที่ปรึกษา) */
+  advisors: [],
   leaderQuote: 'เรารู้สึกเป็นเกียรติและภาคภูมิใจที่ได้เป็นตัวแทนของนักเรียนทุกคน ในโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว',
   leaderMessage: 'ตลอดปีการศึกษานี้ เราตั้งใจจะเป็นสภานักเรียนที่ “ฟังมากกว่าพูด” ทุกข้อเสนอแนะที่ส่งมาจะถูกนำเข้าที่ประชุม และเราจะรายงานความคืบหน้ากลับมาให้ทุกคนรู้ เพราะโรงเรียนนี้เป็นของพวกเราทุกคน',
 
@@ -2288,6 +2314,7 @@ function navItems() {
     { label: 'เกี่ยวกับเรา', group: 'about', items: [
       { label: 'พันธกิจและเป้าหมาย', href: '#/about' },
       { label: 'ทำความรู้จักคณะกรรมการ', href: '#/leaders' },
+      { label: 'คณะครูที่ปรึกษา', href: '#/advisors' },
       { label: 'ฝ่ายงาน', href: '#/committees' },
       { label: 'ธรรมนูญสภานักเรียน', href: (SITE.links || {}).constitution, ext: true },
       ...(hasLink((SITE.links || {}).school) ? [{ label: 'เว็บไซต์โรงเรียน', href: SITE.links.school, ext: true }] : [])
@@ -2480,6 +2507,10 @@ function person(p, big, idx, pos = 0, len = 1) {
     ? `<article class="person big">${ch}<div class="photo">${photo}</div><div class="p-info"><p class="role">${esc(p.role)}</p><h3><span class="fit-line" data-min="14">${esc(p.name)}</span></h3><p class="grade">${esc(p.grade)}</p></div></article>`
     : `<article class="person">${ch}<div class="photo">${photo}</div><h3><span class="fit-line" data-min="10">${esc(p.name)}</span></h3><p class="role">${esc(p.role)}</p><p class="grade">${esc(p.grade)}</p></article>`;
 }
+function advisorCard(p, idx, len) {
+  const photo = p.photo ? `<img ${imgAttrs(p.photo, p.name)}>` : silhouette(false);
+  return `<article class="person">${editTools('advisors', idx, len)}<div class="photo">${photo}</div><h3><span class="fit-line" data-min="10">${esc(p.name)}</span></h3><p class="role">${esc(p.role)}</p>${p.dept ? `<p class="grade">${esc(p.dept)}</p>` : ''}</article>`;
+}
 function galleryHTML(items, source, chips) {
   return items.map((it, i) => `<figure class="g-item">
       <button type="button" class="g-open" data-lightbox="${esc(source)}" data-index="${i}" aria-label="ดูภาพขนาดใหญ่${it.caption ? ': ' + esc(it.caption) : ''}"><img ${imgAttrs(it.image, it.caption || '')}></button>
@@ -2589,6 +2620,11 @@ function renderStatic() {
     + (EDITING ? `<button type="button" class="person add-person" data-cms-add="leaders">${icon('plus', 28)}เพิ่มสมาชิกสภา</button>` : '');
   $('#leaderMsg').innerHTML = SITE.leaderMessage ? `<span class="qmark" aria-hidden="true" style="font-size:90px;height:36px">“</span><p>${esc(SITE.leaderMessage)}</p>${pres ? `<p class="by">— ${esc(pres.name)}, ${esc(pres.role)}</p>` : ''}` : '';
   $('#leaderMsg').hidden = !SITE.leaderMessage;
+
+  // advisors
+  const ads = SITE.advisors || [];
+  $('#advisorList').innerHTML = (ads.length ? ads.map((p, i) => advisorCard(p, i, ads.length)).join('') : (EDITING ? '' : '<p class="empty">กำลังอัปเดตรายชื่อคณะครูที่ปรึกษา</p>'))
+    + (EDITING ? `<button type="button" class="person add-person" data-cms-add="advisors">${icon('plus', 28)}เพิ่มครูที่ปรึกษา</button>` : '');
 
   // news filters
   const cats = ['ทั้งหมด', ...new Set(SITE.news.map(n => n.category))];
@@ -3215,7 +3251,7 @@ function stepLightbox(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length
 function closeLightbox() { $('#lightbox').hidden = true; document.body.style.overflow = ''; if (LB.last) LB.last.focus({ preventScroll: true }); }
 
 /* ---------- router ---------- */
-const GROUP = { feedback: 'apps', view: 'apps', home: 'home', about: 'about', leaders: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
+const GROUP = { feedback: 'apps', view: 'apps', home: 'home', about: 'about', leaders: 'about', advisors: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
 /* ลิงก์ Google Docs / Sheets / Slides / Forms / Drive → ลิงก์สำหรับฝังในหน้าเว็บ */
 function embedUrl(u) {
   const s = String(u || '').trim();
@@ -3334,6 +3370,7 @@ function buildIndex() {
     ['กล่องข้อเสนอแนะ', 'ส่งไอเดีย แจ้งปัญหา ชื่นชม ไม่ระบุตัวตน ติดตามเรื่อง เสียงของนักเรียน', '#/feedback'],
     ['พันธกิจและเป้าหมาย', 'วิสัยทัศน์ พันธกิจ ค่านิยม บทบาทหน้าที่ ประชาธิปไตย', '#/about'],
     ['ทำความรู้จักคณะกรรมการ', 'ประธาน รองประธาน เลขานุการ เหรัญญิก', '#/leaders'],
+    ['คณะครูที่ปรึกษา', 'ครูที่ปรึกษาสภานักเรียน อาจารย์ที่ปรึกษา', '#/advisors'],
     ['ข่าวสภานักเรียน', 'ประกาศ ข่าว รายงานการประชุม', '#/news'],
     ['ปฏิทินกิจกรรม', 'กิจกรรม วันสำคัญ ตาราง', '#/events'],
     ['ภาพกิจกรรม', 'รูปภาพ แกลเลอรี บรรยากาศ', '#/gallery'],
@@ -3789,6 +3826,15 @@ const SECTIONS = {
       { k: 'team', label: 'ฝ่าย', type: 'select', get options() { return [TEAM_AUTO, ...(SITE.committees || []).map(c => c.name).filter(Boolean), TEAM_NONE]; }, hint: 'ชื่อจะไปขึ้นในการ์ดฝ่ายนั้นที่หน้าฝ่ายงาน · อัตโนมัติ = ดูจากคำว่า "ฝ่าย…" ในตำแหน่ง' },
       { k: 'size', label: 'ขนาดการ์ด', type: 'select', options: ['ปกติ', 'ใหญ่'], hint: 'ใหญ่ = แสดงแถวบนเป็นการ์ดใหญ่ เหมาะกับประธานและรองประธาน' }
     ] },
+  advisors: { title: 'คณะครูที่ปรึกษา', icon: 'users', desc: 'รายชื่อ ตำแหน่ง และรูปครูที่ปรึกษา', list: 'advisors', addLabel: 'เพิ่มครูที่ปรึกษา', sortable: true,
+    label: p => p.name, sub: p => [p.role, p.dept].filter(Boolean).join(' · '), thumb: p => p.photo || '',
+    blank: () => ({ name: '', role: 'ครูที่ปรึกษาสภานักเรียน', dept: '', photo: '' }),
+    fields: [
+      { k: 'photo', label: 'รูปถ่าย', type: 'image', max: 800, crop: 0.8, hint: 'แนะนำภาพแนวตั้งสัดส่วน 4:5' },
+      { k: 'name', label: 'ชื่อ–นามสกุล', type: 'text', required: true, hint: 'เช่น ครูสมชาย ใจดี' },
+      { k: 'role', label: 'ตำแหน่ง/หน้าที่', type: 'text', required: true, hint: 'เช่น หัวหน้าครูที่ปรึกษา, ครูที่ปรึกษาสภานักเรียน' },
+      { k: 'dept', label: 'กลุ่มสาระ/งานที่สังกัด', type: 'text', hint: 'เช่น กลุ่มสาระการเรียนรู้วิทยาศาสตร์ (เว้นว่างได้)' }
+    ] },
   committees: { title: 'ฝ่ายงาน', icon: 'clipboard', desc: 'ฝ่ายต่าง ๆ และหน้าที่', list: 'committees', addLabel: 'เพิ่มฝ่าย', sortable: true,
     label: c => c.name, sub: c => { const n = teamMembers((SITE.committees || []).indexOf(c)).length; return n ? `สมาชิก ${n} คน` : (c.lead && c.lead !== LEAD_PLACEHOLDER ? 'หัวหน้าฝ่าย: ' + c.lead : 'ยังไม่มีสมาชิก'); },
     blank: () => ({ name: '', icon: 'star', desc: '', tasks: [], lead: '' }),
@@ -3883,7 +3929,7 @@ const SECTIONS = {
       { k: 'points.rewards', label: 'รางวัล', type: 'lines', rows: 3, hint: 'หนึ่งบรรทัดต่อหนึ่งข้อ' }
     ] }
 };
-const MENU = ['settings', 'news', 'events', 'gallery', 'projects', 'opportunities', 'library', 'points', 'voices', 'leaders', 'committees', 'resources', 'apps'];
+const MENU = ['settings', 'news', 'events', 'gallery', 'projects', 'opportunities', 'library', 'points', 'voices', 'leaders', 'advisors', 'committees', 'resources', 'apps'];
 
 /* ---------- UI ---------- */
 const g0 = guessRepo();
