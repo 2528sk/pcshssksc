@@ -791,6 +791,8 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .cr-box i[data-h="w"]{left:0;top:50%;cursor:ew-resize}.cr-box i[data-h="e"]{left:100%;top:50%;cursor:ew-resize}
 .cr-box i[data-h="n"]::after,.cr-box i[data-h="s"]::after{left:5px;top:12px;width:20px;height:6px}
 .cr-box i[data-h="w"]::after,.cr-box i[data-h="e"]::after{left:12px;top:5px;width:6px;height:20px}
+.cr-box.circle{border-radius:50%;outline:0;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(8,12,22,.62)}
+.cr-box.circle::before,.cr-box.circle::after{display:none}
 .cr-box.locked i[data-h="n"],.cr-box.locked i[data-h="s"],.cr-box.locked i[data-h="w"],.cr-box.locked i[data-h="e"]{display:none}
 .cr-bar{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12);display:grid;gap:12px}
 .cr-ratios{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
@@ -2195,7 +2197,8 @@ const ICONS = {
   refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>',
   expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
   shrink:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
-  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'
+  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+  circle:'<circle cx="12" cy="12" r="9"/>'
 };
 const CAT = {
   'ประกาศ': { icon: 'megaphone', tone: 'navy' },
@@ -4345,6 +4348,7 @@ function imageField(val, f) {
     <div class="img-actions">
       <label class="btn btn-sm">${icon('upload', 16)} อัปโหลดรูป<input type="file" accept="image/*" class="sr-only"></label>
       <button type="button" class="btn btn-sm btn-ghost" data-img-crop${val ? '' : ' hidden'}>${icon('crop', 15)} ครอปรูป</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-img-crop-circle${val ? '' : ' hidden'}>${icon('circle', 15)} ครอปวงกลม</button>
       <button type="button" class="btn btn-sm btn-ghost" data-img-url>ใส่ลิงก์รูป</button>
       <button type="button" class="btn btn-sm btn-ghost danger" data-img-clear${val ? '' : ' hidden'}>${icon('trash', 15)} เอารูปออก</button>
     </div>
@@ -4455,7 +4459,7 @@ async function handleFiles(input) {
         if (r !== 'full') src = r;
       }
       status.textContent = `กำลังย่อรูป “${file.name}”…`;
-      const { path, kb } = await storeImage(f, src, max, png);
+      const { path, kb } = await storeImage(f, src, max, png || (src !== file && src.type === 'image/png'));
       if (single) setImageValue(single, path);
       else $('.imgs-grid', multi).insertAdjacentHTML('beforeend', thumbHTML(path));
       status.textContent = `พร้อมแล้ว (${kb} KB) — รูปจะขึ้น GitHub เมื่อกดบันทึก${multi ? ' · แตะ ✂ ที่รูปเพื่อครอป' : ''}`;
@@ -4464,15 +4468,15 @@ async function handleFiles(input) {
   }
 }
 /* ครอปรูปที่มีอยู่แล้ว (ทั้งรูปเดี่ยวและรูปในแกลเลอรี) */
-async function cropExisting(box, ref, done) {
+async function cropExisting(box, ref, done, circle) {
   const f = form; if (!f || !ref) return;
   const status = $('.img-status', box), max = +box.dataset.max || 1600, png = box.hasAttribute('data-png');
   f.busy++;
   try {
-    const r = await openCropper(LOCAL_IMAGES[ref] || ref, { aspect: box.classList.contains('img-field') ? cropAspectFor(box) : 0, png });
+    const r = await openCropper(LOCAL_IMAGES[ref] || ref, { aspect: box.classList.contains('img-field') ? cropAspectFor(box) : 0, png, circle });
     if (!r || r === 'full') return;
     status.textContent = 'กำลังย่อรูป…';
-    const { path, kb } = await storeImage(f, r, max, png);
+    const { path, kb } = await storeImage(f, r, max, png || r.type === 'image/png');
     done(path); f.dirty = true;
     status.textContent = `ครอปแล้ว (${kb} KB) — รูปจะขึ้น GitHub เมื่อกดบันทึก`;
   } catch (e) { status.textContent = errMsg(e); console.error(e); }
@@ -4481,7 +4485,7 @@ async function cropExisting(box, ref, done) {
 
 /* ---------- เครื่องมือครอปรูป ---------- */
 const CROP_RATIOS = [['อิสระ', 0], ['1:1', 1], ['4:3', 4 / 3], ['16:9', 16 / 9], ['4:5', 0.8], ['A4 แนวตั้ง', 1 / Math.SQRT2], ['A4 แนวนอน', Math.SQRT2]];
-const CR = { src: null, aspect: 0, box: null, resolve: null, png: false, drag: null };
+const CR = { src: null, aspect: 0, box: null, resolve: null, png: false, drag: null, circle: false };
 function cropperEl() {
   let el = $('#cropper');
   if (el) return el;
@@ -4489,7 +4493,7 @@ function cropperEl() {
     <div class="cr-top"><b>ครอปรูป</b><span class="cr-size" id="crSize"></span><button type="button" class="icon-btn" data-cr="cancel" aria-label="ยกเลิก">${icon('x', 20)}</button></div>
     <div class="cr-stage" id="crStage"><div class="cr-box" id="crBox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i><i data-h="n"></i><i data-h="s"></i><i data-h="w"></i><i data-h="e"></i></div></div>
     <div class="cr-bar">
-      <div class="cr-ratios" role="group" aria-label="สัดส่วน">${CROP_RATIOS.map(([l, a]) => `<button type="button" data-ratio="${a}">${l}</button>`).join('')}</div>
+      <div class="cr-ratios" role="group" aria-label="สัดส่วน">${CROP_RATIOS.map(([l, a]) => `<button type="button" data-ratio="${a}">${l}</button>`).join('')}<button type="button" data-circle>วงกลม</button></div>
       <div class="cr-actions">
         <button type="button" class="btn btn-sm btn-ghost" data-cr="rotate">${icon('refresh', 15)} หมุน 90°</button>
         <button type="button" class="btn btn-sm btn-ghost" data-cr="reset">รีเซ็ต</button>
@@ -4500,7 +4504,8 @@ function cropperEl() {
     </div></div>`);
   el = $('#cropper');
   el.addEventListener('click', e => {
-    const r = e.target.closest('[data-ratio]'); if (r) return setCropAspect(+r.dataset.ratio);
+    if (e.target.closest('[data-circle]')) { CR.circle = true; return setCropAspect(1); }
+    const r = e.target.closest('[data-ratio]'); if (r) { CR.circle = false; return setCropAspect(+r.dataset.ratio); }
     const a = e.target.closest('[data-cr]'); if (!a) return;
     const act = a.dataset.cr;
     if (act === 'cancel') closeCropper(null);
@@ -4544,11 +4549,12 @@ async function openCropper(source, opts) {
   const el = cropperEl();
   CR.src = await loadCropSource(source);
   CR.png = !!(opts && opts.png);
+  CR.circle = !!(opts && opts.circle);
   const stage = $('#crStage');
   $$('canvas', stage).forEach(c => c.remove());
   stage.prepend(CR.src);
   el.hidden = false; document.body.style.overflow = 'hidden';
-  setCropAspect(opts && opts.aspect || 0);
+  setCropAspect(CR.circle ? 1 : opts && opts.aspect || 0);
   $('[data-cr="apply"]', el).focus();
   return new Promise(res => { CR.resolve = res; });
 }
@@ -4559,7 +4565,9 @@ function closeCropper(result) {
 }
 function setCropAspect(a) {
   CR.aspect = a || 0;
-  $$('#cropper [data-ratio]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ratio === CR.aspect)));
+  $$('#cropper [data-ratio]').forEach(b => b.setAttribute('aria-pressed', String(!CR.circle && +b.dataset.ratio === CR.aspect)));
+  $('#cropper [data-circle]').setAttribute('aria-pressed', String(CR.circle));
+  $('#crBox').classList.toggle('circle', CR.circle);
   const W = CR.src.width, H = CR.src.height;
   if (!CR.aspect) CR.box = { x: 0, y: 0, w: 1, h: 1 };
   else {   // กรอบใหญ่ที่สุดตามสัดส่วน อยู่กลางภาพ (ค่าเป็นสัดส่วน 0–1 ของภาพ)
@@ -4617,15 +4625,18 @@ function applyCrop() {
   const w = Math.max(1, Math.round(b.w * s.width)), h = Math.max(1, Math.round(b.h * s.height));
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d');
-  if (!CR.png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
+  const png = CR.png || CR.circle;   // วงกลม: นอกวงโปร่งใส จึงต้องเป็น PNG
+  if (CR.circle) { ctx.beginPath(); ctx.arc(w / 2, h / 2, Math.min(w, h) / 2, 0, Math.PI * 2); ctx.clip(); }
+  else if (!png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
   ctx.drawImage(s, sx, sy, w, h, 0, 0, w, h);
-  c.toBlob(blob => closeCropper(blob ? new File([blob], CR.png ? 'crop.png' : 'crop.jpg', { type: blob.type }) : null), CR.png ? 'image/png' : 'image/jpeg', 0.95);
+  c.toBlob(blob => closeCropper(blob ? new File([blob], png ? 'crop.png' : 'crop.jpg', { type: blob.type }) : null), png ? 'image/png' : 'image/jpeg', 0.95);
 }
 function setImageValue(box, ref) {
   box.dataset.value = ref;
   $('.img-prev', box).innerHTML = ref ? `<img ${imgAttrs(ref)}>` : `<span>${icon('image', 28)}ยังไม่มีรูป</span>`;
   $('[data-img-clear]', box).hidden = !ref;
   const cb = $('[data-img-crop]', box); if (cb) cb.hidden = !ref;
+  const cc = $('[data-img-crop-circle]', box); if (cc) cc.hidden = !ref;
   if (form) form.dirty = true;
 }
 function confirmTap(btn, label) {
@@ -5048,6 +5059,7 @@ $('#drawer').addEventListener('click', async e => {
   const iu = t.closest('[data-img-url]');
   if (iu) { const inp = $('.img-url', iu.closest('.img-field')); inp.hidden = !inp.hidden; if (!inp.hidden) inp.focus(); return; }
   const ic = t.closest('[data-img-clear]'); if (ic) return setImageValue(ic.closest('.img-field'), '');
+  const icc = t.closest('[data-img-crop-circle]'); if (icc) { const bx = icc.closest('.img-field'); return cropExisting(bx, bx.dataset.value, p => setImageValue(bx, p), true); }
   const icr = t.closest('[data-img-crop]'); if (icr) { const bx = icr.closest('.img-field'); return cropExisting(bx, bx.dataset.value, p => setImageValue(bx, p)); }
   const tc = t.closest('.imgs-crop'); if (tc) { const th = tc.closest('.imgs-thumb'); return cropExisting(tc.closest('.imgs-field'), th.dataset.ref, p => { th.outerHTML = thumbHTML(p); }); }
   const ix = t.closest('.imgs-x'); if (ix) { ix.closest('.imgs-thumb').remove(); if (form) form.dirty = true; return; }
