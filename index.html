@@ -340,11 +340,6 @@ button{font:inherit;color:inherit}
 .cl-sw{width:14px;height:14px;border-radius:50%}
 .cl-name h3{font-size:21px;color:var(--ink);line-height:1.3}
 .cl-name p{font-family:var(--sans);font-size:14.5px;color:var(--muted)}
-.cl-bar{display:block;height:7px;margin:5px 0 4px;max-width:420px;background:#e8e3d8;border-radius:4px;overflow:hidden}
-.cl-bar i{display:block;height:100%;border-radius:4px}
-.cl-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.cl-pct{font-family:var(--sans);font-size:26px;font-weight:700;color:var(--navy);line-height:1}
-.cl-pp{display:block;font-family:var(--sans);font-size:22px;color:var(--navy);margin-top:6px}
 .cl-move{font-family:var(--sans);font-size:15px;font-weight:600;white-space:nowrap;padding:4px 10px;border-radius:999px;background:var(--cream-dk);color:var(--muted)}
 .cl-move.up{background:#e3f4ea;color:#1f7a47}.cl-move.down{background:#fbe6e4;color:#b3352b}
 .cl-chart{background:var(--paper);border:1px solid var(--line);padding:22px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
@@ -362,7 +357,6 @@ button{font:inherit;color:inherit}
 .cl-foot{margin-top:28px;font-family:var(--sans);font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
 @media (max-width:760px){
   .cl-podium{grid-template-columns:1fr!important;gap:12px}
-  .cl-svg text{font-size:16px}
   .cl-pod{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;align-items:center;padding:16px}
   .cl-pod .cl-medal,.cl-pod.r1 .cl-medal{grid-row:span 3;margin:0;width:54px;height:54px;font-size:22px}
   .cl-pod.r1{padding-top:16px}
@@ -370,8 +364,6 @@ button{font:inherit;color:inherit}
   .cl-row{grid-template-columns:44px 12px minmax(0,1fr) auto;gap:10px;padding:13px 14px}
   .cl-rank{font-size:24px}
   .cl-name h3{font-size:18px}
-  .cl-pct{font-size:21px}
-  .cl-pod .cl-pp{grid-column:2;margin-top:0;font-size:19px}
   .cl-chart{grid-template-columns:1fr;padding:14px}
   .cl-lvs{flex-direction:row;flex-wrap:wrap}
   .cl-lv{padding:7px 12px;font-size:15px}
@@ -833,10 +825,6 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .rk6-grid label{display:flex;flex-direction:column;gap:3px;font-family:var(--sans);font-size:14px;color:var(--muted);text-align:center}
 .rk6-grid input{width:100%;min-width:0;padding:8px 4px;text-align:center;font-size:16px}
 .rk6-out{font-family:var(--sans);font-size:14px;color:var(--navy)}
-.rk6-full{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--sans);font-size:14.5px}
-.rk6-full[hidden]{display:none}
-.rk6-full input{width:90px;padding:7px 8px;text-align:center;font-size:16px}
-.rk6-full small{flex-basis:100%;color:var(--muted);font-size:13px}
 .rk6 .btn{align-self:flex-start}
 @media (max-width:520px){.rk6-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .d-h:first-child{border-top:0;padding-top:0}
@@ -3193,28 +3181,22 @@ function renderNewsList(cat) {
   $('#newsList').innerHTML = list.length ? list.map(newsCard).join('') : '<p class="empty">ยังไม่มีข่าวในหมวดนี้</p>';
   $$('#newsFilters .filter').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
 }
-/* ---------- ห้องเรียนสะอาด: แสดงอันดับและร้อยละของคะแนนเต็ม (ไม่เก็บคะแนนดิบไว้ในเว็บ) ---------- */
+/* ---------- ห้องเรียนสะอาด: ประกาศเฉพาะอันดับ (ไม่เก็บคะแนนไว้ในเว็บ) ---------- */
 const CLEAN_LEVELS = ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
 const CLEAN_COLORS = ['#d9a21b', '#2f8a57', '#2b6cb0', '#7b4bb7', '#e57a2e', '#c9372c'];
 const levelFull = l => 'มัธยมศึกษาปีที่ ' + l.slice(2);
 const cleanOn = () => (SITE.cleanVisible || 'ซ่อน') === 'แสดง';
 const cleanShow = (k, def = 'แสดง') => (SITE[k] || def) === 'แสดง';
-// ค่าที่เก็บ: "p:64,72,88,92,96,88" = ร้อยละของ ม.1–ม.6 · "6,5,3,2,1,3" = อันดับอย่างเดียว
-function parsePct(v) {
-  const m = String(v || '').match(/^p:(.*)$/); if (!m) return null;
-  const a = m[1].split(/[,\s]+/).filter(Boolean).map(Number);
-  return a.length === 6 && a.every(n => isFinite(n) && n >= 0 && n <= 100) ? a : null;
-}
-const scoresToRanks = sc => sc.map(x => 1 + sc.filter(y => y > x).length);   // เท่ากัน = อันดับเท่ากัน
 function parseRanks(v) {
-  const p = parsePct(v); if (p) return scoresToRanks(p);
+  const m = String(v || '').match(/^p:(.*)$/);   // ข้อมูลเก่าแบบร้อยละ → แสดงแค่อันดับ
+  if (m) { const a = m[1].split(/[,\s]+/).filter(Boolean).map(Number); return a.length === 6 && a.every(n => isFinite(n)) ? a.map(x => 1 + a.filter(y => y > x).length) : null; }
   const a = String(v || '').split(/[,\s]+/).filter(Boolean).map(Number);
   return a.length === 6 && a.every(n => Number.isInteger(n) && n >= 1 && n <= 6) ? a : null;
 }
-const pctTxt = n => (Math.round(n * 100) / 100).toLocaleString('th-TH', { maximumFractionDigits: 2 }) + '%';
-function rankText(r, p) {
+const scoresToRanks = sc => sc.map(x => 1 + sc.filter(y => y > x).length);   // คะแนนเท่ากัน = อันดับเท่ากัน
+function rankText(r) {
   const by = {};
-  r.forEach((n, i) => (by[n] = by[n] || []).push(CLEAN_LEVELS[i] + (p ? ` (${pctTxt(p[i])})` : '')));
+  r.forEach((n, i) => (by[n] = by[n] || []).push(CLEAN_LEVELS[i]));
   return Object.keys(by).sort((a, b) => a - b).map(n => `${n}. ${by[n].join(', ')}`).join(' · ');
 }
 function cleanWeekRanges(asOf) {   // สัปดาห์ จ.–ศ. ของเดือน (สัปดาห์แรกเริ่มวันจันทร์ที่ครอบวันที่ 1)
@@ -3231,8 +3213,8 @@ function cleanData() {
   return (SITE.cleanMonths || []).filter(m => m && m.asOf).slice().sort((a, b) => a.asOf.localeCompare(b.asOf)).map(m => {
     const d = parseDate(m.asOf), ranges = cleanWeekRanges(m.asOf);
     return { m, idx: SITE.cleanMonths.indexOf(m), key: m.asOf.slice(0, 7), label: `${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`,
-      short: `${TH_MONTHS[d.getMonth()]} ${String(be(d)).slice(2)}`, month: parseRanks(m.rank), monthPct: parsePct(m.rank),
-      weeks: ranges.map((range, i) => ({ i, range, ranks: parseRanks(m['w' + (i + 1)]), pct: parsePct(m['w' + (i + 1)]) })) };
+      short: `${TH_MONTHS[d.getMonth()]} ${String(be(d)).slice(2)}`, month: parseRanks(m.rank),
+      weeks: ranges.map((range, i) => ({ i, range, ranks: parseRanks(m['w' + (i + 1)]) })) };
   });
 }
 const CLEAN = { key: '', period: '', off: new Set() };
@@ -3249,8 +3231,8 @@ function renderClean() {
   if (!data.length) { box.innerHTML = admin + '<p class="empty">ยังไม่มีข้อมูลอันดับ</p>'; return; }
   const cur = data.find(x => x.key === CLEAN.key) || data[data.length - 1];
   CLEAN.key = cur.key;
-  const periods = [...(cur.month ? [{ id: 'month', label: 'ทั้งเดือน', ranks: cur.month, pct: cur.monthPct }] : []),
-    ...cur.weeks.filter(w => w.ranks).map(w => ({ id: 'w' + (w.i + 1), label: `สัปดาห์ที่ ${w.i + 1}`, sub: w.range, ranks: w.ranks, pct: w.pct, i: w.i }))];
+  const periods = [...(cur.month ? [{ id: 'month', label: 'ทั้งเดือน', ranks: cur.month }] : []),
+    ...cur.weeks.filter(w => w.ranks).map(w => ({ id: 'w' + (w.i + 1), label: `สัปดาห์ที่ ${w.i + 1}`, sub: w.range, ranks: w.ranks, i: w.i }))];
   if (!periods.length) { box.innerHTML = admin + `<p class="empty">${esc(cur.label)} ยังไม่มีข้อมูลอันดับ ${EDITING && cur.idx >= 0 ? editChip('clean', cur.idx) : ''}</p>`; return; }
   const per = periods.find(x => x.id === CLEAN.period) || periods[0];
   CLEAN.period = per.id;
@@ -3262,27 +3244,22 @@ function renderClean() {
     for (let k = per.i - 1; k >= 0 && !prev; k--) prev = cur.weeks[k].ranks;
     for (let j = ci - 1; j >= 0 && !prev; j--) { const w = data[j].weeks.filter(x => x.ranks); if (w.length) prev = w[w.length - 1].ranks; }
   }
-  const rows = CLEAN_LEVELS.map((l, i) => ({ l, i, r: per.ranks[i], p: per.pct ? per.pct[i] : null, d: prev ? prev[i] - per.ranks[i] : null })).sort((a, b) => a.r - b.r || a.i - b.i);
+  const rows = CLEAN_LEVELS.map((l, i) => ({ l, i, r: per.ranks[i], d: prev ? prev[i] - per.ranks[i] : null })).sort((a, b) => a.r - b.r || a.i - b.i);
   const moveTag = d => d == null ? '' : d > 0 ? `<span class="cl-move up">▲ ${d}</span>` : d < 0 ? `<span class="cl-move down">▼ ${-d}</span>` : '<span class="cl-move">คงที่</span>';
   const best = rows.filter(x => x.d > 0).sort((a, b) => b.d - a.d)[0];
   const podium = rows.filter(x => x.r <= 3);
   const ord = podium.length === 3 && new Set(podium.map(x => x.r)).size === 3 ? [podium[1], podium[0], podium[2]] : podium;
 
   // กราฟอันดับรายสัปดาห์ (ต่อกันทุกเดือน)
-  const pts = data.flatMap(x => x.weeks.filter(w => w.ranks).map(w => ({ label: `${x.short} ส.${w.i + 1}`, ranks: w.ranks, pct: w.pct })));
-  const series = pts.length ? pts : data.filter(x => x.month).map(x => ({ label: x.short, ranks: x.month, pct: x.monthPct }));
-  const pctMode = series.length && series.every(p => p.pct);
-  const lo = pctMode ? Math.max(0, Math.floor((Math.min(...series.flatMap(p => p.pct)) - 5) / 10) * 10) : 0;
-  const W = 720, H = 300, L = 70, R = 20, T = 16, B = 40, n = series.length;
-  const X = k => n < 2 ? (L + W - R) / 2 : L + k * (W - L - R) / (n - 1);
-  const Y = v => pctMode ? T + (100 - v) * (H - T - B) / (100 - lo) : T + (v - 1) * (H - T - B) / 5;
-  const val = (p, i) => pctMode ? p.pct[i] : p.ranks[i];
-  const ticks = pctMode ? Array.from({ length: (100 - lo) / 10 + 1 }, (_, k) => 100 - k * 10) : [1, 2, 3, 4, 5, 6];
-  const svg = `<svg class="cl-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟ${pctMode ? 'ร้อยละ' : 'อันดับ'}รายสัปดาห์">
-    ${ticks.map(t => `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 12}" y="${Y(t) + 4}" text-anchor="end">${pctMode ? t + '%' : 'อันดับ ' + t}</text>`).join('')}
+  const pts = data.flatMap(x => x.weeks.filter(w => w.ranks).map(w => ({ label: `${x.short} ส.${w.i + 1}`, ranks: w.ranks })));
+  const series = pts.length ? pts : data.filter(x => x.month).map(x => ({ label: x.short, ranks: x.month }));
+  const narrow = window.innerWidth < 700, W = narrow ? 380 : 720, H = narrow ? 260 : 300, L = narrow ? 60 : 70, R = narrow ? 14 : 20, T = 16, B = 40, n = series.length;
+  const X = k => n < 2 ? (L + W - R) / 2 : L + k * (W - L - R) / (n - 1), Y = r => T + (r - 1) * (H - T - B) / 5;
+  const svg = `<svg class="cl-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟอันดับรายสัปดาห์">
+    ${[1, 2, 3, 4, 5, 6].map(r => `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(r)}" y2="${Y(r)}"/><text x="${L - 12}" y="${Y(r) + 4}" text-anchor="end">อันดับ ${r}</text>`).join('')}
     ${series.map((p, k) => `<text x="${X(k)}" y="${H - 12}" text-anchor="middle">${esc(p.label)}</text>`).join('')}
-    ${CLEAN_LEVELS.map((l, i) => CLEAN.off.has(l) ? '' : `<g>${n > 1 ? `<polyline fill="none" stroke="${CLEAN_COLORS[i]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${series.map((p, k) => `${X(k)},${Y(val(p, i))}`).join(' ')}"/>` : ''}
-      ${series.map((p, k) => `<circle cx="${X(k) + (n < 2 ? (i - 2.5) * 16 : 0)}" cy="${Y(val(p, i))}" r="7" fill="${CLEAN_COLORS[i]}" stroke="#fff" stroke-width="2"><title>${l} · ${esc(p.label)} · อันดับ ${p.ranks[i]}${p.pct ? ' · ' + pctTxt(p.pct[i]) : ''}</title></circle>`).join('')}</g>`).join('')}
+    ${CLEAN_LEVELS.map((l, i) => CLEAN.off.has(l) ? '' : `<g>${n > 1 ? `<polyline fill="none" stroke="${CLEAN_COLORS[i]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${series.map((p, k) => `${X(k)},${Y(p.ranks[i])}`).join(' ')}"/>` : ''}
+      ${series.map((p, k) => `<circle cx="${X(k) + (n < 2 ? (i - 2.5) * 16 : 0)}" cy="${Y(p.ranks[i])}" r="7" fill="${CLEAN_COLORS[i]}" stroke="#fff" stroke-width="2"><title>${l} · ${esc(p.label)} · อันดับ ${p.ranks[i]}</title></circle>`).join('')}</g>`).join('')}
   </svg>`;
   const notes = String(cur.m.notes || '').split('\n').map(x => x.trim()).filter(Boolean);
 
@@ -3294,21 +3271,20 @@ function renderClean() {
     <section class="cl-sec" aria-labelledby="clTop">
       <h2 id="clTop">ระดับชั้นสะอาดที่สุด</h2>
       <p class="sub">${esc(per.label === 'ทั้งเดือน' ? 'ประจำเดือน' + cur.label : `${per.label} (${per.sub}) · ${cur.label}`)}</p>
-      <div class="cl-podium" style="grid-template-columns:repeat(${Math.min(ord.length, 4)},minmax(0,1fr))">${ord.map(x => `<div class="cl-pod r${x.r}"><div class="cl-medal">${x.r}</div><h3>${x.l}</h3><p>${levelFull(x.l)}</p>${x.p != null ? `<strong class="cl-pp">${pctTxt(x.p)}</strong>` : ''}${x.r === 1 ? `<span class="cl-tag">${icon('trophy', 14)} สะอาดที่สุด</span>` : ''}</div>`).join('')}</div>
+      <div class="cl-podium" style="grid-template-columns:repeat(${Math.min(ord.length, 4)},minmax(0,1fr))">${ord.map(x => `<div class="cl-pod r${x.r}"><div class="cl-medal">${x.r}</div><h3>${x.l}</h3><p>${levelFull(x.l)}</p>${x.r === 1 ? `<span class="cl-tag">${icon('trophy', 14)} สะอาดที่สุด</span>` : ''}</div>`).join('')}</div>
       ${best ? `<div class="cl-improved">${icon('trend', 20)}<span><b>พัฒนาขึ้นมากที่สุด:</b> ${best.l} ขึ้นมา ${best.d} อันดับจากครั้งก่อน</span></div>` : ''}
     </section>
 
     ${cleanShow('cleanTable') ? `<section class="cl-sec" aria-labelledby="clTable">
       <h2 id="clTable">ตารางอันดับ</h2>
-      <p class="sub">เรียงจากอันดับ 1${per.pct ? ' · ร้อยละของคะแนนเต็ม' : ''} · ได้เท่ากันได้อันดับเดียวกัน${prev ? ' · ลูกศรเทียบกับครั้งก่อน' : ''}</p>
+      <p class="sub">เรียงจากอันดับ 1 · คะแนนเท่ากันได้อันดับเดียวกัน${prev ? ' · ลูกศรเทียบกับครั้งก่อน' : ''}</p>
       <div class="cl-table">${rows.map(x => `<div class="cl-row${x.r <= 3 ? ' top' : ''}"><span class="cl-rank">${x.r}${rows.filter(y => y.r === x.r).length > 1 ? '<small>=</small>' : ''}</span>
-        <i class="cl-sw" style="background:${CLEAN_COLORS[x.i]}"></i><span class="cl-name"><h3>${x.l}</h3>${x.p != null ? `<span class="cl-bar"><i style="width:${x.p}%;background:${CLEAN_COLORS[x.i]}"></i></span>` : ''}<p>${levelFull(x.l)}</p></span>
-        <span class="cl-right">${x.p != null ? `<b class="cl-pct">${pctTxt(x.p)}</b>` : ''}${moveTag(x.d)}</span></div>`).join('')}</div>
+        <i class="cl-sw" style="background:${CLEAN_COLORS[x.i]}"></i><span class="cl-name"><h3>${x.l}</h3><p>${levelFull(x.l)}</p></span>${moveTag(x.d)}</div>`).join('')}</div>
     </section>` : ''}
 
     ${cleanShow('cleanChart') ? `<section class="cl-sec" aria-labelledby="clChart">
-      <h2 id="clChart">${pctMode ? 'กราฟร้อยละรายสัปดาห์' : 'กราฟอันดับรายสัปดาห์'}</h2>
-      <p class="sub">แตะระดับชั้นเพื่อซ่อนหรือแสดงเส้น · ยิ่งอยู่สูงยิ่งดี</p>
+      <h2 id="clChart">กราฟอันดับรายสัปดาห์</h2>
+      <p class="sub">แตะระดับชั้นเพื่อซ่อนหรือแสดงเส้น · ยิ่งอยู่สูงยิ่งอันดับดี</p>
       <div class="cl-chart"><div class="cl-lvs">${CLEAN_LEVELS.map((l, i) => `<button type="button" class="cl-lv" data-clean-lv="${l}" aria-pressed="${!CLEAN.off.has(l)}"><i style="background:${CLEAN_COLORS[i]}"></i>${l}</button>`).join('')}</div>
         <div>${svg}${n < 2 ? '<p class="cl-hint">กราฟจะเป็นเส้นเมื่อมีข้อมูลตั้งแต่ 2 สัปดาห์ขึ้นไป</p>' : ''}</div></div>
     </section>` : ''}
@@ -3318,7 +3294,7 @@ function renderClean() {
       <ul class="cl-notes">${notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     </section>` : ''}
 
-    <p class="cl-foot">${icon('info', 16)} ${per.pct ? 'แสดงเป็นร้อยละของคะแนนเต็ม ไม่เปิดเผยคะแนนดิบ' : 'ประกาศเฉพาะอันดับ ไม่เปิดเผยคะแนน'} · ข้อมูลถึงวันที่ ${fmtLong(cur.m.asOf)}</p>`;
+    <p class="cl-foot">${icon('info', 16)} ประกาศเฉพาะอันดับ ไม่เปิดเผยคะแนน · ข้อมูลถึงวันที่ ${fmtLong(cur.m.asOf)}</p>`;
 }
 /* ---------- ปฏิทินรายเดือน ---------- */
 const CAL_CATS = { 'กิจกรรม': 'act', 'วิชาการ / สอบ': 'exam', 'วันหยุด / วันสำคัญ': 'hol' };
@@ -4050,14 +4026,14 @@ const SECTIONS = {
       { k: 'place', label: 'สถานที่', type: 'text' },
       { k: 'desc', label: 'รายละเอียด', type: 'textarea', rows: 3 }
     ] },
-  clean: { title: 'ห้องเรียนสะอาด', icon: 'trophy', desc: 'อันดับและร้อยละความสะอาด ม.1–ม.6 รายเดือน (ไม่เก็บคะแนนดิบ)', list: 'cleanMonths', addLabel: 'เพิ่มเดือน',
+  clean: { title: 'ห้องเรียนสะอาด', icon: 'trophy', desc: 'อันดับความสะอาด ม.1–ม.6 รายเดือน (เก็บแค่อันดับ ไม่เก็บคะแนน)', list: 'cleanMonths', addLabel: 'เพิ่มเดือน',
     label: m => { const d = parseDate(m.asOf || todayISO()); return `${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`; },
     sub: m => `ข้อมูลถึง ${fmtShort(m.asOf)} · ${[m.rank && 'ทั้งเดือน', ...[1, 2, 3, 4, 5].filter(i => m['w' + i]).map(i => 'ส.' + i)].filter(Boolean).join(' ') || 'ยังไม่มีอันดับ'}`,
     sort: (a, b) => String(b.asOf).localeCompare(String(a.asOf)),
     blank: () => ({ asOf: todayISO(), rank: '', w1: '', w2: '', w3: '', w4: '', w5: '', notes: '' }),
     fields: [
       { k: 'asOf', label: 'ข้อมูลถึงวันที่', type: 'date', required: true, hint: 'บอกว่าเป็นข้อมูลของเดือนไหน และขึ้นท้ายหน้าว่า "ข้อมูลถึงวันที่ …"' },
-      { h: 'ใส่คะแนนรวมจากตาราง + คะแนนเต็ม · ระบบเก็บแค่ร้อยละกับอันดับ ไม่เก็บคะแนน' },
+      { h: 'อันดับ — ใส่คะแนนรวมจากตาราง ระบบจะเก็บไว้แค่อันดับ' },
       { k: 'rank', label: 'ทั้งเดือน (คะแนนรวมสะสมถึงวันข้างบน)', type: 'ranks6' },
       ...[1, 2, 3, 4, 5].map(i => ({ k: 'w' + i, label: `สัปดาห์ที่ ${i}`, type: 'ranks6' })),
       { k: 'notes', label: 'บันทึกจากผู้ตรวจ (บรรทัดละ 1 ข้อ)', type: 'textarea', rows: 4, hint: 'จะแสดงเมื่อเปิด "บันทึกจากผู้ตรวจ" ที่หน้าห้องเรียนสะอาด' }
@@ -4648,35 +4624,24 @@ function fieldHTML(f, val) {
         <button type="button" class="btn btn-sm btn-ghost" data-list-add>${icon('plus', 16)} ${esc(f.addLabel || 'เพิ่ม')}</button>`, false);
     case 'number': return wrap(`<input id="${id}" type="number" inputmode="numeric" min="0" step="1" value="${esc(val == null ? '' : val)}">`);
     case 'ranks6': {
-      const cur = parseRanks(val), pc = parsePct(val);
-      return wrap(`<div class="rk6" data-value="${esc(cur ? String(val).trim() : '')}">
-        <div class="rk6-mode"><label><input type="radio" name="${id}" value="score" checked> คะแนนรวม</label><label><input type="radio" name="${id}" value="pct"> ร้อยละ</label><label><input type="radio" name="${id}" value="rank"> อันดับเท่านั้น</label></div>
-        <label class="rk6-full">คะแนนเต็ม <input type="text" inputmode="decimal" autocomplete="off" data-full placeholder="เช่น 25"><small>5 คะแนน × จำนวนวันที่ตรวจ (สัปดาห์ละ 5 วัน = 25)</small></label>
-        <div class="rk6-grid">${CLEAN_LEVELS.map((l, i) => `<label><span>${l}</span><input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" placeholder="${pc ? pctTxt(pc[i]) : cur ? 'อันดับ ' + cur[i] : '–'}"></label>`).join('')}</div>
-        <p class="rk6-out">${cur ? 'ตอนนี้: ' + rankText(cur, pc) : 'ยังไม่มีข้อมูล · เว้นว่างได้'}</p>
-        ${cur ? `<button type="button" class="btn btn-sm btn-ghost danger" data-rk6-clear>${icon('trash', 14)} ลบข้อมูลช่วงนี้</button>` : ''}</div>`, false);
+      const cur = parseRanks(val);
+      return wrap(`<div class="rk6" data-value="${cur ? cur.join(',') : ''}">
+        <div class="rk6-mode"><label><input type="radio" name="${id}" value="score" checked> ใส่คะแนนรวม</label><label><input type="radio" name="${id}" value="rank"> ใส่อันดับเอง</label></div>
+        <div class="rk6-grid">${CLEAN_LEVELS.map((l, i) => `<label><span>${l}</span><input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" placeholder="${cur ? 'อันดับ ' + cur[i] : '–'}"></label>`).join('')}</div>
+        <p class="rk6-out">${cur ? 'อันดับตอนนี้: ' + rankText(cur) : 'ยังไม่มีอันดับ · เว้นว่างได้ถ้ายังไม่มีข้อมูล'}</p>
+        ${cur ? `<button type="button" class="btn btn-sm btn-ghost danger" data-rk6-clear>${icon('trash', 14)} ลบอันดับช่วงนี้</button>` : ''}</div>`, false);
     }
     default: return wrap(`<input id="${id}" type="text" value="${esc(val || '')}">`);
   }
 }
-/* ช่อง ม.1–ม.6: คืนค่าที่จะบันทึก ("p:…" ร้อยละ หรือ "6,5,…" อันดับ) · '' = ไม่มี · null = กรอกไม่ครบ/ผิด
-   คะแนนดิบใช้คำนวณร้อยละเท่านั้น ไม่ถูกบันทึก */
+/* ช่องอันดับ ม.1–ม.6: คืนค่าเป็นอันดับ เช่น "6,5,3,2,1,3" · '' = ไม่มี · null = กรอกไม่ครบ/ผิด (คะแนนไม่ถูกบันทึก) */
 function readRanks6(box) {
   const vals = $$('input[data-i]', box).map(x => x.value.trim());
-  const mode = ($('input[type=radio]:checked', box) || {}).value;
-  const full = $('[data-full]', box); if (full) full.closest('.rk6-full').hidden = mode !== 'score';
   if (vals.every(x => x === '')) return box.dataset.value || '';
   if (vals.some(x => x === '' || isNaN(+x))) return null;
   const nums = vals.map(Number);
-  if (mode === 'rank') return parseRanks(nums.join(',')) ? nums.join(',') : null;
-  let pct = nums;
-  if (mode === 'score') {
-    const f = +($('[data-full]', box).value || 0);
-    if (!(f > 0) || nums.some(n => n < 0 || n > f)) return null;
-    pct = nums.map(n => n / f * 100);
-  }
-  if (pct.some(n => n < 0 || n > 100)) return null;
-  return 'p:' + pct.map(n => Math.round(n * 100) / 100).join(',');
+  if (($('input[type=radio]:checked', box) || {}).value === 'rank') return parseRanks(nums.join(',')) ? nums.join(',') : null;
+  return scoresToRanks(nums).join(',');
 }
 function imageField(val, f) {
   return `<div class="img-field" data-value="${esc(val || '')}" data-max="${f.max || 1600}"${f.png ? ' data-png' : ''}${f.crop ? ` data-crop="${f.crop}"` : ''}>
@@ -5410,14 +5375,13 @@ $('#drawer').addEventListener('change', e => {
   if (e.target.matches('[data-ib-toggle]')) return ibToggle(e.target);
   if (e.target.matches('[data-fb-status]')) { fbSetDraft(e.target, { status: e.target.value }); return; }
   if (e.target.matches('[data-fb-pub]')) { if (fbSetDraft(e.target, { pub: e.target.checked })) renderFeedbackInbox(); return; }
-  if (e.target.matches('.rk6 input[type=radio]')) { const rk = e.target.closest('.rk6'); readRanks6(rk); rk.dispatchEvent(new Event('input', { bubbles: true })); }
   if (e.target.matches('input[type=file]')) return handleFiles(e.target);
   if (e.target.matches('.img-url')) { const v = cleanUrl(e.target.value); if (hasLink(v)) { setImageValue(e.target.closest('.img-field'), v); e.target.hidden = true; e.target.value = ''; } }
   if (form) form.dirty = true;
 });
 $('#drawer').addEventListener('input', e => {
   const rk = e.target.closest('.rk6');
-  if (rk) { const r = readRanks6(rk); $('.rk6-out', rk).textContent = r === null ? 'กรอกให้ครบทั้ง 6 ระดับชั้น เป็นตัวเลข (คะแนนรวมต้องใส่คะแนนเต็มด้วย และไม่เกินคะแนนเต็ม)' : r ? 'จะบันทึก: ' + rankText(parseRanks(r), parsePct(r)) : 'ยังไม่มีข้อมูล'; }
+  if (rk) { const r = readRanks6(rk); $('.rk6-out', rk).textContent = r === null ? 'กรอกให้ครบทั้ง 6 ระดับชั้น (ตัวเลขเท่านั้น)' : r ? 'อันดับที่จะบันทึก: ' + rankText(parseRanks(r)) : 'ยังไม่มีอันดับ'; }
   if (e.target.matches('[data-ib-pts]')) { INBOX.pts[e.target.closest('[data-ib]').dataset.ib] = e.target.value; return; }
   if (e.target.matches('[data-fb-reply]')) { fbSetDraft(e.target, { reply: e.target.value }); return; }
   if (e.target.matches('[data-fb-pubtext]')) { fbSetDraft(e.target, { pubText: e.target.value }); return; }
