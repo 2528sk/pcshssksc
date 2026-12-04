@@ -304,6 +304,70 @@ button{font:inherit;color:inherit}
 .event-cal{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14.5px;color:var(--navy);text-decoration:none;padding:8px 14px;box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap;transition:box-shadow .15s,background .15s}
 .event-cal:hover{box-shadow:inset 0 0 0 1.5px var(--navy);background:#fff}
 .tabs{display:inline-flex;gap:4px;padding:4px;background:var(--cream-dk);margin-bottom:28px}
+/* ---------- ห้องเรียนสะอาด ---------- */
+.cl-admin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;margin-bottom:28px;background:#fff6e9;border:1.5px dashed var(--orange)}
+.cl-admin b{font-family:var(--sans);font-size:15px;color:var(--orange-dk)}
+.cl-admin .spacer{flex:1}
+.cl-tog{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--sans);font-size:14.5px;color:var(--ink);cursor:pointer}
+.cl-tog i{width:28px;height:16px;border-radius:9px;background:#c7ccd6;position:relative;transition:background .15s;flex:none}
+.cl-tog i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s}
+.cl-tog[aria-pressed="true"] i{background:#2f8a57}.cl-tog[aria-pressed="true"] i::after{transform:translateX(12px)}
+.cl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cl-chip{padding:8px 16px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--sans);font-size:15.5px;color:var(--ink);cursor:pointer;transition:box-shadow .15s,background .15s,color .15s}
+.cl-chip:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.cl-chip[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.cl-chip small{opacity:.7;margin-left:6px;font-size:13px}
+.cl-sec{margin-top:44px}
+.cl-sec>h2{font-size:clamp(26px,3vw,34px);color:var(--navy);margin-bottom:6px}
+.cl-sec>.sub{margin:0 0 20px;font-size:17px}
+.cl-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end}
+.cl-pod{position:relative;background:var(--paper);border:1px solid var(--line);padding:22px 20px 20px;text-align:center}
+.cl-pod.r1{background:linear-gradient(180deg,#fff7e0,var(--paper));border-color:#ecd28a;padding-top:30px}
+.cl-medal{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:24px;font-weight:700;color:#fff;background:#b8bfcc;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.cl-pod.r1 .cl-medal{width:70px;height:70px;font-size:30px;background:#d9a21b}
+.cl-pod.r2 .cl-medal{background:#9aa3b2}
+.cl-pod.r3 .cl-medal{background:#c07a43}
+.cl-pod h3{font-size:30px;color:var(--navy);line-height:1.2}
+.cl-pod p{font-family:var(--sans);font-size:15px;color:var(--muted);margin-top:2px}
+.cl-pod .cl-tag{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:3px 10px;font-family:var(--sans);font-size:13.5px;background:var(--cream-dk);color:var(--ink)}
+.cl-improved{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;background:#eaf6ee;border-left:4px solid #2f8a57;font-family:var(--sans);font-size:16px;color:#1f5c3a}
+.cl-table{background:var(--paper);border:1px solid var(--line)}
+.cl-row{display:grid;grid-template-columns:64px 14px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 22px;border-top:1px solid var(--line)}
+.cl-row:first-child{border-top:0}
+.cl-rank{font-family:var(--sans);font-size:30px;font-weight:700;color:var(--navy);line-height:1}
+.cl-rank small{font-size:16px;color:var(--muted);margin-left:2px}
+.cl-row.top .cl-rank{color:var(--orange-dk)}
+.cl-sw{width:14px;height:14px;border-radius:50%}
+.cl-name h3{font-size:21px;color:var(--ink);line-height:1.3}
+.cl-name p{font-family:var(--sans);font-size:14.5px;color:var(--muted)}
+.cl-move{font-family:var(--sans);font-size:15px;font-weight:600;white-space:nowrap;padding:4px 10px;border-radius:999px;background:var(--cream-dk);color:var(--muted)}
+.cl-move.up{background:#e3f4ea;color:#1f7a47}.cl-move.down{background:#fbe6e4;color:#b3352b}
+.cl-chart{background:var(--paper);border:1px solid var(--line);padding:22px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+.cl-lvs{display:flex;flex-direction:column;gap:8px}
+.cl-lv{display:flex;align-items:center;gap:10px;padding:9px 14px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--sans);font-size:16px;color:var(--ink);cursor:pointer;text-align:left}
+.cl-lv[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.cl-lv i{width:11px;height:11px;border-radius:50%;flex:none}
+.cl-svg{width:100%;height:auto;display:block;overflow:visible}
+.cl-svg text{font-family:var(--sans);font-size:13px;fill:var(--muted)}
+.cl-svg .grid{stroke:var(--line);stroke-width:1}
+.cl-hint{font-family:var(--sans);font-size:14.5px;color:var(--muted);margin-top:8px}
+.cl-notes{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line)}
+.cl-notes li{padding:13px 20px;border-top:1px solid var(--line);font-size:17px;line-height:1.6}
+.cl-notes li:first-child{border-top:0}
+.cl-foot{margin-top:28px;font-family:var(--sans);font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
+@media (max-width:760px){
+  .cl-podium{grid-template-columns:1fr;gap:12px}
+  .cl-pod{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;align-items:center;padding:16px}
+  .cl-pod .cl-medal,.cl-pod.r1 .cl-medal{grid-row:span 3;margin:0;width:54px;height:54px;font-size:22px}
+  .cl-pod.r1{padding-top:16px}
+  .cl-pod .cl-tag{justify-self:start;margin-top:4px}
+  .cl-row{grid-template-columns:44px 12px minmax(0,1fr) auto;gap:10px;padding:13px 14px}
+  .cl-rank{font-size:24px}
+  .cl-name h3{font-size:18px}
+  .cl-chart{grid-template-columns:1fr;padding:14px}
+  .cl-lvs{flex-direction:row;flex-wrap:wrap}
+  .cl-lv{padding:7px 12px;font-size:15px}
+}
 /* ---------- ปฏิทินรายเดือน ---------- */
 :root{--c-act:#2f8a57;--c-exam:#e57a2e;--c-hol:#c9372c}
 .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
@@ -754,6 +818,15 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .btn-sm{font-family:var(--sans);font-size:14.5px;padding:7px 14px}
 .d-form{display:grid;gap:18px}
 .d-h{font-size:19px;color:var(--navy);padding-top:14px;border-top:1px solid var(--line)}
+.rk6{display:flex;flex-direction:column;gap:10px;padding:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.rk6-mode{display:flex;gap:16px;font-family:var(--sans);font-size:14.5px}
+.rk6-mode label{display:inline-flex;align-items:center;gap:6px}
+.rk6-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.rk6-grid label{display:flex;flex-direction:column;gap:3px;font-family:var(--sans);font-size:14px;color:var(--muted);text-align:center}
+.rk6-grid input{width:100%;min-width:0;padding:8px 4px;text-align:center;font-size:16px}
+.rk6-out{font-family:var(--sans);font-size:14px;color:var(--navy)}
+.rk6 .btn{align-self:flex-start}
+@media (max-width:520px){.rk6-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .d-h:first-child{border-top:0;padding-top:0}
 .d-label{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
 .req{color:var(--orange-dk)}
@@ -1524,6 +1597,22 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 </section>
 
 <!-- =========================================================
+     ห้องเรียนสะอาด (ประกาศเฉพาะอันดับ ไม่เปิดเผยคะแนน)
+     ========================================================= -->
+<section class="page" data-page="clean" data-title="ห้องเรียนสะอาด" hidden>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/projects">โครงการ</a><span>/</span><span>ห้องเรียนสะอาด</span></nav>
+      <h1 data-edit="clean.title">ห้องเรียนสะอาด ห้องเรียนคุณภาพ</h1>
+      <p data-edit="clean.intro">ทุกระดับชั้นได้รับการตรวจความสะอาดทุกวันเรียน เราประกาศเฉพาะอันดับ ไม่เปิดเผยคะแนน</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container" id="cleanBox"></div>
+  </section>
+</section>
+
+<!-- =========================================================
      ปฏิทินกิจกรรม
      ========================================================= -->
 <section class="page" data-page="events" data-title="ปฏิทินกิจกรรม" hidden>
@@ -2209,6 +2298,9 @@ const ICONS = {
   trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
   save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
   type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
@@ -2328,6 +2420,7 @@ function navItems() {
       { label: 'ศูนย์รวมข้อมูลและสิทธิประโยชน์', href: '#/opportunities' },
       { label: 'ทุกสรุปมีค่า', href: '#/summaries' },
       { label: 'คลังสรุปและโครงงาน', href: '#/library' },
+      ...(cleanOn() || EDITING ? [{ label: 'ห้องเรียนสะอาด' + (cleanOn() ? '' : ' (ซ่อนอยู่)'), href: '#/clean' }] : []),
       { label: 'โครงการทั้งหมด', href: '#/projects' }
     ]},
     { label: 'แหล่งข้อมูล', group: 'resources', items: [
@@ -2631,6 +2724,7 @@ function renderStatic() {
   $('#newsFilters').innerHTML = cats.map((c, i) => `<button class="filter" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   renderNewsList('ทั้งหมด');
   renderEventList(VIEW.evWhen || 'upcoming');
+  renderClean();
 
   // committees
   $('#committeeList').innerHTML = SITE.committees.map((c, i) => `<article class="committee">${editChip('committees', i)}
@@ -3087,6 +3181,119 @@ function renderNewsList(cat) {
   $('#newsList').innerHTML = list.length ? list.map(newsCard).join('') : '<p class="empty">ยังไม่มีข่าวในหมวดนี้</p>';
   $$('#newsFilters .filter').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
 }
+/* ---------- ห้องเรียนสะอาด: ประกาศเฉพาะอันดับ (ไม่เก็บคะแนนไว้ในเว็บ) ---------- */
+const CLEAN_LEVELS = ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
+const CLEAN_COLORS = ['#d9a21b', '#2f8a57', '#2b6cb0', '#7b4bb7', '#e57a2e', '#c9372c'];
+const levelFull = l => 'มัธยมศึกษาปีที่ ' + l.slice(2);
+const cleanOn = () => (SITE.cleanVisible || 'ซ่อน') === 'แสดง';
+const cleanShow = (k, def = 'แสดง') => (SITE[k] || def) === 'แสดง';
+function parseRanks(v) {
+  const a = String(v || '').split(/[,\s]+/).filter(Boolean).map(Number);
+  return a.length === 6 && a.every(n => Number.isInteger(n) && n >= 1 && n <= 6) ? a : null;
+}
+const scoresToRanks = sc => sc.map(x => 1 + sc.filter(y => y > x).length);   // คะแนนเท่ากัน = อันดับเท่ากัน
+function rankText(r) {
+  const by = {};
+  r.forEach((n, i) => (by[n] = by[n] || []).push(CLEAN_LEVELS[i]));
+  return Object.keys(by).sort((a, b) => a - b).map(n => `${n}. ${by[n].join(', ')}`).join(' · ');
+}
+function cleanWeekRanges(asOf) {   // สัปดาห์ จ.–ศ. ของเดือน (สัปดาห์แรกเริ่มวันจันทร์ที่ครอบวันที่ 1)
+  const d = parseDate(asOf), first = new Date(d.getFullYear(), d.getMonth(), 1), w = first.getDay();
+  const start = new Date(first);
+  start.setDate(w === 6 ? 3 : w === 0 ? 2 : 1 - (w - 1));
+  return [0, 1, 2, 3, 4].map(i => {
+    const a = new Date(start); a.setDate(start.getDate() + 7 * i);
+    const b = new Date(a); b.setDate(a.getDate() + 4);
+    return `${a.getDate()} ${TH_MONTHS[a.getMonth()]} – ${b.getDate()} ${TH_MONTHS[b.getMonth()]}`;
+  });
+}
+function cleanData() {
+  return (SITE.cleanMonths || []).filter(m => m && m.asOf).slice().sort((a, b) => a.asOf.localeCompare(b.asOf)).map(m => {
+    const d = parseDate(m.asOf), ranges = cleanWeekRanges(m.asOf);
+    return { m, idx: SITE.cleanMonths.indexOf(m), key: m.asOf.slice(0, 7), label: `${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`,
+      short: `${TH_MONTHS[d.getMonth()]} ${String(be(d)).slice(2)}`, month: parseRanks(m.rank),
+      weeks: ranges.map((range, i) => ({ i, range, ranks: parseRanks(m['w' + (i + 1)]) })) };
+  });
+}
+const CLEAN = { key: '', period: '', off: new Set() };
+function renderClean() {
+  const box = $('#cleanBox'); if (!box) return;
+  const data = cleanData();
+  const admin = EDITING ? `<div class="cl-admin">
+      <b>${icon(cleanOn() ? 'eye' : 'lock', 16)} ${cleanOn() ? 'หน้านี้แสดงต่อทุกคน' : 'หน้านี้ซ่อนอยู่ · เห็นเฉพาะผู้ดูแล'}</b>
+      ${[['cleanVisible', 'แสดงหน้านี้', 'ซ่อน'], ['cleanTable', 'ตารางอันดับ', 'แสดง'], ['cleanChart', 'กราฟ', 'แสดง'], ['cleanNotes', 'บันทึกจากผู้ตรวจ', 'ซ่อน']]
+        .map(([k, t, def]) => `<button type="button" class="cl-tog" data-clean-set="${k}" data-def="${def}" aria-pressed="${cleanShow(k, def)}"><i></i>${t}</button>`).join('')}
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-sm" data-cms-add="clean">${icon('plus', 15)} เพิ่มเดือน</button>
+    </div>` : '';
+  if (!data.length) { box.innerHTML = admin + '<p class="empty">ยังไม่มีข้อมูลอันดับ</p>'; return; }
+  const cur = data.find(x => x.key === CLEAN.key) || data[data.length - 1];
+  CLEAN.key = cur.key;
+  const periods = [...(cur.month ? [{ id: 'month', label: 'ทั้งเดือน', ranks: cur.month }] : []),
+    ...cur.weeks.filter(w => w.ranks).map(w => ({ id: 'w' + (w.i + 1), label: `สัปดาห์ที่ ${w.i + 1}`, sub: w.range, ranks: w.ranks, i: w.i }))];
+  if (!periods.length) { box.innerHTML = admin + `<p class="empty">${esc(cur.label)} ยังไม่มีข้อมูลอันดับ ${EDITING && cur.idx >= 0 ? editChip('clean', cur.idx) : ''}</p>`; return; }
+  const per = periods.find(x => x.id === CLEAN.period) || periods[0];
+  CLEAN.period = per.id;
+  // อันดับครั้งก่อน (ไว้ดูว่าขึ้นหรือลง)
+  const ci = data.indexOf(cur);
+  let prev = null;
+  if (per.id === 'month') prev = ci > 0 ? data[ci - 1].month : null;
+  else {
+    for (let k = per.i - 1; k >= 0 && !prev; k--) prev = cur.weeks[k].ranks;
+    for (let j = ci - 1; j >= 0 && !prev; j--) { const w = data[j].weeks.filter(x => x.ranks); if (w.length) prev = w[w.length - 1].ranks; }
+  }
+  const rows = CLEAN_LEVELS.map((l, i) => ({ l, i, r: per.ranks[i], d: prev ? prev[i] - per.ranks[i] : null })).sort((a, b) => a.r - b.r || a.i - b.i);
+  const moveTag = d => d == null ? '' : d > 0 ? `<span class="cl-move up">▲ ${d}</span>` : d < 0 ? `<span class="cl-move down">▼ ${-d}</span>` : '<span class="cl-move">คงที่</span>';
+  const best = rows.filter(x => x.d > 0).sort((a, b) => b.d - a.d)[0];
+  const podium = rows.filter(x => x.r <= 3);
+  const ord = podium.length === 3 && new Set(podium.map(x => x.r)).size === 3 ? [podium[1], podium[0], podium[2]] : podium;
+
+  // กราฟอันดับรายสัปดาห์ (ต่อกันทุกเดือน)
+  const pts = data.flatMap(x => x.weeks.filter(w => w.ranks).map(w => ({ label: `${x.short} ส.${w.i + 1}`, ranks: w.ranks })));
+  const series = pts.length ? pts : data.filter(x => x.month).map(x => ({ label: x.short, ranks: x.month }));
+  const narrow = window.innerWidth < 700, W = narrow ? 380 : 720, H = narrow ? 260 : 300, L = narrow ? 60 : 70, R = narrow ? 14 : 20, T = 16, B = 40, n = series.length;
+  const X = k => n < 2 ? (L + W - R) / 2 : L + k * (W - L - R) / (n - 1), Y = r => T + (r - 1) * (H - T - B) / 5;
+  const svg = `<svg class="cl-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟอันดับรายสัปดาห์">
+    ${[1, 2, 3, 4, 5, 6].map(r => `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(r)}" y2="${Y(r)}"/><text x="${L - 12}" y="${Y(r) + 4}" text-anchor="end">อันดับ ${r}</text>`).join('')}
+    ${series.map((p, k) => `<text x="${X(k)}" y="${H - 12}" text-anchor="middle">${esc(p.label)}</text>`).join('')}
+    ${CLEAN_LEVELS.map((l, i) => CLEAN.off.has(l) ? '' : `<g>${n > 1 ? `<polyline fill="none" stroke="${CLEAN_COLORS[i]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${series.map((p, k) => `${X(k)},${Y(p.ranks[i])}`).join(' ')}"/>` : ''}
+      ${series.map((p, k) => `<circle cx="${X(k) + (n < 2 ? (i - 2.5) * 16 : 0)}" cy="${Y(p.ranks[i])}" r="7" fill="${CLEAN_COLORS[i]}" stroke="#fff" stroke-width="2"><title>${l} · ${esc(p.label)} · อันดับ ${p.ranks[i]}</title></circle>`).join('')}</g>`).join('')}
+  </svg>`;
+  const notes = String(cur.m.notes || '').split('\n').map(x => x.trim()).filter(Boolean);
+
+  box.innerHTML = `${admin}
+    ${data.length > 1 ? `<div class="cl-chips" role="group" aria-label="เลือกเดือน">${data.map(x => `<button type="button" class="cl-chip" data-clean-month="${x.key}" aria-pressed="${x === cur}">${esc(x.label)}</button>`).join('')}</div>` : ''}
+    <div class="cl-chips" role="group" aria-label="เลือกช่วงเวลา">${periods.map(x => `<button type="button" class="cl-chip" data-clean-period="${x.id}" aria-pressed="${x === per}">${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</button>`).join('')}
+      ${EDITING && cur.idx >= 0 ? editChip('clean', cur.idx) : ''}</div>
+
+    <section class="cl-sec" aria-labelledby="clTop">
+      <h2 id="clTop">ระดับชั้นสะอาดที่สุด</h2>
+      <p class="sub">${esc(per.label === 'ทั้งเดือน' ? 'ประจำเดือน' + cur.label : `${per.label} (${per.sub}) · ${cur.label}`)}</p>
+      <div class="cl-podium">${ord.map(x => `<div class="cl-pod r${x.r}"><div class="cl-medal">${x.r}</div><h3>${x.l}</h3><p>${levelFull(x.l)}</p>${x.r === 1 ? `<span class="cl-tag">${icon('trophy', 14)} สะอาดที่สุด</span>` : ''}</div>`).join('')}</div>
+      ${best ? `<div class="cl-improved">${icon('trend', 20)}<span><b>พัฒนาขึ้นมากที่สุด:</b> ${best.l} ขึ้นมา ${best.d} อันดับจากครั้งก่อน</span></div>` : ''}
+    </section>
+
+    ${cleanShow('cleanTable') ? `<section class="cl-sec" aria-labelledby="clTable">
+      <h2 id="clTable">ตารางอันดับ</h2>
+      <p class="sub">เรียงจากอันดับ 1 · คะแนนเท่ากันได้อันดับเดียวกัน${prev ? ' · ลูกศรเทียบกับครั้งก่อน' : ''}</p>
+      <div class="cl-table">${rows.map(x => `<div class="cl-row${x.r <= 3 ? ' top' : ''}"><span class="cl-rank">${x.r}${rows.filter(y => y.r === x.r).length > 1 ? '<small>=</small>' : ''}</span>
+        <i class="cl-sw" style="background:${CLEAN_COLORS[x.i]}"></i><span class="cl-name"><h3>${x.l}</h3><p>${levelFull(x.l)}</p></span>${moveTag(x.d)}</div>`).join('')}</div>
+    </section>` : ''}
+
+    ${cleanShow('cleanChart') ? `<section class="cl-sec" aria-labelledby="clChart">
+      <h2 id="clChart">กราฟอันดับรายสัปดาห์</h2>
+      <p class="sub">แตะระดับชั้นเพื่อซ่อนหรือแสดงเส้น · ยิ่งอยู่สูงยิ่งอันดับดี</p>
+      <div class="cl-chart"><div class="cl-lvs">${CLEAN_LEVELS.map((l, i) => `<button type="button" class="cl-lv" data-clean-lv="${l}" aria-pressed="${!CLEAN.off.has(l)}"><i style="background:${CLEAN_COLORS[i]}"></i>${l}</button>`).join('')}</div>
+        <div>${svg}${n < 2 ? '<p class="cl-hint">กราฟจะเป็นเส้นเมื่อมีข้อมูลตั้งแต่ 2 สัปดาห์ขึ้นไป</p>' : ''}</div></div>
+    </section>` : ''}
+
+    ${cleanShow('cleanNotes', 'ซ่อน') && notes.length ? `<section class="cl-sec" aria-labelledby="clNotes">
+      <h2 id="clNotes">บันทึกจากผู้ตรวจ</h2>
+      <ul class="cl-notes">${notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    </section>` : ''}
+
+    <p class="cl-foot">${icon('info', 16)} ประกาศเฉพาะอันดับ ไม่เปิดเผยคะแนน · ข้อมูลถึงวันที่ ${fmtLong(cur.m.asOf)}</p>`;
+}
 /* ---------- ปฏิทินรายเดือน ---------- */
 const CAL_CATS = { 'กิจกรรม': 'act', 'วิชาการ / สอบ': 'exam', 'วันหยุด / วันสำคัญ': 'hol' };
 const calCat = e => CAL_CATS[e.cat] || 'act';
@@ -3251,7 +3458,7 @@ function stepLightbox(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length
 function closeLightbox() { $('#lightbox').hidden = true; document.body.style.overflow = ''; if (LB.last) LB.last.focus({ preventScroll: true }); }
 
 /* ---------- router ---------- */
-const GROUP = { feedback: 'apps', view: 'apps', home: 'home', about: 'about', leaders: 'about', advisors: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
+const GROUP = { feedback: 'apps', view: 'apps', home: 'home', about: 'about', leaders: 'about', advisors: 'about', committees: 'about', news: 'news', article: 'news', events: 'news', gallery: 'news', projects: 'projects', opportunities: 'projects', summaries: 'projects', library: 'projects', clean: 'projects', resources: 'resources', apps: 'apps', contact: 'contact' };
 /* ลิงก์ Google Docs / Sheets / Slides / Forms / Drive → ลิงก์สำหรับฝังในหน้าเว็บ */
 function embedUrl(u) {
   const s = String(u || '').trim();
@@ -3333,6 +3540,7 @@ function route() {
   if (page === 'view') { title = renderViewer(param); if (!title) page = 'notfound'; }
   else if ($('#viewFrame iframe')) $('#viewFrame').innerHTML = '';
   if (!$(`.page[data-page="${page}"]`)) page = 'notfound';
+  if (page === 'clean' && !cleanOn() && !EDITING) page = 'notfound';   // ซ่อนไว้: เห็นเฉพาะผู้ดูแล
   $$('.page').forEach(el => { el.hidden = el.dataset.page !== page; });
   fitLines($(`.page[data-page="${page}"]`));
   setTimeout(refit, 700); setTimeout(refit, 2500);
@@ -3352,6 +3560,7 @@ function route() {
 function refresh() {
   renderNav(); renderStatic(); buildIndex();
   const { page, param } = currentRoute();
+  if (page === 'clean') { const el = $('.page[data-page="clean"]'); if (el && el.hidden === (cleanOn() || EDITING)) { route(); return; } }
   let t;
   if (page === 'article' && !(t = renderArticle(param))) { navigate('#/news', true); return; }
   if (page === 'view' && !(t = renderViewer(param))) { navigate('#/apps', true); return; }
@@ -3382,7 +3591,8 @@ function buildIndex() {
     ['ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน', 'กิจกรรมวิชาการ การแข่งขัน ค่าย ทุนการศึกษา มหาวิทยาลัย', '#/opportunities'],
     ['ทุกสรุปมีค่า', 'สะสมแต้ม ส่งสรุป รางวัล ทำเนียบนักสรุป', '#/summaries'],
     ['คลังความรู้', 'ไฟล์สรุปเนื้อหา แนวข้อสอบ โครงงานรุ่นพี่', '#/library']
-  ].map(([t, d, h]) => ({ t, d, h, type: 'หน้า' }));
+  ].concat(cleanOn() ? [['ห้องเรียนสะอาด ห้องเรียนคุณภาพ', 'อันดับความสะอาดห้องเรียน ม.1–ม.6 ประจำเดือน', '#/clean']] : [])
+   .map(([t, d, h]) => ({ t, d, h, type: 'หน้า' }));
   INDEX = [
     ...pages,
     ...SITE.news.map(n => ({ t: n.title, d: `${fmtShort(n.date)} · ${n.excerpt}`, h: '#/news/' + n.id, type: 'ข่าว' })),
@@ -3453,6 +3663,12 @@ function bind() {
     if (filt && filt.dataset.libType != null) { VIEW.libType = filt.dataset.libType; renderLibrary(); }
     const tab = e.target.closest('.tab');
     if (tab && tab.dataset.when) renderEventList(tab.dataset.when);
+    const clM = e.target.closest('[data-clean-month]');
+    if (clM) { CLEAN.key = clM.dataset.cleanMonth; CLEAN.period = ''; renderClean(); }
+    const clP = e.target.closest('[data-clean-period]');
+    if (clP) { CLEAN.period = clP.dataset.cleanPeriod; renderClean(); }
+    const clL = e.target.closest('[data-clean-lv]');
+    if (clL) { const l = clL.dataset.cleanLv; CLEAN.off.has(l) ? CLEAN.off.delete(l) : CLEAN.off.add(l); renderClean(); }
     const calBtn = e.target.closest('[data-cal]');
     if (calBtn) calGo(+calBtn.dataset.cal);
     const calDay = e.target.closest('[data-cal-day]');
@@ -3773,6 +3989,7 @@ const SECTIONS = {
       ...(SITE.social || []).map((s, i) => ({ k: `social.${i}.url`, label: s.name, type: 'url' })),
       { k: 'links.constitution', label: 'ลิงก์ธรรมนูญสภานักเรียน', type: 'url' },
       { k: 'links.school', label: 'เว็บไซต์โรงเรียน', type: 'url', hint: 'แสดงในเมนู "เกี่ยวกับเรา" ท้ายเว็บ และหน้าติดต่อเรา' },
+      { k: 'cleanVisible', label: 'หน้าห้องเรียนสะอาด', type: 'select', options: ['ซ่อน', 'แสดง'], hint: 'ซ่อน = เห็นเฉพาะผู้ดูแลที่ล็อกอินอยู่ · เปิด/ปิดตาราง กราฟ และบันทึก ได้ที่หน้าห้องเรียนสะอาดโดยตรง' },
       { k: 'calHolidays', label: 'วันหยุดราชการในปฏิทินกิจกรรม', type: 'select', options: ['แสดง', 'ไม่แสดง'], hint: 'ใส่วันหยุดที่วันที่ตายตัวและวันหยุดชดเชยให้อัตโนมัติ · วันหยุดทางพุทธศาสนา (มาฆบูชา วิสาขบูชา ฯลฯ) ให้เพิ่มเองเป็นกิจกรรมประเภท "วันหยุด / วันสำคัญ"' },
       { k: 'credit', label: 'ข้อความขอบคุณท้ายเว็บ', type: 'text' }
     ] },
@@ -3806,6 +4023,18 @@ const SECTIONS = {
       { k: 'time', label: 'เวลา', type: 'text', hint: 'เช่น 08:30–15:30 น. หรือ ทั้งวัน' },
       { k: 'place', label: 'สถานที่', type: 'text' },
       { k: 'desc', label: 'รายละเอียด', type: 'textarea', rows: 3 }
+    ] },
+  clean: { title: 'ห้องเรียนสะอาด', icon: 'trophy', desc: 'อันดับความสะอาด ม.1–ม.6 รายเดือน (เก็บแค่อันดับ ไม่เก็บคะแนน)', list: 'cleanMonths', addLabel: 'เพิ่มเดือน',
+    label: m => { const d = parseDate(m.asOf || todayISO()); return `${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`; },
+    sub: m => `ข้อมูลถึง ${fmtShort(m.asOf)} · ${[m.rank && 'ทั้งเดือน', ...[1, 2, 3, 4, 5].filter(i => m['w' + i]).map(i => 'ส.' + i)].filter(Boolean).join(' ') || 'ยังไม่มีอันดับ'}`,
+    sort: (a, b) => String(b.asOf).localeCompare(String(a.asOf)),
+    blank: () => ({ asOf: todayISO(), rank: '', w1: '', w2: '', w3: '', w4: '', w5: '', notes: '' }),
+    fields: [
+      { k: 'asOf', label: 'ข้อมูลถึงวันที่', type: 'date', required: true, hint: 'บอกว่าเป็นข้อมูลของเดือนไหน และขึ้นท้ายหน้าว่า "ข้อมูลถึงวันที่ …"' },
+      { h: 'อันดับ — ใส่คะแนนรวมจากตาราง ระบบจะเก็บไว้แค่อันดับ' },
+      { k: 'rank', label: 'ทั้งเดือน (คะแนนรวมสะสมถึงวันข้างบน)', type: 'ranks6' },
+      ...[1, 2, 3, 4, 5].map(i => ({ k: 'w' + i, label: `สัปดาห์ที่ ${i}`, type: 'ranks6' })),
+      { k: 'notes', label: 'บันทึกจากผู้ตรวจ (บรรทัดละ 1 ข้อ)', type: 'textarea', rows: 4, hint: 'จะแสดงเมื่อเปิด "บันทึกจากผู้ตรวจ" ที่หน้าห้องเรียนสะอาด' }
     ] },
   gallery: { title: 'ภาพกิจกรรม', icon: 'image', desc: 'อัลบั้มรูปบรรยากาศกิจกรรม', list: 'gallery', addLabel: 'เพิ่มรูป', sortable: true, addTop: true,
     label: g => g.caption || '(ไม่มีคำบรรยาย)', sub: g => g.date ? fmtShort(g.date) : '', thumb: g => g.image || '',
@@ -3929,7 +4158,7 @@ const SECTIONS = {
       { k: 'points.rewards', label: 'รางวัล', type: 'lines', rows: 3, hint: 'หนึ่งบรรทัดต่อหนึ่งข้อ' }
     ] }
 };
-const MENU = ['settings', 'news', 'events', 'gallery', 'projects', 'opportunities', 'library', 'points', 'voices', 'leaders', 'advisors', 'committees', 'resources', 'apps'];
+const MENU = ['settings', 'news', 'events', 'clean', 'gallery', 'projects', 'opportunities', 'library', 'points', 'voices', 'leaders', 'advisors', 'committees', 'resources', 'apps'];
 
 /* ---------- UI ---------- */
 const g0 = guessRepo();
@@ -4209,6 +4438,13 @@ document.addEventListener('click', e => {
     if (idx >= 0) openDrawer({ type: 'form', sec, idx });
     return;
   }
+  const clSet = e.target.closest('[data-clean-set]');
+  if (clSet) {
+    e.preventDefault();
+    const k = clSet.dataset.cleanSet, on = (SITE[k] || clSet.dataset.def) === 'แสดง', name = clSet.textContent.trim();
+    commit(() => { SITE[k] = on ? 'ซ่อน' : 'แสดง'; }, `${on ? 'ซ่อน' : 'แสดง'}${name}แล้ว ✓`, `ห้องเรียนสะอาด: ${on ? 'ซ่อน' : 'แสดง'}${name}`);
+    return;
+  }
   const add = e.target.closest('[data-cms-add]');
   if (add) { e.preventDefault(); NEW_PRESET = add.dataset.cmsDate ? { date: add.dataset.cmsDate } : null; openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' }); return; }
   const del = e.target.closest('[data-edit-del]');
@@ -4385,8 +4621,25 @@ function fieldHTML(f, val) {
       return wrap(`<div class="list-items">${(val || []).map(it => subItemHTML(it, f)).join('')}</div>
         <button type="button" class="btn btn-sm btn-ghost" data-list-add>${icon('plus', 16)} ${esc(f.addLabel || 'เพิ่ม')}</button>`, false);
     case 'number': return wrap(`<input id="${id}" type="number" inputmode="numeric" min="0" step="1" value="${esc(val == null ? '' : val)}">`);
+    case 'ranks6': {
+      const cur = parseRanks(val);
+      return wrap(`<div class="rk6" data-value="${cur ? cur.join(',') : ''}">
+        <div class="rk6-mode"><label><input type="radio" name="${id}" value="score" checked> ใส่คะแนนรวม</label><label><input type="radio" name="${id}" value="rank"> ใส่อันดับเอง</label></div>
+        <div class="rk6-grid">${CLEAN_LEVELS.map((l, i) => `<label><span>${l}</span><input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" placeholder="${cur ? 'อันดับ ' + cur[i] : '–'}"></label>`).join('')}</div>
+        <p class="rk6-out">${cur ? 'อันดับตอนนี้: ' + rankText(cur) : 'ยังไม่มีอันดับ · เว้นว่างได้ถ้ายังไม่มีข้อมูล'}</p>
+        ${cur ? `<button type="button" class="btn btn-sm btn-ghost danger" data-rk6-clear>${icon('trash', 14)} ลบอันดับช่วงนี้</button>` : ''}</div>`, false);
+    }
     default: return wrap(`<input id="${id}" type="text" value="${esc(val || '')}">`);
   }
+}
+/* ช่องอันดับ ม.1–ม.6: คืนค่าเป็นอันดับ เช่น "6,5,3,2,1,3" · '' = ไม่มี · null = กรอกไม่ครบ/ผิด (คะแนนไม่ถูกบันทึก) */
+function readRanks6(box) {
+  const vals = $$('input[data-i]', box).map(x => x.value.trim());
+  if (vals.every(x => x === '')) return box.dataset.value || '';
+  if (vals.some(x => x === '' || isNaN(+x))) return null;
+  const nums = vals.map(Number);
+  if (($('input[type=radio]:checked', box) || {}).value === 'rank') return parseRanks(nums.join(',')) ? nums.join(',') : null;
+  return scoresToRanks(nums).join(',');
 }
 function imageField(val, f) {
   return `<div class="img-field" data-value="${esc(val || '')}" data-max="${f.max || 1600}"${f.png ? ' data-png' : ''}${f.crop ? ` data-crop="${f.crop}"` : ''}>
@@ -4442,6 +4695,7 @@ function collectForm() {
     else if (t === 'url') v = cleanUrl($('input', w).value) || '';
     else if (t === 'body') v = $('textarea', w).value.replace(/\r/g, '').trim();
     else if (t === 'number') { const raw = $('input', w).value.trim(); v = raw === '' ? '' : Math.max(0, Math.round(+raw) || 0); }
+    else if (t === 'ranks6') { const r = readRanks6($('.rk6', w)); if (r === null) errors.push(w); v = r === null ? ($('.rk6', w).dataset.value || '') : r; }
     else v = ($('input, textarea, select', w) || { value: '' }).value.trim();
     if (w.hasAttribute('data-required') && (Array.isArray(v) ? !v.length : (v === '' || v == null))) errors.push(w);
     out[k] = v;
@@ -5109,6 +5363,8 @@ $('#drawer').addEventListener('click', async e => {
   const icr = t.closest('[data-img-crop]'); if (icr) { const bx = icr.closest('.img-field'); return cropExisting(bx, bx.dataset.value, p => setImageValue(bx, p)); }
   const tc = t.closest('.imgs-crop'); if (tc) { const th = tc.closest('.imgs-thumb'); return cropExisting(tc.closest('.imgs-field'), th.dataset.ref, p => { th.outerHTML = thumbHTML(p); }); }
   const ix = t.closest('.imgs-x'); if (ix) { ix.closest('.imgs-thumb').remove(); if (form) form.dirty = true; return; }
+  const rkc = t.closest('[data-rk6-clear]');
+  if (rkc) { const box = rkc.closest('.rk6'); box.dataset.value = ''; $$('input[data-i]', box).forEach(x => { x.value = ''; x.placeholder = '–'; }); $('.rk6-out', box).textContent = 'จะลบอันดับช่วงนี้เมื่อกดบันทึก'; rkc.remove(); if (form) form.dirty = true; return; }
   const la = t.closest('[data-list-add]');
   if (la && form) { const w = la.closest('.d-field'); $('.list-items', w).insertAdjacentHTML('beforeend', subItemHTML({}, form.listDefs[w.dataset.k])); const inp = $('.list-items .sub-item:last-child input', w); if (inp) inp.focus(); return; }
   const sx = t.closest('.sub-x'); if (sx) { sx.closest('.sub-item').remove(); return; }
@@ -5122,6 +5378,8 @@ $('#drawer').addEventListener('change', e => {
   if (form) form.dirty = true;
 });
 $('#drawer').addEventListener('input', e => {
+  const rk = e.target.closest('.rk6');
+  if (rk) { const r = readRanks6(rk); $('.rk6-out', rk).textContent = r === null ? 'กรอกให้ครบทั้ง 6 ระดับชั้น (ตัวเลขเท่านั้น)' : r ? 'อันดับที่จะบันทึก: ' + rankText(parseRanks(r)) : 'ยังไม่มีอันดับ'; }
   if (e.target.matches('[data-ib-pts]')) { INBOX.pts[e.target.closest('[data-ib]').dataset.ib] = e.target.value; return; }
   if (e.target.matches('[data-fb-reply]')) { fbSetDraft(e.target, { reply: e.target.value }); return; }
   if (e.target.matches('[data-fb-pubtext]')) { fbSetDraft(e.target, { pubText: e.target.value }); return; }

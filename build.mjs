@@ -79,6 +79,7 @@ for (const p of pages) {
     continue;
   }
   if (NO_INDEX.has(p.page)) continue;
+  if (p.page === 'clean' && content.cleanVisible !== 'แสดง') continue;   // ห้องเรียนสะอาดที่ซ่อนไว้: ไม่สร้างหน้า ไม่ใส่ใน sitemap
   write(p.page + '.html', render({ urlPath: '/' + p.page, title: `${p.title} | ${brand}`, desc: p.desc || `${p.title} — ${homeDesc}` }));
   sitemap.push({ loc: `${SITE_URL}/${p.page}`, pri: '0.7' });
 }
