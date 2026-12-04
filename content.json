@@ -441,10 +441,10 @@
       "url": "#"
     }
   ],
-  "_updated": 1796396149820,
+  "_updated": 1796396161716,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
-  "cleanTable": "ซ่อน",
+  "cleanTable": "แสดง",
   "cleanChart": "แสดง",
   "cleanNotes": "ซ่อน",
   "cleanMonths": [
