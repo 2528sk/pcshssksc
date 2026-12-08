@@ -1014,6 +1014,8 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .lib-cover{position:relative;display:block;margin:-22px -22px 10px;aspect-ratio:4/3;padding:0;border:0;border-bottom:1px solid var(--line);background:var(--cream-dk);cursor:zoom-in;overflow:hidden}
 .lib-cover img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain;filter:drop-shadow(0 8px 16px rgba(29,52,97,.22));transition:transform .25s}
 .lib-cover:hover img{transform:scale(1.03)}
+.lib-cover.is-file{cursor:pointer}
+.lib-cover-tag{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(29,52,97,.86);color:#fff;font-family:var(--sans);font-size:12.5px;line-height:1.4}
 .lib-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:220px;border:2px dashed var(--line);background:transparent;color:var(--navy);font-family:var(--sans);font-size:17px;cursor:pointer}
 .lib-add:hover{border-color:var(--navy);background:var(--paper)}
 .lib-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
@@ -2372,7 +2374,11 @@ document.addEventListener('error', e => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement)) return;
   const src = img.getAttribute('src') || '';
-  if (!/^uploads\//.test(src)) return;
+  if (!/^uploads\//.test(src)) {
+    const lc = img.closest('.lib-cover');   // ภาพตัวอย่างจากภายนอกโหลดไม่ได้ (เช่น ไฟล์ Drive ไม่ได้เปิดสาธารณะ) → ไม่แสดงปก
+    if (lc) { const card = lc.closest('.lib'); if (card) card.classList.remove('has-cover'); lc.remove(); }
+    return;
+  }
   const n = +(img.dataset.retry || 0);
   if (n >= 8) return;
   img.dataset.retry = n + 1;
@@ -2843,18 +2849,29 @@ function renderOpportunities() {
   $('#homeOppsWrap').hidden = !open.length;
   $('#homeOpps').innerHTML = open.slice(0, 3).map(oppCard).join('');
 }
-/* ภาพปก: ใช้ช่อง "ภาพปก" ก่อน ถ้าไม่มีแต่ไฟล์เป็นรูป ใช้รูปแรกเป็นปกให้อัตโนมัติ */
+/* ภาพปก: 1) ช่อง "ภาพปก" ที่ใส่เอง 2) หน้าแรกของ PDF (สร้างไว้ตอนบันทึก) 3) ไฟล์ที่เป็นรูป 4) ภาพตัวอย่างจาก Google Drive */
 const isImgUrl = u => /\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(String(u || ''));
+const isLocalPdf = u => /^uploads\/[^?#]+\.pdf$/i.test(String(u || ''));
+function driveId(u) {
+  const m = String(u || '').match(/^https?:\/\/(?:drive|docs)\.google\.com\/(?:(?:file|document|presentation|spreadsheets|drawings)\/(?:u\/\d+\/)?d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);
+  return m ? m[1] : '';
+}
 function libCover(x) {
   if (x.cover) return x.cover;
-  return [x.url, ...(Array.isArray(x.files) ? x.files.map(f => f && f.url) : [])].find(isImgUrl) || '';
+  if (x.thumb) return x.thumb;
+  const img = [x.url, ...(Array.isArray(x.files) ? x.files.map(f => f && f.url) : [])].find(isImgUrl);
+  if (img) return img;
+  const id = driveId(x.url);
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1000` : '';
 }
 function libCard(x) {
   const t = x.type || 'สรุปเนื้อหา', pts = Math.max(0, +x.points || 0);
   const meta = [x.subject, x.grade, x.year ? 'ปีการศึกษา ' + x.year : ''].filter(Boolean);
-  const i = SITE.library.indexOf(x), cov = libCover(x);
+  const i = SITE.library.indexOf(x), cov = libCover(x), zoom = !!x.cover || !hasLink(x.url);
+  const covImg = cov ? `<img ${imgAttrs(cov, '')}${/^https:\/\/drive\.google\.com\//.test(cov) ? ' referrerpolicy="no-referrer"' : ''}>` : '';
   return `<article class="lib${cov ? ' has-cover' : ''}" data-type="${esc(t)}">${editChip('library', i)}
-    ${cov ? `<button type="button" class="lib-cover" data-lightbox="lib:${i}" data-index="0" aria-label="ดูภาพปกขนาดใหญ่: ${esc(x.title)}"><img ${imgAttrs(cov, '')}></button>` : ''}
+    ${!cov ? '' : zoom ? `<button type="button" class="lib-cover" data-lightbox="lib:${i}" data-index="0" aria-label="ดูภาพปกขนาดใหญ่: ${esc(x.title)}">${covImg}</button>`
+      : `<a class="lib-cover is-file" ${linkAttrs(x.url)} aria-label="เปิดไฟล์: ${esc(x.title)}">${covImg}<span class="lib-cover-tag">${icon('eye', 13)} ตัวอย่างหน้าแรก</span></a>`}
     <div class="lib-head"><span class="lib-ic">${icon(LIB_TYPES[t] || 'file', 22)}</span><span class="lib-type">${esc(t)}</span>${pts ? `<span class="lib-pts">+${pts} แต้ม</span>` : ''}</div>
     <h3>${esc(x.title)}</h3>
     ${meta.length ? `<p class="lib-meta">${meta.map(esc).join(' · ')}</p>` : ''}
@@ -4155,13 +4172,23 @@ const SECTIONS = {
   library: { title: 'คลังความรู้', icon: 'book', desc: 'ไฟล์สรุป แนวข้อสอบ โครงงาน นวัตกรรม และแต้มของผู้ส่ง', list: 'library', addLabel: 'เพิ่มไฟล์', addTop: true,
     label: x => x.title, sub: x => [x.type, x.subject, x.author, +x.points ? '+' + x.points + ' แต้ม' : ''].filter(Boolean).join(' · '),
     blank: () => ({ title: '', type: 'สรุปเนื้อหา', subject: '', grade: '', year: '', cover: '', url: '', desc: '', author: '', points: '' }),
+    /* ไฟล์ PDF ในเว็บที่ไม่มีภาพปก → สร้างปกจากหน้าแรกให้ · เปลี่ยนไฟล์ = สร้างใหม่ */
+    prepare: async (out, f) => {
+      const old = f.idx === 'new' ? {} : (SITE.library[f.idx] || {});
+      out.thumb = !out.cover && old.url === out.url ? (old.thumb || '') : '';
+      if (!out.cover && !out.thumb && isLocalPdf(out.url)) {
+        toast('กำลังสร้างภาพปกจากหน้าแรกของ PDF…');
+        out.thumb = await pdfThumb(out.url, out.url.replace(/[^/]*$/, '') + newId('cover-') + '.jpg', f);
+      }
+    },
+    after: item => { if (!item.thumb) delete item.thumb; },
     fields: [
       { k: 'title', label: 'ชื่อไฟล์', type: 'text', required: true },
       { k: 'type', label: 'ประเภท', type: 'select', options: Object.keys(LIB_TYPES) },
       { k: 'subject', label: 'วิชา', type: 'text', hint: 'พิมพ์ชื่อวิชาให้เหมือนกันทุกครั้ง จะได้กรองตามวิชาได้' },
       { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ม.4' },
       { k: 'year', label: 'ปีการศึกษา (สำหรับโครงงาน/นวัตกรรม)', type: 'text' },
-      { k: 'cover', label: 'ภาพปก / โปสเตอร์', type: 'image', max: 2000, hint: 'ขึ้นด้านบนของการ์ด แตะแล้วดูขนาดใหญ่ได้ · ถ้าไฟล์เป็นรูปอยู่แล้ว เว้นว่างได้ ระบบใช้รูปแรกเป็นปกให้' },
+      { k: 'cover', label: 'ภาพปก / โปสเตอร์', type: 'image', max: 2000, hint: 'ขึ้นด้านบนของการ์ด แตะแล้วดูขนาดใหญ่ได้ · เว้นว่างได้: ไฟล์ PDF ที่ส่งผ่านเว็บ ไฟล์รูป และลิงก์ Google Drive (ที่เปิดให้ทุกคนดูได้) จะใช้หน้าแรกเป็นปกให้อัตโนมัติ' },
       { k: 'url', label: 'ลิงก์ไฟล์', type: 'url', hint: 'เช่น ลิงก์ Google Drive ที่ตั้งค่าให้ทุกคนที่มีลิงก์ดูได้ · มีแค่โปสเตอร์ก็เว้นว่างได้' },
       { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
       { h: 'ทุกสรุปมีค่า' },
@@ -4735,6 +4762,7 @@ async function saveForm() {
     return toast('กรุณากรอกช่องที่มีเครื่องหมาย * ให้ครบ');
   }
   const f = form, s = SECTIONS[f.k];
+  if (s.prepare) { f.busy++; try { await s.prepare(out, f); } finally { f.busy--; } }
   const label = s.single ? '' : (out.title || out.name || out.caption || '');
   const message = s.single ? `แก้ไข${s.title}` : `${f.idx === 'new' ? 'เพิ่ม' : 'แก้ไข'}${s.title}${label ? ': ' + label : ''}`;
   const ok = await commit(() => {
@@ -4752,6 +4780,34 @@ function cleanupForm() {
   const refs = collectRefs(SITE);
   form.uploaded.forEach(p => { if (!refs.has(p)) { PENDING.delete(p); delete LOCAL_IMAGES[p]; } });
   form = null;
+}
+/* ภาพปกจากหน้าแรกของ PDF: ใช้ pdf.js ที่อยู่ในเว็บ (vendor/pdfjs) โหลดเฉพาะตอนผู้ดูแลบันทึก */
+let PDFJS = null;
+const pdfjsUrl = f => new URL('vendor/pdfjs/' + f, document.baseURI).href;
+async function pdfFirstPage(bytes, width = 900) {
+  if (!PDFJS) {
+    PDFJS = await import(pdfjsUrl('pdf.min.js'));
+    PDFJS.GlobalWorkerOptions.workerSrc = pdfjsUrl('pdf.worker.min.js');
+  }
+  const task = PDFJS.getDocument({ data: bytes, isEvalSupported: false, wasmUrl: pdfjsUrl('wasm/') });
+  try {
+    const doc = await task.promise;
+    const page = await doc.getPage(1), v1 = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: Math.min(3, width / v1.width) });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvas: c, canvasContext: ctx, viewport: vp }).promise;
+    return c.toDataURL('image/jpeg', 0.82);
+  } finally { task.destroy(); }
+}
+/* สร้างไฟล์ภาพปก (รอบันทึกขึ้น GitHub พร้อมการบันทึกครั้งนี้) · คืน path หรือ '' ถ้าสร้างไม่ได้ */
+async function pdfThumb(src, path, f) {
+  try {
+    const r = await fetch(LOCAL_IMAGES[src] || src); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await pdfFirstPage(new Uint8Array(await r.arrayBuffer()));
+    LOCAL_IMAGES[path] = data; PENDING.add(path); if (f) f.uploaded.add(path);
+    return path;
+  } catch (e) { console.warn('สร้างภาพปกจาก PDF ไม่ได้:', e); return ''; }
 }
 function cropAspectFor(box) {
   const c = box.dataset.crop;
@@ -5109,7 +5165,7 @@ async function ibToggle(input) {
   INBOX.busy[id] = true; INBOX.keep.add(id);
   if (want) {
     const pts = Math.max(0, Math.round(+(INBOX.pts[id] ?? defaultPts()) || 0));
-    const pub = [];
+    const pub = []; let thumb = '';
     try {
       /* คัดลอกไฟล์จาก repo ส่วนตัวไปไว้ในเว็บ (uploads/summaries/…) */
       const gh = inboxGH();
@@ -5120,16 +5176,20 @@ async function ibToggle(input) {
         LOCAL_IMAGES[path] = `data:${fl.mime};base64,${String(b.content || '').replace(/\s/g, '')}`; PENDING.add(path);
         pub.push({ name: fl.name, url: path });
       }
+      const pdf = pub.length && /\.pdf$/i.test(pub[0].url) ? pub[0] : null;   // ไฟล์แรกเป็น PDF → ใช้หน้าแรกเป็นปก (ไฟล์แรกเป็นรูป → ใช้รูปนั้น)
+      if (pdf) { setIbMsg(id, 'กำลังสร้างภาพปกจากหน้าแรก…'); renderInbox(); thumb = await pdfThumb(pdf.url, `${CMS.uploadDir}summaries/${id}/cover.jpg`); }
       setIbMsg(id, 'กำลังบันทึกขึ้นเว็บ…'); renderInbox();
       const ok = await commit(() => {
         SITE.library = (SITE.library || []).filter(l => l.submissionId !== id);
         const item = { title: x.title, type: x.type || 'สรุปเนื้อหา', subject: x.subject || '', grade: x.grade || '', year: '', url: pub.length ? pub[0].url : (x.link || ''), desc: x.note || '', author: x.name || '', points: pts, submissionId: id };
         if (pub.length > 1) item.files = pub;
+        if (thumb) item.thumb = thumb;
         SITE.library.unshift(item);
       }, 'แสดงบนเว็บแล้ว ✓', `เผยแพร่สรุป: ${x.title}`);
       setIbMsg(id, ok ? '' : 'บันทึกขึ้นเว็บไม่สำเร็จ ลองใหม่อีกครั้ง', !ok);
     } catch (e) { setIbMsg(id, errMsg(e), true); }
     pub.forEach(p => { PENDING.delete(p.url); delete LOCAL_IMAGES[p.url]; });
+    if (thumb) { PENDING.delete(thumb); delete LOCAL_IMAGES[thumb]; }
   } else {
     setIbMsg(id, 'กำลังนำออกจากเว็บ…'); renderInbox();
     const ok = await commit(() => { SITE.library = (SITE.library || []).filter(l => l.submissionId !== id); }, 'ซ่อนจากเว็บแล้ว ✓', `ซ่อนสรุป: ${x.title}`);

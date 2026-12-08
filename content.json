@@ -51,6 +51,7 @@
       "grade": "ม.5/7",
       "year": "",
       "url": "uploads/summaries/20261129-004048-hpdd7y/01-PNS.pdf",
+      "thumb": "uploads/summaries/20261129-004048-hpdd7y/cover.jpg",
       "desc": "PNS ชีวะม.5",
       "author": "สิริกร เสริมทอง",
       "points": 10,
@@ -444,7 +445,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796654558885,
+  "_updated": 1796732313641,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
