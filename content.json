@@ -45,6 +45,19 @@
   "opportunities": [],
   "library": [
     {
+      "title": "แพนเค้กไข่ผํา Pancake Enriched with Wolffia",
+      "type": "นวัตกรรม",
+      "subject": "นวัตกรรม",
+      "grade": "ม.4",
+      "year": "2568",
+      "cover": "",
+      "url": "uploads/library/2026-12/mxeqn7h5t2wz/file-rxyr.pdf",
+      "desc": "",
+      "author": "คณะกรรมการนักเรียน",
+      "points": "",
+      "thumb": "uploads/library/2026-12/mxeqn7h5t2wz/cover-mxeqne3u7x88.jpg"
+    },
+    {
       "title": "อินดิเคเตอร์แบบกระดาษจากสารสกัดเปลือกแก้วมังกร ลูกหม่อนและข้าวไรซ์เบอร์รี่ เพื่อนำไปทดสอบความเน่าเสียของเนื้อสัตว์)",
       "type": "โครงงาน",
       "subject": "โครงงาน",
@@ -516,7 +529,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796736331171,
+  "_updated": 1796736717574,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
