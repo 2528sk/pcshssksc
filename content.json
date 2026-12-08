@@ -45,6 +45,18 @@
   "opportunities": [],
   "library": [
     {
+      "title": "โครงงานการเปรียบเทียบประสิทธิภาพความคงทนของสีย้อมผ้าจากธรรมชาติ",
+      "type": "โครงงาน",
+      "subject": "โครงงาน",
+      "grade": "ม.3",
+      "year": "2569",
+      "cover": "",
+      "url": "https://drive.google.com/file/d/1QZFxLUwq3pMSiCMkNzGp-ypQH83f-8sB/view?usp=drivesdk",
+      "desc": "",
+      "author": "",
+      "points": ""
+    },
+    {
       "title": "การเปรียบเทียบประสิทธิภาพในการดูดซับน้ำมันโดยใช้ใยกาบกล้วยและใยมะพร้าว",
       "type": "โครงงาน",
       "subject": "โครงงาน",
@@ -456,7 +468,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796733172240,
+  "_updated": 1796733262911,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
