@@ -840,6 +840,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .upf-btn{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);background:var(--paper);color:var(--navy);cursor:pointer;flex:none}
 .upf-list li:first-child [data-upf-up]{visibility:hidden}
 .upf-btn.danger{color:#b3352b}
+.upf-status.err{color:#b3352b;font-weight:600}
 @media (max-width:520px){.rk6-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .d-h:first-child{border-top:0;padding-top:0}
 .d-label{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
@@ -3886,19 +3887,27 @@ const normDir = d => String(d || '').trim().replace(/^\/+|\/+$/g, '');
 function makeGH(s) {
   const base = `https://api.github.com/repos/${encodeURIComponent(s.owner)}/${encodeURIComponent(s.repo)}`;
   const repoPath = p => (normDir(s.dir) ? normDir(s.dir) + '/' : '') + p;
+  /* GitHub ขัดข้องชั่วคราว (5xx) หรือเน็ตหลุด → ลองใหม่อัตโนมัติ (คำสั่งทั้งหมดในนี้ส่งซ้ำได้อย่างปลอดภัย) */
   async function api(path, opts = {}) {
-    let res;
-    try {
-      res = await fetch(base + path, {
-        method: opts.method || 'GET', cache: 'no-store',
-        headers: Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + s.token, 'X-GitHub-Api-Version': '2022-11-28' },
-          opts.body ? { 'Content-Type': 'application/json' } : {}, opts.headers || {}),
-        body: opts.body ? JSON.stringify(opts.body) : undefined
-      });
-    } catch (e) { throw code('network'); }
-    if (!res.ok) { const e = code('github-' + res.status); e.status = res.status; try { e.detail = (await res.json()).message; } catch (x) { /* ignore */ } throw e; }
-    if (opts.raw) return res.text();
-    return res.status === 204 ? null : res.json();
+    const body = opts.body ? JSON.stringify(opts.body) : undefined, waits = [1500, 4000, 8000].slice(0, opts.retries ?? 2);
+    for (let attempt = 0; ; attempt++) {
+      let res;
+      try {
+        res = await fetch(base + path, {
+          method: opts.method || 'GET', cache: 'no-store',
+          headers: Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + s.token, 'X-GitHub-Api-Version': '2022-11-28' },
+            body ? { 'Content-Type': 'application/json' } : {}, opts.headers || {}),
+          body
+        });
+      } catch (e) {
+        if (attempt < waits.length) { await new Promise(r => setTimeout(r, waits[attempt])); continue; }
+        throw code('network');
+      }
+      if (res.status >= 500 && attempt < waits.length) { await new Promise(r => setTimeout(r, waits[attempt])); continue; }
+      if (!res.ok) { const e = code('github-' + res.status); e.status = res.status; try { e.detail = (await res.json()).message; } catch (x) { /* ignore */ } throw e; }
+      if (opts.raw) return res.text();
+      return res.status === 204 ? null : res.json();
+    }
   }
   const refPath = b => `/git/refs/heads/${segs(b)}`;
   return {
@@ -3910,7 +3919,7 @@ function makeGH(s) {
       catch (e) { if (e.status === 404) return null; throw e; }
     },
     /* files: [{path, text}] | [{path, base64}] | [{path, delete:true}] — ทั้งหมดรวมเป็น commit เดียว */
-    async commit(message, files) {
+    async commit(message, files, onFile) {
       for (let attempt = 0; ; attempt++) {
         const ref = await api(`/git/ref/heads/${segs(s.branch)}`);
         const head = ref.object.sha;
@@ -3919,7 +3928,13 @@ function makeGH(s) {
         for (const f of files) {
           const path = repoPath(f.path);
           if (f.delete) tree.push({ path, mode: '100644', type: 'blob', sha: null });
-          else if (f.base64 != null) { const b = await api('/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } }); tree.push({ path, mode: '100644', type: 'blob', sha: b.sha }); }
+          else if (f.base64 != null) {
+            if (onFile) onFile(f);
+            let b;
+            try { b = await api('/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' }, retries: 3 }); }
+            catch (e) { e.file = f.path; e.bytes = Math.floor(f.base64.length * 3 / 4); throw e; }
+            tree.push({ path, mode: '100644', type: 'blob', sha: b.sha });
+          }
           else tree.push({ path, mode: '100644', type: 'blob', content: f.text });
         }
         let t;
@@ -3999,6 +4014,8 @@ function errMsg(e) {
   if (/missing/.test(c)) return 'กรุณากรอกข้อมูลให้ครบทุกช่อง';
   if (/weak-password/.test(c)) return 'รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร';
   if (/mismatch/.test(c)) return 'รหัสผ่านทั้งสองช่องไม่ตรงกัน';
+  if (e && e.file && (st >= 500 || /network/.test(c))) return `อัปโหลด “${fileLabel(e.file)}” (${fmtSize(e.bytes || 0)}) ขึ้น GitHub ไม่สำเร็จ — กดบันทึกอีกครั้ง ถ้ายังไม่ได้ ให้ลดขนาดไฟล์ หรืออัปโหลดไว้ใน Google Drive แล้ววางลิงก์แทน (ภาพปกจะขึ้นให้เอง)`;
+  if (st >= 500) return `GitHub ขัดข้องชั่วคราว (รหัส ${st}) — รอสักครู่แล้วกดบันทึกอีกครั้ง`;
   if (st === 401) return 'โทเคน GitHub ไม่ถูกต้อง หมดอายุ หรือถูกยกเลิกแล้ว';
   if (st === 403) return /rate limit/i.test((e && e.detail) || '') ? 'เรียกใช้ GitHub บ่อยเกินไป กรุณารอสักครู่' : 'โทเคนไม่มีสิทธิ์เขียนไฟล์ใน repo นี้ (ต้องให้สิทธิ์ Contents: Read and write)';
   if (st === 404) return 'ไม่พบ repository หรือ branch นี้ หรือโทเคนไม่ได้รับสิทธิ์เข้าถึง repo นี้';
@@ -4443,6 +4460,9 @@ function setUser(u) {
 }
 
 /* ---------- บันทึกขึ้น GitHub (หนึ่งครั้ง = หนึ่ง commit) ---------- */
+let LAST_SAVE_ERR = null;
+/* ชื่อไฟล์ที่ผู้ใช้เห็น (ไฟล์ที่เพิ่งเลือกในฟอร์มอัปโหลด) */
+const fileLabel = p => { const li = [...document.querySelectorAll('.upf-list li')].find(x => x.dataset.url === p); return li ? li.dataset.name : String(p).split('/').pop(); };
 async function commit(mutate, okMsg = 'บันทึกแล้ว ✓', message = 'อัปเดตเนื้อหาเว็บไซต์') {
   if (saving) { toast('กำลังบันทึกอยู่ กรุณารอสักครู่'); return false; }
   if (!GH) { toast('กรุณาเข้าสู่ระบบอีกครั้ง'); return false; }
@@ -4458,13 +4478,18 @@ async function commit(mutate, okMsg = 'บันทึกแล้ว ✓', mess
     const files = [{ path: CMS.contentFile, text: json }];
     PENDING.forEach(p => { if (after.has(p) && LOCAL_IMAGES[p]) files.push({ path: p, base64: LOCAL_IMAGES[p].split(',')[1] }); });
     before.forEach(p => { if (!after.has(p) && !PENDING.has(p)) files.push({ path: p, delete: true }); });
-    await GH.commit(`${message} — แก้ผ่านหน้าเว็บโดย ${SESSION.user}`, files);
+    const big = files.filter(f => f.base64 && f.base64.length > 1400000);
+    await GH.commit(`${message} — แก้ผ่านหน้าเว็บโดย ${SESSION.user}`, files, f => {
+      const k = big.indexOf(f); if (k >= 0) toast(`กำลังอัปโหลด ${fileLabel(f.path)} (${fmtSize(f.base64.length * 3 / 4)})${big.length > 1 ? ` · ${k + 1}/${big.length}` : ''}…`);
+    });
+    LAST_SAVE_ERR = null;
     files.forEach(f => { if (f.base64) PENDING.delete(f.path); });
     cacheContent();
     refresh(); toast(okMsg + ' · เว็บจริงจะอัปเดตภายในประมาณ 1 นาที');
     return true;
   } catch (e) {
     const old = JSON.parse(backup); Object.keys(SITE).forEach(k => delete SITE[k]); Object.assign(SITE, old);
+    LAST_SAVE_ERR = e;
     refresh(); toast(errMsg(e)); console.error(e);
     return false;
   } finally { saving = false; document.body.classList.remove('cms-saving'); }
@@ -4826,7 +4851,9 @@ async function saveForm() {
     if (s.after) s.after(item);
     if (f.idx === 'new') { if (s.addTop) arr.unshift(item); else arr.push(item); } else arr[f.idx] = item;
   }, s.single ? 'บันทึกการตั้งค่าแล้ว ✓' : (f.idx === 'new' ? `เพิ่ม${s.title}แล้ว ✓` : 'บันทึกการแก้ไขแล้ว ✓'), message);
-  if (ok) { f.uploaded.clear(); f.dirty = false; back(); }
+  if (ok) { f.uploaded.clear(); f.dirty = false; back(); return; }
+  const st = $('#dForm .upf-status');
+  if (st && LAST_SAVE_ERR) { st.textContent = errMsg(LAST_SAVE_ERR); st.classList.add('err'); st.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 }
 function cleanupForm() {
   if (!form) return;
@@ -4865,7 +4892,7 @@ async function handleUpFiles(input) {
     } catch (e) { msgs.push(`${file.name}: อ่านไฟล์ไม่ได้`); }
     finally { f.busy--; }
   }
-  status.textContent = msgs.join(' · ') || (files.length ? 'เพิ่มไฟล์แล้ว · ไฟล์จะขึ้นเว็บเมื่อกดบันทึก' : '');
+  status.classList.remove('err'); status.textContent = msgs.join(' · ') || (files.length ? 'เพิ่มไฟล์แล้ว · ไฟล์จะขึ้นเว็บเมื่อกดบันทึก' : '');
 }
 /* ภาพปกจากหน้าแรกของ PDF: ใช้ pdf.js ที่อยู่ในเว็บ (vendor/pdfjs) โหลดเฉพาะตอนผู้ดูแลบันทึก */
 let PDFJS = null;
