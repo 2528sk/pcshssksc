@@ -55,19 +55,6 @@
       "desc": "",
       "author": "คณะกรรมการนักเรียน",
       "points": ""
-    },
-    {
-      "title": "สรุปชีวะ PNS (ตัวอย่าง)",
-      "type": "สรุปเนื้อหา",
-      "subject": "ชีววิทยา",
-      "grade": "ม.5/7",
-      "year": "",
-      "url": "uploads/summaries/20261129-004048-hpdd7y/01-PNS.pdf",
-      "thumb": "uploads/summaries/20261129-004048-hpdd7y/cover.jpg",
-      "desc": "PNS ชีวะม.5",
-      "author": "สิริกร เสริมทอง",
-      "points": 10,
-      "submissionId": "20261129-004048-hpdd7y"
     }
   ],
   "voices": [],
@@ -457,7 +444,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796732933025,
+  "_updated": 1796732979113,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
