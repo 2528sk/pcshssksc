@@ -32,11 +32,12 @@ const isAllowedOrigin = o => ALLOWED_ORIGINS.includes(o) || ALLOWED_ORIGIN_PATTE
 
 const MAX_FILES = 10;
 const MAX_BYTES = 10 * 1024 * 1024;   // ขนาดไฟล์รวมต่อการส่งหนึ่งครั้ง (10 MB)
-const TYPES = ['สรุปเนื้อหา', 'แนวข้อสอบ', 'โครงงาน'];
+const TYPES = ['สรุปเนื้อหา', 'แนวข้อสอบ', 'โครงงาน', 'นวัตกรรม'];
+const LEVELS = ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
 const EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic' };
 const FB_CATS = ['ไอเดีย', 'แจ้งปัญหา', 'ชื่นชม', 'อื่น ๆ'];
 const FB_MAX_FILES = 3;
-const VERSION = 4;
+const VERSION = 5;
 const te = new TextEncoder();
 
 export default {
@@ -135,6 +136,7 @@ async function finish(request, env) {
     title: clean(r.title, 150),
     subject: clean(r.subject, 60),
     type: TYPES.includes(r.type) ? r.type : TYPES[0],
+    level: LEVELS.includes(r.level) ? r.level : '',
     note: clean(r.note, 1000, true),
     link: cleanLink(r.link),
     files: []
