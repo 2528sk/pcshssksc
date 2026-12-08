@@ -45,6 +45,18 @@
   "opportunities": [],
   "library": [
     {
+      "title": "โครงงานน้ำยาขจัดคราบจากเปลือกสัปปะรด",
+      "type": "โครงงาน",
+      "subject": "โครงงาน",
+      "grade": "ม.3",
+      "year": "2569",
+      "cover": "",
+      "url": "https://drive.google.com/file/d/1DLqHLNOXPfzzLTYHTnajZu7dU8-u6zow/view?usp=drivesdk",
+      "desc": "",
+      "author": "คณะกรรมการนักเรียน",
+      "points": ""
+    },
+    {
       "title": "สรุปชีวะ PNS (ตัวอย่าง)",
       "type": "สรุปเนื้อหา",
       "subject": "ชีววิทยา",
@@ -445,7 +457,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796732313641,
+  "_updated": 1796732933025,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
