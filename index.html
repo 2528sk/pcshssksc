@@ -826,6 +826,16 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .rk6-grid input{width:100%;min-width:0;padding:8px 4px;text-align:center;font-size:16px}
 .rk6-out{font-family:var(--sans);font-size:14px;color:var(--navy)}
 .rk6 .btn{align-self:flex-start}
+.upf{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.upf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;width:100%}
+.upf-list:empty{display:none}
+.upf-list li{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;background:#fff;border:1px solid var(--line);font-family:var(--sans);font-size:15px;color:var(--navy)}
+.upf-list li:first-child{border-color:var(--navy);box-shadow:inset 3px 0 0 var(--orange)}
+.upf-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upf-list small{color:var(--muted);font-size:13px;white-space:nowrap}
+.upf-btn{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);background:var(--paper);color:var(--navy);cursor:pointer;flex:none}
+.upf-list li:first-child [data-upf-up]{visibility:hidden}
+.upf-btn.danger{color:#b3352b}
 @media (max-width:520px){.rk6-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .d-h:first-child{border-top:0;padding-top:0}
 .d-label{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
@@ -2877,7 +2887,7 @@ function libCard(x) {
     ${meta.length ? `<p class="lib-meta">${meta.map(esc).join(' · ')}</p>` : ''}
     ${x.desc ? `<p class="lib-desc">${esc(x.desc)}</p>` : ''}
     ${x.author ? `<p class="lib-author">${icon('users', 15)}โดย ${esc(x.author)}</p>` : ''}
-    ${Array.isArray(x.files) && x.files.length > 1 ? `<p class="lib-files">${x.files.map((fl, i) => `<a ${linkAttrs(fl.url)}>${icon(/\.pdf$/i.test(fl.url || '') ? 'file' : 'image', 14)}ไฟล์ ${i + 1}</a>`).join('')}</p>` : ''}
+    ${Array.isArray(x.files) && x.files.length > 1 ? `<p class="lib-files">${x.files.map((fl, i) => `<a ${linkAttrs(fl.url)}>${icon(/\.pdf$/i.test(fl.url || '') ? 'file' : isImgUrl(fl.url) ? 'image' : 'link', 14)}${/^https?:/i.test(fl.url || '') ? 'ลิงก์' : 'ไฟล์ ' + (i + 1)}</a>`).join('')}</p>` : ''}
     ${hasLink(x.url) || cov ? `<div class="lib-btns">${hasLink(x.url) ? `<a class="btn btn-sm" ${linkAttrs(x.url)}>เปิดไฟล์${Array.isArray(x.files) && x.files.length > 1 ? 'แรก' : ''} ${icon('external', 15)}</a>` : ''}${cov && !hasLink(x.url) ? `<button type="button" class="btn btn-sm" data-lightbox="lib:${i}" data-index="0">${icon('image', 15)} ดู${t === 'นวัตกรรม' ? 'โปสเตอร์' : 'ภาพปก'}</button>` : ''}</div>` : ''}
   </article>`;
 }
@@ -2954,9 +2964,9 @@ async function prepImage(file) {
   const url = URL.createObjectURL(file);
   let img;
   try { img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
-  catch (e) { URL.revokeObjectURL(url); return { data: await readB64(file), size: file.size, thumb: '' }; }   // เบราว์เซอร์เปิดรูปนี้ไม่ได้ ส่งไฟล์เดิม
+  catch (e) { URL.revokeObjectURL(url); return { data: await readB64(file), size: file.size, thumb: '', mime: file.type }; }   // เบราว์เซอร์เปิดรูปนี้ไม่ได้ ส่งไฟล์เดิม
   const MAX = 2600, big = Math.max(img.naturalWidth, img.naturalHeight);
-  if (file.size <= 1.5 * 1048576 && big <= MAX && /jpe?g|png|webp|gif/i.test(file.type)) return { data: await readB64(file), size: file.size, thumb: url };
+  if (file.size <= 1.5 * 1048576 && big <= MAX && /jpe?g|png|webp|gif/i.test(file.type)) return { data: await readB64(file), size: file.size, thumb: url, mime: file.type };
   let scale = Math.min(1, MAX / big), blob = null;
   for (let a = 0; a < 4; a++) {
     const c = document.createElement('canvas');
@@ -2967,8 +2977,8 @@ async function prepImage(file) {
     scale *= 0.8;
   }
   URL.revokeObjectURL(url);
-  if (!blob) return { data: await readB64(file), size: file.size, thumb: '' };
-  return { data: await readB64(blob), size: blob.size, thumb: URL.createObjectURL(blob) };
+  if (!blob) return { data: await readB64(file), size: file.size, thumb: '', mime: file.type };
+  return { data: await readB64(blob), size: blob.size, thumb: URL.createObjectURL(blob), mime: 'image/jpeg' };
 }
 async function addSubFiles(list) {
   subError('');
@@ -4175,21 +4185,26 @@ const SECTIONS = {
     /* ไฟล์ PDF ในเว็บที่ไม่มีภาพปก → สร้างปกจากหน้าแรกให้ · เปลี่ยนไฟล์ = สร้างใหม่ */
     prepare: async (out, f) => {
       const old = f.idx === 'new' ? {} : (SITE.library[f.idx] || {});
+      const all = [...(out.upload || []), ...(out.link ? [{ name: 'ลิงก์', url: out.link }] : [])];
+      delete out.upload; delete out.link;
+      out.url = all.length ? all[0].url : '';
+      out.files = all.length > 1 ? all : '';
       out.thumb = !out.cover && old.url === out.url ? (old.thumb || '') : '';
       if (!out.cover && !out.thumb && isLocalPdf(out.url)) {
         toast('กำลังสร้างภาพปกจากหน้าแรกของ PDF…');
         out.thumb = await pdfThumb(out.url, out.url.replace(/[^/]*$/, '') + newId('cover-') + '.jpg', f);
       }
     },
-    after: item => { if (!item.thumb) delete item.thumb; },
+    after: item => { if (!item.thumb) delete item.thumb; if (!item.files || !item.files.length) delete item.files; },
     fields: [
       { k: 'title', label: 'ชื่อไฟล์', type: 'text', required: true },
       { k: 'type', label: 'ประเภท', type: 'select', options: Object.keys(LIB_TYPES) },
       { k: 'subject', label: 'วิชา', type: 'text', hint: 'พิมพ์ชื่อวิชาให้เหมือนกันทุกครั้ง จะได้กรองตามวิชาได้' },
       { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ม.4' },
       { k: 'year', label: 'ปีการศึกษา (สำหรับโครงงาน/นวัตกรรม)', type: 'text' },
-      { k: 'cover', label: 'ภาพปก / โปสเตอร์', type: 'image', max: 2000, hint: 'ขึ้นด้านบนของการ์ด แตะแล้วดูขนาดใหญ่ได้ · เว้นว่างได้: ไฟล์ PDF ที่ส่งผ่านเว็บ ไฟล์รูป และลิงก์ Google Drive (ที่เปิดให้ทุกคนดูได้) จะใช้หน้าแรกเป็นปกให้อัตโนมัติ' },
-      { k: 'url', label: 'ลิงก์ไฟล์', type: 'url', hint: 'เช่น ลิงก์ Google Drive ที่ตั้งค่าให้ทุกคนที่มีลิงก์ดูได้ · มีแค่โปสเตอร์ก็เว้นว่างได้' },
+      { k: 'cover', label: 'ภาพปก / โปสเตอร์', type: 'image', max: 2000, hint: 'ขึ้นด้านบนของการ์ด แตะแล้วดูขนาดใหญ่ได้ · เว้นว่างได้: ไฟล์ PDF ที่อัปโหลด ไฟล์รูป และลิงก์ Google Drive (ที่เปิดให้ทุกคนดูได้) จะใช้หน้าแรกเป็นปกให้อัตโนมัติ' },
+      { k: 'upload', label: 'อัปโหลดไฟล์ (PDF หรือรูป)', type: 'upfiles', value: libUploads, hint: 'เลือกได้หลายไฟล์ (PDF ไม่เกิน 20 MB) · ไฟล์แรกคือไฟล์หลัก และใช้หน้าแรกเป็นภาพปก · กด ↑ เพื่อสลับลำดับ' },
+      { k: 'link', label: 'หรือใส่ลิงก์ไฟล์', type: 'url', value: x => libLink(x), hint: 'เช่น ลิงก์ Google Drive ที่ตั้งค่าให้ทุกคนที่มีลิงก์ดูได้ · มีแค่โปสเตอร์ก็เว้นว่างได้' },
       { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
       { h: 'ทุกสรุปมีค่า' },
       { k: 'author', label: 'ชื่อผู้ส่ง', type: 'text', hint: 'ใช้ชื่อเดียวกันทุกครั้ง ระบบจะรวมแต้มในทำเนียบนักสรุปให้อัตโนมัติ' },
@@ -4207,6 +4222,10 @@ const SECTIONS = {
       { k: 'points.rewards', label: 'รางวัล', type: 'lines', rows: 3, hint: 'หนึ่งบรรทัดต่อหนึ่งข้อ' }
     ] }
 };
+/* ไฟล์ของรายการในคลังความรู้: ไฟล์ที่อัปโหลดไว้ในเว็บ / ลิงก์ภายนอก */
+const libAllFiles = x => Array.isArray(x.files) && x.files.length ? x.files : (x.url ? [{ name: String(x.url).split('/').pop(), url: x.url }] : []);
+function libUploads(x) { return libAllFiles(x).filter(f => isUpload(f.url)); }
+function libLink(x) { const e = libAllFiles(x).find(f => !isUpload(f.url)); return e ? e.url : ''; }
 const MENU = ['settings', 'news', 'events', 'clean', 'gallery', 'projects', 'opportunities', 'library', 'points', 'voices', 'leaders', 'advisors', 'committees', 'resources', 'apps'];
 
 /* ---------- UI ---------- */
@@ -4669,6 +4688,10 @@ function fieldHTML(f, val) {
     case 'list': form.listDefs[f.k] = f;
       return wrap(`<div class="list-items">${(val || []).map(it => subItemHTML(it, f)).join('')}</div>
         <button type="button" class="btn btn-sm btn-ghost" data-list-add>${icon('plus', 16)} ${esc(f.addLabel || 'เพิ่ม')}</button>`, false);
+    case 'upfiles': return wrap(`<div class="upf">
+        <ul class="upf-list">${(val || []).map(upfRow).join('')}</ul>
+        <label class="btn btn-sm">${icon('upload', 16)} เลือกไฟล์<input type="file" accept=".pdf,application/pdf,image/*" multiple class="sr-only" data-upf></label>
+        <p class="img-status upf-status" aria-live="polite"></p></div>`, false);
     case 'number': return wrap(`<input id="${id}" type="number" inputmode="numeric" min="0" step="1" value="${esc(val == null ? '' : val)}">`);
     case 'ranks6': {
       const cur = parseRanks(val);
@@ -4723,7 +4746,7 @@ function showForm(k, idx, focus) {
   form = { k, idx, uploaded: new Set(), busy: 0, listDefs: {}, dirty: false };
   $('#drawerTitle').textContent = s.single ? s.title : (isNew ? s.addLabel : `แก้ไข${s.title}`);
   const fields = typeof s.fields === 'function' ? s.fields() : s.fields;
-  $('#drawerBody').innerHTML = `<form class="d-form" id="dForm" novalidate>${fields.map(f => fieldHTML(f, f.k ? getPath(item, f.k) : null)).join('')}</form>`;
+  $('#drawerBody').innerHTML = `<form class="d-form" id="dForm" novalidate>${fields.map(f => fieldHTML(f, f.k ? (f.value ? f.value(item) : getPath(item, f.k)) : null)).join('')}</form>`;
   const foot = $('#drawerFoot');
   foot.innerHTML = `${!s.single && !isNew ? `<button type="button" class="btn btn-ghost btn-sm danger" data-del-form>${icon('trash', 16)} ลบ</button>` : ''}<span class="spacer"></span>
     <button type="button" class="btn btn-ghost" data-cancel>ยกเลิก</button>
@@ -4742,6 +4765,7 @@ function collectForm() {
     else if (t === 'lines') v = $('textarea', w).value.split('\n').map(x => x.trim()).filter(Boolean);
     else if (t === 'list') v = $$('.sub-item', w).map(si => { const o = JSON.parse(si.dataset.orig || '{}'); $$('[data-sk]', si).forEach(inp => { o[inp.dataset.sk] = inp.value.trim(); }); return o; }).filter(o => o.title);
     else if (t === 'url') v = cleanUrl($('input', w).value) || '';
+    else if (t === 'upfiles') v = $$('.upf-list li', w).map(li => ({ name: li.dataset.name, url: li.dataset.url }));
     else if (t === 'body') v = $('textarea', w).value.replace(/\r/g, '').trim();
     else if (t === 'number') { const raw = $('input', w).value.trim(); v = raw === '' ? '' : Math.max(0, Math.round(+raw) || 0); }
     else if (t === 'ranks6') { const r = readRanks6($('.rk6', w)); if (r === null) errors.push(w); v = r === null ? ($('.rk6', w).dataset.value || '') : r; }
@@ -4780,6 +4804,39 @@ function cleanupForm() {
   const refs = collectRefs(SITE);
   form.uploaded.forEach(p => { if (!refs.has(p)) { PENDING.delete(p); delete LOCAL_IMAGES[p]; } });
   form = null;
+}
+/* อัปโหลดไฟล์ PDF/รูป เข้าคลังความรู้โดยตรง (บันทึกขึ้น GitHub พร้อมกดบันทึก) */
+const UPF_MAX = 20 * 1048576, UPF_MAX_N = 10;
+const isUpload = u => String(u || '').startsWith(CMS.uploadDir);
+const upfRow = x => { const pdf = /\.pdf$/i.test(x.url);
+  return `<li data-url="${esc(x.url)}" data-name="${esc(x.name || x.url.split('/').pop())}">${icon(pdf ? 'file' : 'image', 18)}<span class="upf-name">${esc(x.name || x.url.split('/').pop())}</span>${x.size ? `<small>${fmtSize(x.size)}</small>` : ''}
+    <button type="button" class="upf-btn" data-upf-up aria-label="ย้ายขึ้นเป็นไฟล์ก่อนหน้า">${icon('up', 15)}</button><button type="button" class="upf-btn danger" data-upf-x aria-label="เอาไฟล์นี้ออก">${icon('x', 15)}</button></li>`; };
+async function handleUpFiles(input) {
+  const f = form; if (!f) return;
+  const box = input.closest('.upf'), list = $('.upf-list', box), status = $('.upf-status', box);
+  const files = [...input.files]; input.value = '';
+  const dir = box.dataset.dir || (box.dataset.dir = `${CMS.uploadDir}library/${todayISO().slice(0, 7)}/${newId('')}/`);
+  const msgs = [];
+  for (const file of files) {
+    const pdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
+    const img = !pdf && (/^image\//i.test(file.type) || /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(file.name));
+    if (!pdf && !img) { msgs.push(`${file.name}: รองรับเฉพาะ PDF และรูปภาพ`); continue; }
+    if ($$('li', list).length >= UPF_MAX_N) { msgs.push(`ใส่ได้สูงสุด ${UPF_MAX_N} ไฟล์`); break; }
+    if (pdf && file.size > UPF_MAX) { msgs.push(`${file.name}: ใหญ่เกิน 20 MB`); continue; }
+    f.busy++; f.dirty = true; status.textContent = `กำลังเตรียม ${file.name}…`;
+    try {
+      let data, mime, size = file.size;
+      if (pdf) { data = await readB64(file); mime = 'application/pdf'; }
+      else { const r = await prepImage(file); data = r.data; size = r.size; mime = r.mime || 'image/jpeg'; if (r.thumb) URL.revokeObjectURL(r.thumb); }
+      const ext = pdf ? 'pdf' : ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[mime] || 'jpg');
+      const slug = file.name.replace(/\.[^.]*$/, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'file';
+      const path = `${dir}${slug}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
+      LOCAL_IMAGES[path] = `data:${mime};base64,${data}`; PENDING.add(path); f.uploaded.add(path);
+      list.insertAdjacentHTML('beforeend', upfRow({ name: file.name, url: path, size }));
+    } catch (e) { msgs.push(`${file.name}: อ่านไฟล์ไม่ได้`); }
+    finally { f.busy--; }
+  }
+  status.textContent = msgs.join(' · ') || (files.length ? 'เพิ่มไฟล์แล้ว · ไฟล์จะขึ้นเว็บเมื่อกดบันทึก' : '');
 }
 /* ภาพปกจากหน้าแรกของ PDF: ใช้ pdf.js ที่อยู่ในเว็บ (vendor/pdfjs) โหลดเฉพาะตอนผู้ดูแลบันทึก */
 let PDFJS = null;
@@ -5445,6 +5502,8 @@ $('#drawer').addEventListener('click', async e => {
   const icr = t.closest('[data-img-crop]'); if (icr) { const bx = icr.closest('.img-field'); return cropExisting(bx, bx.dataset.value, p => setImageValue(bx, p)); }
   const tc = t.closest('.imgs-crop'); if (tc) { const th = tc.closest('.imgs-thumb'); return cropExisting(tc.closest('.imgs-field'), th.dataset.ref, p => { th.outerHTML = thumbHTML(p); }); }
   const ix = t.closest('.imgs-x'); if (ix) { ix.closest('.imgs-thumb').remove(); if (form) form.dirty = true; return; }
+  const ux = t.closest('[data-upf-x]'); if (ux) { ux.closest('li').remove(); if (form) form.dirty = true; return; }
+  const uu = t.closest('[data-upf-up]'); if (uu) { const li = uu.closest('li'), pr = li.previousElementSibling; if (pr) li.parentNode.insertBefore(li, pr); if (form) form.dirty = true; return; }
   const rkc = t.closest('[data-rk6-clear]');
   if (rkc) { const box = rkc.closest('.rk6'); box.dataset.value = ''; $$('input[data-i]', box).forEach(x => { x.value = ''; x.placeholder = '–'; }); $('.rk6-out', box).textContent = 'จะลบอันดับช่วงนี้เมื่อกดบันทึก'; rkc.remove(); if (form) form.dirty = true; return; }
   const la = t.closest('[data-list-add]');
@@ -5455,6 +5514,7 @@ $('#drawer').addEventListener('change', e => {
   if (e.target.matches('[data-ib-toggle]')) return ibToggle(e.target);
   if (e.target.matches('[data-fb-status]')) { fbSetDraft(e.target, { status: e.target.value }); return; }
   if (e.target.matches('[data-fb-pub]')) { if (fbSetDraft(e.target, { pub: e.target.checked })) renderFeedbackInbox(); return; }
+  if (e.target.matches('[data-upf]')) return handleUpFiles(e.target);
   if (e.target.matches('input[type=file]')) return handleFiles(e.target);
   if (e.target.matches('.img-url')) { const v = cleanUrl(e.target.value); if (hasLink(v)) { setImageValue(e.target.closest('.img-field'), v); e.target.hidden = true; e.target.value = ''; } }
   if (form) form.dirty = true;
