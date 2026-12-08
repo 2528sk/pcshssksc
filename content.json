@@ -45,6 +45,18 @@
   "opportunities": [],
   "library": [
     {
+      "title": "การเปรียบเทียบประสิทธิภาพในการดูดซับน้ำมันโดยใช้ใยกาบกล้วยและใยมะพร้าว",
+      "type": "โครงงาน",
+      "subject": "โครงงาน",
+      "grade": "ม.3",
+      "year": "2569",
+      "cover": "",
+      "url": "https://drive.google.com/file/d/12op8o7Yl4BjogHVyDg6swvQxKW1_s_vk/view?usp=drivesdk",
+      "desc": "",
+      "author": "คณะกรรมการนักเรียน",
+      "points": ""
+    },
+    {
       "title": "โครงงานน้ำยาขจัดคราบจากเปลือกสัปปะรด",
       "type": "โครงงาน",
       "subject": "โครงงาน",
@@ -444,7 +456,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796732979113,
+  "_updated": 1796733139127,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
