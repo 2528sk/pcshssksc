@@ -45,6 +45,18 @@
   "opportunities": [],
   "library": [
     {
+      "title": "การศึกษาประสิทธิภาพการดูดซับเสียงของแผ่นดูดซับเสียงจากเส้นใยปาล์มและเส้นใยมะพร้าว Sound absorption efficiency of acoustic panels made from oil palm fiber and coir fiber",
+      "type": "โครงงาน",
+      "subject": "โครงงาน",
+      "grade": "ม.3",
+      "year": "2569",
+      "cover": "",
+      "url": "https://drive.google.com/file/d/1PoJyHul2Snn741QG3bH8yO79AH8alnfM/view?usp=drivesdk",
+      "desc": "",
+      "author": "คณะกรรมการนักเรียน",
+      "points": ""
+    },
+    {
       "title": "การพัฒนาแผ่นกรองของเครื่องฟอกอากาศจากดอกรูปฤษีที่มีประสิทธิภาพ ในการกรอง PM 2.5 ( Development of Typha angustifolia L. (Cattail) Flower-Based Air Filter for Effective PM 2.5 Filtration)",
       "type": "โครงงาน",
       "subject": "โครงงาน",
@@ -480,7 +492,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796735746219,
+  "_updated": 1796735831477,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
