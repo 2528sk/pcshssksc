@@ -1010,12 +1010,20 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .lib-ic{display:grid;place-items:center;width:42px;height:42px;background:var(--navy);color:#fff;flex:none}
 .lib[data-type="แนวข้อสอบ"] .lib-ic{background:var(--orange)}
 .lib[data-type="โครงงาน"] .lib-ic{background:var(--navy-lt)}
+.lib[data-type="นวัตกรรม"] .lib-ic{background:#2f8a57}
+.lib-cover{position:relative;display:block;margin:-22px -22px 10px;aspect-ratio:4/3;padding:0;border:0;border-bottom:1px solid var(--line);background:var(--cream-dk);cursor:zoom-in;overflow:hidden}
+.lib-cover img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain;filter:drop-shadow(0 8px 16px rgba(29,52,97,.22));transition:transform .25s}
+.lib-cover:hover img{transform:scale(1.03)}
+.lib-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:220px;border:2px dashed var(--line);background:transparent;color:var(--navy);font-family:var(--sans);font-size:17px;cursor:pointer}
+.lib-add:hover{border-color:var(--navy);background:var(--paper)}
+.lib-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.lib .lib-btns .btn{margin-top:0}
 .lib-type{font-family:var(--sans);font-size:13.5px;color:var(--muted)}
 .lib-pts{margin-left:auto;font-family:var(--sans);font-size:12.5px;background:var(--peach);color:var(--orange-dk);padding:2px 10px;border-radius:999px;white-space:nowrap}
 .lib h3{font-size:19px;line-height:1.5;color:var(--navy)}
 .lib-meta,.lib-author{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;color:var(--muted)}
 .lib-desc{font-size:15.5px;line-height:1.7;color:var(--ink)}
-.lib .btn{margin-top:auto;align-self:flex-start}
+.lib>.btn{margin-top:auto;align-self:flex-start}
 .lib-files{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
 .lib-files a{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:var(--sans);font-size:13px;color:var(--navy);text-decoration:none}
 .lib-files a:hover{border-color:var(--navy)}
@@ -1972,7 +1980,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     <div class="container">
       <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/projects">โครงการ</a></nav>
       <h1 data-edit="lib.title">แหล่งรวมไฟล์สรุปเนื้อหาและคลังโครงงาน</h1>
-      <p data-edit="lib.intro">รวบรวมแนวข้อสอบ ไฟล์สรุปเนื้อหา และโครงงานของรุ่นพี่ไว้ในที่เดียว ทุกไฟล์มาจากเพื่อนและพี่ ๆ ที่ร่วมแบ่งปันผ่านโครงการ “ทุกสรุปมีค่า”</p>
+      <p data-edit="lib.intro">รวบรวมแนวข้อสอบ ไฟล์สรุปเนื้อหา โครงงาน และนวัตกรรมของรุ่นพี่ไว้ในที่เดียว ทุกไฟล์มาจากเพื่อนและพี่ ๆ ที่ร่วมแบ่งปันผ่านโครงการ “ทุกสรุปมีค่า”</p>
     </div>
   </header>
   <section class="section">
@@ -2281,6 +2289,7 @@ const ICONS = {
   door:'<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01"/><path d="M13 4.56v16.16a1 1 0 0 1-1.24.97L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56Z"/>',
   box:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
   message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  spark:'<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>',
   bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>',
   chart:'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',
   cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
@@ -2325,7 +2334,7 @@ const CAT = {
 };
 const TYPE_ICON = { 'PDF': 'file', 'Google Form': 'form', 'ลิงก์': 'link', 'รูปภาพ': 'image' };
 const OPP_CATS = { 'วิชาการ': 'book', 'การแข่งขัน': 'trophy', 'ค่าย': 'tent', 'ทุนการศึกษา': 'gift', 'มหาวิทยาลัย': 'landmark', 'อื่น ๆ': 'megaphone' };
-const LIB_TYPES = { 'สรุปเนื้อหา': 'file', 'แนวข้อสอบ': 'clipboard', 'โครงงาน': 'bulb' };
+const LIB_TYPES = { 'สรุปเนื้อหา': 'file', 'แนวข้อสอบ': 'clipboard', 'โครงงาน': 'bulb', 'นวัตกรรม': 'spark' };
 const VIEW = { oppCat: 'ทั้งหมด', oppWhen: 'open', libType: 'ทั้งหมด' };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -2834,17 +2843,25 @@ function renderOpportunities() {
   $('#homeOppsWrap').hidden = !open.length;
   $('#homeOpps').innerHTML = open.slice(0, 3).map(oppCard).join('');
 }
+/* ภาพปก: ใช้ช่อง "ภาพปก" ก่อน ถ้าไม่มีแต่ไฟล์เป็นรูป ใช้รูปแรกเป็นปกให้อัตโนมัติ */
+const isImgUrl = u => /\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(String(u || ''));
+function libCover(x) {
+  if (x.cover) return x.cover;
+  return [x.url, ...(Array.isArray(x.files) ? x.files.map(f => f && f.url) : [])].find(isImgUrl) || '';
+}
 function libCard(x) {
   const t = x.type || 'สรุปเนื้อหา', pts = Math.max(0, +x.points || 0);
   const meta = [x.subject, x.grade, x.year ? 'ปีการศึกษา ' + x.year : ''].filter(Boolean);
-  return `<article class="lib" data-type="${esc(t)}">${editChip('library', SITE.library.indexOf(x))}
+  const i = SITE.library.indexOf(x), cov = libCover(x);
+  return `<article class="lib${cov ? ' has-cover' : ''}" data-type="${esc(t)}">${editChip('library', i)}
+    ${cov ? `<button type="button" class="lib-cover" data-lightbox="lib:${i}" data-index="0" aria-label="ดูภาพปกขนาดใหญ่: ${esc(x.title)}"><img ${imgAttrs(cov, '')}></button>` : ''}
     <div class="lib-head"><span class="lib-ic">${icon(LIB_TYPES[t] || 'file', 22)}</span><span class="lib-type">${esc(t)}</span>${pts ? `<span class="lib-pts">+${pts} แต้ม</span>` : ''}</div>
     <h3>${esc(x.title)}</h3>
     ${meta.length ? `<p class="lib-meta">${meta.map(esc).join(' · ')}</p>` : ''}
     ${x.desc ? `<p class="lib-desc">${esc(x.desc)}</p>` : ''}
     ${x.author ? `<p class="lib-author">${icon('users', 15)}โดย ${esc(x.author)}</p>` : ''}
     ${Array.isArray(x.files) && x.files.length > 1 ? `<p class="lib-files">${x.files.map((fl, i) => `<a ${linkAttrs(fl.url)}>${icon(/\.pdf$/i.test(fl.url || '') ? 'file' : 'image', 14)}ไฟล์ ${i + 1}</a>`).join('')}</p>` : ''}
-    <a class="btn btn-sm" ${linkAttrs(x.url)}>เปิดไฟล์${Array.isArray(x.files) && x.files.length > 1 ? 'แรก' : ''} ${icon('external', 15)}</a>
+    ${hasLink(x.url) || cov ? `<div class="lib-btns">${hasLink(x.url) ? `<a class="btn btn-sm" ${linkAttrs(x.url)}>เปิดไฟล์${Array.isArray(x.files) && x.files.length > 1 ? 'แรก' : ''} ${icon('external', 15)}</a>` : ''}${cov && !hasLink(x.url) ? `<button type="button" class="btn btn-sm" data-lightbox="lib:${i}" data-index="0">${icon('image', 15)} ดู${t === 'นวัตกรรม' ? 'โปสเตอร์' : 'ภาพปก'}</button>` : ''}</div>` : ''}
   </article>`;
 }
 function renderLibrary() {
@@ -2861,7 +2878,8 @@ function renderLibrary() {
   const list = all.filter(x => (VIEW.libType === 'ทั้งหมด' || typeOf(x) === VIEW.libType)
     && (!subj || (x.subject || '').trim() === subj)
     && (!q || [x.title, x.subject, x.author, x.desc, x.grade, x.year].join(' ').toLowerCase().includes(q)));
-  $('#libList').innerHTML = list.length ? list.map(libCard).join('')
+  const addBtn = EDITING ? `<button type="button" class="lib lib-add" data-cms-add="library"${VIEW.libType !== 'ทั้งหมด' ? ` data-cms-type="${esc(VIEW.libType)}"` : ''}>${icon('plus', 28)}เพิ่ม${VIEW.libType === 'นวัตกรรม' ? 'นวัตกรรม / โปสเตอร์' : VIEW.libType === 'ทั้งหมด' ? 'ไฟล์ / โปสเตอร์' : VIEW.libType}</button>` : '';
+  $('#libList').innerHTML = list.length || EDITING ? addBtn + list.map(libCard).join('')
     : `<p class="empty">${all.length ? 'ไม่พบไฟล์ที่ตรงกับการค้นหา' : 'คลังความรู้กำลังรอสรุปชิ้นแรกจากคุณ! ส่งสรุปผ่านโครงการ “ทุกสรุปมีค่า” ได้เลย'}</p>`;
 }
 /* แต้มคำนวณอัตโนมัติจากไฟล์ในคลังความรู้ (ชื่อผู้ส่ง + แต้มของแต่ละไฟล์) */
@@ -3439,6 +3457,7 @@ function presetContact(param) {
 const LB = { items: [], i: 0, last: null };
 function lightboxItems(source) {
   if (source === 'gallery') return SITE.gallery || [];
+  if (String(source).startsWith('lib:')) { const x = (SITE.library || [])[+source.slice(4)], c = x && libCover(x); return c ? [{ image: c, caption: x.title }] : []; }
   if (String(source).startsWith('cover:')) { const p = SITE.news.find(x => 'cover:' + x.id === source); return p && p.image ? [{ image: p.image, caption: p.title }] : []; }
   const n = SITE.news.find(x => 'news:' + x.id === source);
   return n ? (n.gallery || []).map(image => ({ image })) : [];
@@ -3592,7 +3611,7 @@ function buildIndex() {
     ['โครงการของสภานักเรียน', 'นโยบาย โครงการ', '#/projects'],
     ['ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน', 'กิจกรรมวิชาการ การแข่งขัน ค่าย ทุนการศึกษา มหาวิทยาลัย', '#/opportunities'],
     ['ทุกสรุปมีค่า', 'สะสมแต้ม ส่งสรุป รางวัล ทำเนียบนักสรุป', '#/summaries'],
-    ['คลังความรู้', 'ไฟล์สรุปเนื้อหา แนวข้อสอบ โครงงานรุ่นพี่', '#/library']
+    ['คลังความรู้', 'ไฟล์สรุปเนื้อหา แนวข้อสอบ โครงงาน นวัตกรรม', '#/library']
   ].concat(cleanOn() ? [['ห้องเรียนสะอาด ห้องเรียนคุณภาพ', 'อันดับความสะอาดห้องเรียน ม.1–ม.6 ประจำเดือน', '#/clean']] : [])
    .map(([t, d, h]) => ({ t, d, h, type: 'หน้า' }));
   INDEX = [
@@ -4133,16 +4152,17 @@ const SECTIONS = {
       { k: 'status', label: 'สถานะ', type: 'select', options: FB_STATUS },
       { k: 'date', label: 'วันที่', type: 'date' }
     ] },
-  library: { title: 'คลังความรู้', icon: 'book', desc: 'ไฟล์สรุป แนวข้อสอบ โครงงาน และแต้มของผู้ส่ง', list: 'library', addLabel: 'เพิ่มไฟล์', addTop: true,
+  library: { title: 'คลังความรู้', icon: 'book', desc: 'ไฟล์สรุป แนวข้อสอบ โครงงาน นวัตกรรม และแต้มของผู้ส่ง', list: 'library', addLabel: 'เพิ่มไฟล์', addTop: true,
     label: x => x.title, sub: x => [x.type, x.subject, x.author, +x.points ? '+' + x.points + ' แต้ม' : ''].filter(Boolean).join(' · '),
-    blank: () => ({ title: '', type: 'สรุปเนื้อหา', subject: '', grade: '', year: '', url: '', desc: '', author: '', points: '' }),
+    blank: () => ({ title: '', type: 'สรุปเนื้อหา', subject: '', grade: '', year: '', cover: '', url: '', desc: '', author: '', points: '' }),
     fields: [
       { k: 'title', label: 'ชื่อไฟล์', type: 'text', required: true },
       { k: 'type', label: 'ประเภท', type: 'select', options: Object.keys(LIB_TYPES) },
       { k: 'subject', label: 'วิชา', type: 'text', hint: 'พิมพ์ชื่อวิชาให้เหมือนกันทุกครั้ง จะได้กรองตามวิชาได้' },
       { k: 'grade', label: 'ระดับชั้น', type: 'text', hint: 'เช่น ม.4' },
-      { k: 'year', label: 'ปีการศึกษา (สำหรับโครงงาน)', type: 'text' },
-      { k: 'url', label: 'ลิงก์ไฟล์', type: 'url', hint: 'เช่น ลิงก์ Google Drive ที่ตั้งค่าให้ทุกคนที่มีลิงก์ดูได้' },
+      { k: 'year', label: 'ปีการศึกษา (สำหรับโครงงาน/นวัตกรรม)', type: 'text' },
+      { k: 'cover', label: 'ภาพปก / โปสเตอร์', type: 'image', max: 2000, hint: 'ขึ้นด้านบนของการ์ด แตะแล้วดูขนาดใหญ่ได้ · ถ้าไฟล์เป็นรูปอยู่แล้ว เว้นว่างได้ ระบบใช้รูปแรกเป็นปกให้' },
+      { k: 'url', label: 'ลิงก์ไฟล์', type: 'url', hint: 'เช่น ลิงก์ Google Drive ที่ตั้งค่าให้ทุกคนที่มีลิงก์ดูได้ · มีแค่โปสเตอร์ก็เว้นว่างได้' },
       { k: 'desc', label: 'คำอธิบาย', type: 'textarea', rows: 3 },
       { h: 'ทุกสรุปมีค่า' },
       { k: 'author', label: 'ชื่อผู้ส่ง', type: 'text', hint: 'ใช้ชื่อเดียวกันทุกครั้ง ระบบจะรวมแต้มในทำเนียบนักสรุปให้อัตโนมัติ' },
@@ -4448,7 +4468,7 @@ document.addEventListener('click', e => {
     return;
   }
   const add = e.target.closest('[data-cms-add]');
-  if (add) { e.preventDefault(); NEW_PRESET = add.dataset.cmsDate ? { date: add.dataset.cmsDate } : null; openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' }); return; }
+  if (add) { e.preventDefault(); NEW_PRESET = add.dataset.cmsDate ? { date: add.dataset.cmsDate } : add.dataset.cmsType ? { type: add.dataset.cmsType } : null; openDrawer({ type: 'form', sec: add.dataset.cmsAdd, idx: 'new' }); return; }
   const del = e.target.closest('[data-edit-del]');
   if (del) {
     e.preventDefault(); e.stopPropagation();
