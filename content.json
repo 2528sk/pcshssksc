@@ -45,6 +45,19 @@
   "opportunities": [],
   "library": [
     {
+      "title": "https://drive.google.com/file/d/1E5HVdVjECgwAPPaZ5qPd9sqdRXveNYNa/view?usp=drivesdk",
+      "type": "สรุปเนื้อหา",
+      "level": "ม.4",
+      "subject": "นวัตกรรม",
+      "grade": "",
+      "year": "2568",
+      "cover": "",
+      "url": "https://drive.google.com/file/d/1E5HVdVjECgwAPPaZ5qPd9sqdRXveNYNa/view?usp=drivesdk",
+      "desc": "",
+      "author": "คณะกรรมการนักเรียน",
+      "points": ""
+    },
+    {
       "title": "IPD CG บอรดเกมจําลองสถานการณการรวมมือเชิงทฤษฎีเกม",
       "type": "นวัตกรรม",
       "level": "ม.4",
@@ -543,7 +556,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796736907410,
+  "_updated": 1796737987216,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
