@@ -114,14 +114,15 @@
     {
       "title": "เปรียบเทียบความหลากหลายของพืชในสวนทุเรียนที่อำเภอท่าใหม่และอำเภอ สอยดาวจังหวัดจันทบุรี (Comparative study of plant diversity in durian orchards in Tha Mai and Soi Dao districts, Chanthaburi province)",
       "type": "โครงงาน",
-      "subject": "โครงงาน",
+      "subject": "โครงงาน, ชีววิทยา",
       "grade": "ม.3",
       "year": "2569",
       "cover": "",
       "url": "https://drive.google.com/file/d/1cVi-Ed8r_ZyxgBYtXQt0RIWBqkqqq7GP/view?usp=drivesdk",
       "desc": "",
       "author": "คณะกรรมการนักเรียน",
-      "points": ""
+      "points": "",
+      "level": "ม.3"
     },
     {
       "title": "การศึกษาประสิทธิภาพการดูดซับเสียงของแผ่นดูดซับเสียงจากเส้นใยปาล์มและเส้นใยมะพร้าว Sound absorption efficiency of acoustic panels made from oil palm fiber and coir fiber",
@@ -596,7 +597,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796953313084,
+  "_updated": 1796953324397,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
