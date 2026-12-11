@@ -179,14 +179,15 @@
     {
       "title": "น้ำยาขจัดคราบจากเปลือกสับปะรด (Pineapple peel stain remover)",
       "type": "โครงงาน",
-      "subject": "โครงงาน",
+      "subject": "โครงงาน, ชีววิทยา",
       "grade": "ม.3",
       "year": "2569",
       "cover": "",
       "url": "https://drive.google.com/file/d/1DLqHLNOXPfzzLTYHTnajZu7dU8-u6zow/view?usp=drivesdk",
       "desc": "",
       "author": "คณะกรรมการนักเรียน",
-      "points": ""
+      "points": "",
+      "level": "ม.3"
     }
   ],
   "voices": [],
@@ -601,7 +602,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796953383742,
+  "_updated": 1796953393860,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
