@@ -140,14 +140,15 @@
     {
       "title": "การพัฒนาแผ่นกรองของเครื่องฟอกอากาศจากดอกรูปฤษีที่มีประสิทธิภาพ ในการกรอง PM 2.5 ( Development of Typha angustifolia L. (Cattail) Flower-Based Air Filter for Effective PM 2.5 Filtration)",
       "type": "โครงงาน",
-      "subject": "โครงงาน",
+      "subject": "โครงงาน, ชีววิทยา",
       "grade": "ม.3",
       "year": "2569",
       "cover": "",
       "url": "https://drive.google.com/file/d/1Md2260Vm-G7an-8GUqSeM3bNEQuSaxKW/view?usp=drivesdk",
       "desc": "",
       "author": "คณะกรรมการนักเรียน",
-      "points": ""
+      "points": "",
+      "level": "ม.3"
     },
     {
       "title": "การเปรียบเทียบประสิทธิภาพความคงทนของสีย้อมผ้าจากธรรมชาติ ( Comparative Analysis of the Performance and Fastness of Natural Fabric Dyes )",
@@ -598,7 +599,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1796953341528,
+  "_updated": 1796953354476,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
