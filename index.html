@@ -1038,6 +1038,11 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 .lib-type{font-family:var(--sans);font-size:13.5px;color:var(--muted)}
 .lib-pts{margin-left:auto;font-family:var(--sans);font-size:12.5px;background:var(--peach);color:var(--orange-dk);padding:2px 10px;border-radius:999px;white-space:nowrap}
 .lib h3{font-size:19px;line-height:1.5;color:var(--navy)}
+.lib-subjects{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.lib-subj,.subj-chip{border:1px solid var(--line);background:var(--cream);color:var(--navy);font-family:var(--sans);font-size:14px;line-height:1.5;padding:2px 11px;border-radius:999px;cursor:pointer}
+.lib-subj:hover,.subj-chip:hover{border-color:var(--navy)}
+.subj-chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.subj-sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .lib-meta,.lib-author{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;color:var(--muted)}
 .lib-desc{font-size:15.5px;line-height:1.7;color:var(--ink)}
 .lib>.btn{margin-top:auto;align-self:flex-start}
@@ -1955,7 +1960,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
               <div class="field"><label for="sf-type">ประเภท</label><select id="sf-type" name="type"></select></div>
               <div class="field"><label for="sf-level">ระดับชั้นของเนื้อหา</label><select id="sf-level" name="level"><option value="">เลือก ม.1–ม.6</option><option>ม.1</option><option>ม.2</option><option>ม.3</option><option>ม.4</option><option>ม.5</option><option>ม.6</option></select></div>
             </div>
-            <div class="field"><label for="sf-subject">วิชา <span class="opt">(ไม่บังคับ)</span></label><input id="sf-subject" name="subject" maxlength="60" list="sf-subjects" placeholder="เช่น ฟิสิกส์"><datalist id="sf-subjects"></datalist></div>
+            <div class="field"><label for="sf-subject">วิชา <span class="opt">(ไม่บังคับ · ใส่ได้หลายวิชา คั่นด้วย ,)</span></label><input id="sf-subject" name="subject" maxlength="60" data-subjects placeholder="เช่น ฟิสิกส์ หรือ โครงงาน, เคมี"><div id="sf-subjChips"></div></div>
             <div class="field" id="subFilesField"><span class="d-label">ไฟล์สรุป</span>
               <label class="drop" id="subDrop"><i data-icon="upload" data-size="30"></i><b>แตะเพื่อเลือกไฟล์</b><span>PDF หรือรูปภาพ · สูงสุด 10 ไฟล์ รวมไม่เกิน 10 MB</span><input type="file" id="sf-files" accept="application/pdf,.pdf,image/*" multiple class="sr-only"></label>
               <ul class="sub-files" id="subFiles"></ul>
@@ -2355,6 +2360,28 @@ const TYPE_ICON = { 'PDF': 'file', 'Google Form': 'form', 'ลิงก์': 'li
 const OPP_CATS = { 'วิชาการ': 'book', 'การแข่งขัน': 'trophy', 'ค่าย': 'tent', 'ทุนการศึกษา': 'gift', 'มหาวิทยาลัย': 'landmark', 'อื่น ๆ': 'megaphone' };
 const LIB_TYPES = { 'สรุปเนื้อหา': 'file', 'แนวข้อสอบ': 'clipboard', 'โครงงาน': 'bulb', 'นวัตกรรม': 'spark' };
 const LIB_LEVELS = ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
+/* วิชา: ใส่ได้หลายวิชา คั่นด้วยจุลภาค เช่น "โครงงาน, เคมี" → อยู่ได้ทุกหมวดวิชาที่ใส่ */
+const subjectsOf = x => [...new Set(String((x && x.subject) || '').split(/\s*[,，、;\n]\s*/).map(v => v.trim()).filter(Boolean))];
+const joinSubjects = v => subjectsOf({ subject: v }).join(', ');
+function allSubjects() {
+  const c = {}; (SITE.library || []).forEach(x => subjectsOf(x).forEach(v => { c[v] = (c[v] || 0) + 1; }));
+  return Object.keys(c).sort((a, b) => c[b] - c[a] || a.localeCompare(b, 'th'));
+}
+/* ปุ่มวิชาที่มีอยู่แล้ว แตะเพื่อเพิ่ม/เอาออกจากช่องวิชา (ใช้ทั้งฟอร์มส่งสรุปและฟอร์มแก้ไข) */
+const subjChips = cur => { const list = allSubjects(), on = subjectsOf({ subject: cur }); return list.length ? `<div class="subj-sugg" role="group" aria-label="เลือกวิชาที่มีอยู่แล้ว">${list.map(v => `<button type="button" class="subj-chip" data-subj="${esc(v)}" aria-pressed="${on.includes(v)}">${esc(v)}</button>`).join('')}</div>` : ''; };
+function syncSubjChips(input) {
+  const box = input.closest('.field') && input.closest('.field').querySelector('.subj-sugg'); if (!box) return;
+  const on = subjectsOf({ subject: input.value });
+  box.querySelectorAll('[data-subj]').forEach(b => b.setAttribute('aria-pressed', String(on.includes(b.dataset.subj))));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.subj-chip'); if (!b) return;
+  const input = b.closest('.field').querySelector('input'); if (!input) return;
+  const list = subjectsOf({ subject: input.value }), i = list.indexOf(b.dataset.subj);
+  if (i >= 0) list.splice(i, 1); else list.push(b.dataset.subj);
+  input.value = list.join(', '); input.dispatchEvent(new Event('input', { bubbles: true })); syncSubjChips(input);
+});
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-subjects]')) syncSubjChips(e.target); });
 const levelOf = g => { const m = String(g || '').match(/ม\.?\s*([1-6])(?!\d)/); return m ? 'ม.' + m[1] : ''; };
 /* ระดับชั้นของเนื้อหา: ช่อง level · รายการเก่าที่ยังไม่มี ใช้ระดับจากช่องชั้น (เช่น "ม.3", "ม.5/7") */
 const libLevel = x => 'level' in x ? (LIB_LEVELS.includes(x.level) ? x.level : '') : levelOf(x.grade);
@@ -2887,7 +2914,7 @@ function libCover(x) {
 }
 function libCard(x) {
   const t = x.type || 'สรุปเนื้อหา', pts = Math.max(0, +x.points || 0);
-  const lv = libLevel(x), meta = [x.subject, lv, x.year ? 'ปีการศึกษา ' + x.year : ''].filter(Boolean);
+  const lv = libLevel(x), subs = subjectsOf(x), meta = [lv, x.year ? 'ปีการศึกษา ' + x.year : ''].filter(Boolean);
   const who = x.author ? x.author + (x.grade && x.grade !== lv ? ` (${x.grade})` : '') : '';
   const i = SITE.library.indexOf(x), cov = libCover(x), zoom = !!x.cover || !hasLink(x.url);
   const covImg = cov ? `<img ${imgAttrs(cov, '')}${/^https:\/\/drive\.google\.com\//.test(cov) ? ' referrerpolicy="no-referrer"' : ''}>` : '';
@@ -2896,6 +2923,7 @@ function libCard(x) {
       : `<a class="lib-cover is-file" ${linkAttrs(x.url)} aria-label="เปิดไฟล์: ${esc(x.title)}">${covImg}<span class="lib-cover-tag">${icon('eye', 13)} ตัวอย่างหน้าแรก</span></a>`}
     <div class="lib-head"><span class="lib-ic">${icon(LIB_TYPES[t] || 'file', 22)}</span><span class="lib-type">${esc(t)}</span>${pts ? `<span class="lib-pts">+${pts} แต้ม</span>` : ''}</div>
     <h3>${esc(x.title)}</h3>
+    ${subs.length ? `<p class="lib-subjects">${subs.map(v => `<button type="button" class="lib-subj" data-lib-subj="${esc(v)}" aria-label="ดูไฟล์วิชา${esc(v)}ทั้งหมด">${esc(v)}</button>`).join('')}</p>` : ''}
     ${meta.length ? `<p class="lib-meta">${meta.map(esc).join(' · ')}</p>` : ''}
     ${x.desc ? `<p class="lib-desc">${esc(x.desc)}</p>` : ''}
     ${who ? `<p class="lib-author">${icon('users', 15)}โดย ${esc(who)}</p>` : ''}
@@ -2913,13 +2941,13 @@ function renderLibrary() {
   if (!levels.includes(VIEW.libLevel)) VIEW.libLevel = levels[0];
   $('#libLevels').innerHTML = '<span class="f-label">ระดับชั้น</span>' + levels.map(c => `<button class="filter" data-lib-level="${esc(c)}" aria-pressed="${c === VIEW.libLevel}">${esc(c)}${c === levels[0] ? '' : ` <span class="count">${all.filter(x => libLevel(x) === c).length}</span>`}</button>`).join('');
   const sel = $('#libSubject'), cur = sel.value;
-  const subjects = [...new Set(all.map(x => (x.subject || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'th'));
+  const subjects = [...new Set(all.flatMap(subjectsOf))].sort((a, b) => a.localeCompare(b, 'th'));
   sel.innerHTML = '<option value="">ทุกวิชา</option>' + subjects.map(v => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
   sel.hidden = !subjects.length;
   const q = $('#libSearch').value.trim().toLowerCase(), subj = sel.value;
   const list = all.filter(x => (VIEW.libType === 'ทั้งหมด' || typeOf(x) === VIEW.libType)
     && (VIEW.libLevel === levels[0] || libLevel(x) === VIEW.libLevel)
-    && (!subj || (x.subject || '').trim() === subj)
+    && (!subj || subjectsOf(x).includes(subj))
     && (!q || [x.title, x.subject, x.author, x.desc, x.grade, libLevel(x), x.year].join(' ').toLowerCase().includes(q)));
   const addBtn = EDITING ? `<button type="button" class="lib lib-add" data-cms-add="library"${VIEW.libType !== 'ทั้งหมด' ? ` data-cms-type="${esc(VIEW.libType)}"` : ''}${VIEW.libLevel !== levels[0] ? ` data-cms-level="${esc(VIEW.libLevel)}"` : ''}>${icon('plus', 28)}เพิ่ม${VIEW.libType === 'นวัตกรรม' ? 'นวัตกรรม / โปสเตอร์' : VIEW.libType === 'ทั้งหมด' ? 'ไฟล์ / โปสเตอร์' : VIEW.libType}</button>` : '';
   $('#libList').innerHTML = list.length || EDITING ? addBtn + list.map(libCard).join('')
@@ -2973,8 +3001,7 @@ function renderSubmit() {
   if (!url) closed.innerHTML = `${editChip('points', 0, 'ตั้งค่าระบบรับสรุป')}<span class="sub-closed-ic">${icon('clock', 32)}</span>
     <h3>ระบบส่งสรุปผ่านเว็บจะเปิดเร็ว ๆ นี้</h3>
     ${hasLink(P.submitUrl) ? `<p>ระหว่างนี้ส่งสรุปผ่านแบบฟอร์มออนไลน์ของสภานักเรียนได้เลย</p><a class="btn btn-orange" ${linkAttrs(P.submitUrl)}>${icon('upload', 18)} ไปที่แบบฟอร์มส่งสรุป</a>` : '<p>ติดตามประกาศจากสภานักเรียนได้ที่หน้าข่าว</p>'}`;
-  const subjects = [...new Set((SITE.library || []).map(x => (x.subject || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'th'));
-  $('#sf-subjects').innerHTML = subjects.map(v => `<option value="${esc(v)}">`).join('');
+  $('#sf-subjChips').innerHTML = subjChips($('#sf-subject').value);
 }
 async function prepImage(file) {
   const url = URL.createObjectURL(file);
@@ -3038,7 +3065,7 @@ function resetSubmit() {
   SUB.files.forEach(x => { if (x.thumb) URL.revokeObjectURL(x.thumb); });
   SUB.files = []; renderSubFiles(); subError('');
   try { const me = JSON.parse(localStorage.getItem(SUB_ME) || 'null'); if (me) { $('#sf-name').value = me.name || ''; $('#sf-grade').value = me.grade || ''; } } catch (e) { /* ignore */ }
-  delete $('#sf-level').dataset.auto; fillSubLevel();
+  delete $('#sf-level').dataset.auto; fillSubLevel(); syncSubjChips($('#sf-subject'));
 }
 /* เลือกระดับชั้นให้ตามชั้น/ห้องที่กรอก (เช่น ม.5/1 → ม.5) จนกว่านักเรียนจะเลือกเอง */
 function fillSubLevel() {
@@ -3082,7 +3109,7 @@ async function submitSummary(e) {
       receipts.push({ name: x.name, sha: r.sha, mime: r.mime, size: r.size, sig: r.sig });
     }
     bar.classList.add('indet'); $('#subProgressText').textContent = 'กำลังบันทึกข้อมูลสรุป…';
-    const j = await subXhr(`${url}/finish`, JSON.stringify({ name: v('name'), grade: v('grade'), title: v('title'), subject: v('subject'), type: v('type'), level: v('level'), note: v('note'), link, website: v('website'), files: receipts }));
+    const j = await subXhr(`${url}/finish`, JSON.stringify({ name: v('name'), grade: v('grade'), title: v('title'), subject: joinSubjects(v('subject')), type: v('type'), level: v('level'), note: v('note'), link, website: v('website'), files: receipts }));
     try { localStorage.setItem(SUB_ME, JSON.stringify({ name: v('name'), grade: v('grade') })); } catch (x) { /* ignore */ }
     $('#subRef').textContent = j.id && j.id.length > 6 ? `หมายเลขอ้างอิง: ${j.id.slice(-6).toUpperCase()}` : '';
     resetSubmit();
@@ -3736,6 +3763,8 @@ function bind() {
     if (filt && filt.dataset.oppCat != null) { VIEW.oppCat = filt.dataset.oppCat; renderOpportunities(); }
     if (filt && filt.dataset.libType != null) { VIEW.libType = filt.dataset.libType; renderLibrary(); }
     if (filt && filt.dataset.libLevel != null) { VIEW.libLevel = filt.dataset.libLevel; renderLibrary(); }
+    const sj = e.target.closest('.lib-subj');
+    if (sj) { const sel = $('#libSubject'), v = sel.value === sj.dataset.libSubj ? '' : sj.dataset.libSubj; sel.value = v; renderLibrary(); $('#libSubject').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     const tab = e.target.closest('.tab');
     if (tab && tab.dataset.when) renderEventList(tab.dataset.when);
     const clM = e.target.closest('[data-clean-month]');
@@ -4243,7 +4272,7 @@ const SECTIONS = {
     fields: [
       { k: 'title', label: 'ชื่อไฟล์', type: 'text', required: true },
       { k: 'type', label: 'ประเภท', type: 'select', options: Object.keys(LIB_TYPES) },
-      { k: 'subject', label: 'วิชา', type: 'text', hint: 'พิมพ์ชื่อวิชาให้เหมือนกันทุกครั้ง จะได้กรองตามวิชาได้' },
+      { k: 'subject', label: 'วิชา', type: 'subjects', hint: 'ใส่ได้หลายวิชา คั่นด้วยจุลภาค เช่น โครงงาน, เคมี · หรือแตะวิชาที่มีอยู่แล้วด้านบน · พิมพ์ชื่อวิชาให้เหมือนกันทุกครั้ง จะได้กรองตามวิชาได้' },
       { k: 'level', label: 'ระดับชั้น', type: 'select', options: ['ไม่ระบุ', ...LIB_LEVELS], value: x => libLevel(x) || 'ไม่ระบุ', hint: 'ใช้จัดหมวด ม.1–ม.6 ในหน้าคลังความรู้' },
       { k: 'year', label: 'ปีการศึกษา (สำหรับโครงงาน/นวัตกรรม)', type: 'text' },
       { k: 'cover', label: 'ภาพปก / โปสเตอร์', type: 'image', max: 2000, hint: 'ขึ้นด้านบนของการ์ด แตะแล้วดูขนาดใหญ่ได้ · เว้นว่างได้: ไฟล์ PDF ที่อัปโหลด ไฟล์รูป และลิงก์ Google Drive (ที่เปิดให้ทุกคนดูได้) จะใช้หน้าแรกเป็นปกให้อัตโนมัติ' },
@@ -4734,6 +4763,7 @@ function fieldHTML(f, val) {
     case 'lines': return wrap(`<textarea id="${id}" rows="${f.rows || 4}">${esc((val || []).join('\n'))}</textarea>`);
     case 'date': return wrap(`<input id="${id}" type="date" value="${esc(val || '')}">`);
     case 'url': return wrap(`<input id="${id}" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://… หรือ #/หน้าในเว็บ" value="${esc(hasLink(val) ? val : '')}">`);
+    case 'subjects': return wrap(`<input id="${id}" type="text" data-subjects placeholder="เช่น โครงงาน, เคมี" value="${esc(val || '')}">${subjChips(val)}`);
     case 'select': return wrap(`<select id="${id}">${[...new Set([...f.options, val].filter(Boolean))].map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`);
     case 'icon': return wrap(`<div class="icon-pick" role="radiogroup" aria-label="${esc(f.label)}">${ICON_CHOICES.map(n => `<label><input type="radio" name="${id}" value="${n}"${n === val ? ' checked' : ''}><span>${icon(n, 22)}</span></label>`).join('')}</div>`, false);
     case 'image': return wrap(imageField(val, f), false);
@@ -4819,6 +4849,7 @@ function collectForm() {
     else if (t === 'lines') v = $('textarea', w).value.split('\n').map(x => x.trim()).filter(Boolean);
     else if (t === 'list') v = $$('.sub-item', w).map(si => { const o = JSON.parse(si.dataset.orig || '{}'); $$('[data-sk]', si).forEach(inp => { o[inp.dataset.sk] = inp.value.trim(); }); return o; }).filter(o => o.title);
     else if (t === 'url') v = cleanUrl($('input', w).value) || '';
+    else if (t === 'subjects') v = joinSubjects($('input', w).value);
     else if (t === 'upfiles') v = $$('.upf-list li', w).map(li => ({ name: li.dataset.name, url: li.dataset.url }));
     else if (t === 'body') v = $('textarea', w).value.replace(/\r/g, '').trim();
     else if (t === 'number') { const raw = $('input', w).value.trim(); v = raw === '' ? '' : Math.max(0, Math.round(+raw) || 0); }
@@ -5295,7 +5326,7 @@ async function ibToggle(input) {
       setIbMsg(id, 'กำลังบันทึกขึ้นเว็บ…'); renderInbox();
       const ok = await commit(() => {
         SITE.library = (SITE.library || []).filter(l => l.submissionId !== id);
-        const item = { title: x.title, type: x.type || 'สรุปเนื้อหา', level: LIB_LEVELS.includes(x.level) ? x.level : levelOf(x.grade), subject: x.subject || '', grade: x.grade || '', year: '', url: pub.length ? pub[0].url : (x.link || ''), desc: x.note || '', author: x.name || '', points: pts, submissionId: id };
+        const item = { title: x.title, type: x.type || 'สรุปเนื้อหา', level: LIB_LEVELS.includes(x.level) ? x.level : levelOf(x.grade), subject: joinSubjects(x.subject), grade: x.grade || '', year: '', url: pub.length ? pub[0].url : (x.link || ''), desc: x.note || '', author: x.name || '', points: pts, submissionId: id };
         if (pub.length > 1) item.files = pub;
         if (thumb) item.thumb = thumb;
         SITE.library.unshift(item);
