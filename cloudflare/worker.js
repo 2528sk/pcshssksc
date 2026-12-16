@@ -37,7 +37,7 @@ const LEVELS = ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
 const EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic' };
 const FB_CATS = ['ไอเดีย', 'แจ้งปัญหา', 'ชื่นชม', 'อื่น ๆ'];
 const FB_MAX_FILES = 3;
-const VERSION = 6;
+const VERSION = 7;
 const te = new TextEncoder();
 
 export default {
@@ -422,6 +422,9 @@ function parseCleanDoc(html) {
   const out = { title: htmlText((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || ''), month: `${Y}-${String(M + 1).padStart(2, '0')}`,
     asOf: last ? iso(last) : '', rank: nDays ? ranks(month) : '', days: [1, 2, 3, 4, 5].map(w => days[w] || 0) };
   [1, 2, 3, 4, 5].forEach(w => { out['w' + w] = week[w] ? ranks(week[w]) : ''; });
+  // อันดับสะสมเมื่อจบแต่ละสัปดาห์ (ไว้ดูว่าอันดับรวมของเดือนขึ้นหรือลงจากสัปดาห์ก่อน) — ยังเป็นอันดับ ไม่ใช่คะแนน
+  const cum = [0, 0, 0, 0, 0, 0];
+  [1, 2, 3, 4, 5].forEach(w => { if (week[w]) week[w].forEach((x, i) => { cum[i] += x; }); out['c' + w] = week[w] ? ranks(cum) : ''; });
   // บันทึกประจำวัน: ตารางที่แถวขึ้นต้นด้วยชื่อวัน (จันทร์–ศุกร์) และหัวตารางเป็นสัปดาห์
   const notes = [];
   for (const g of tables) {

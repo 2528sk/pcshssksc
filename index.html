@@ -308,6 +308,24 @@ button{font:inherit;color:inherit}
 .cl-admin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;margin-bottom:28px;background:#fff6e9;border:1.5px dashed var(--orange)}
 .cl-admin b{font-family:var(--sans);font-size:15px;color:var(--orange-dk)}
 .cl-admin .spacer{flex:1}
+.cl-seg{display:inline-flex;margin:0 0 14px;border:1px solid var(--line);background:#fff}
+.cl-seg button{border:0;background:none;padding:8px 14px;font-family:var(--sans);font-size:15px;color:var(--navy);cursor:pointer}
+.cl-seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.cl-pod .cl-move{display:inline-block;margin:8px 0 0 6px;vertical-align:middle}
+.cl-trend{margin-top:26px;padding:22px;background:#fff;border:1px solid var(--line)}
+.cl-trend h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:22px;color:var(--navy)}
+.cl-trend .sub{margin:0 0 14px}
+.cl-trend-sum{margin:0 0 18px;padding-left:20px;font-family:var(--sans);font-size:16.5px;line-height:1.7;color:var(--ink)}
+.cl-trend-sum b{color:var(--navy)}
+.cl-trend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cl-tr{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--paper);border:1px solid var(--line)}
+.cl-tr .cl-sw{margin-top:7px;flex:none}
+.cl-tr h4{margin:0;font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cl-tr p{margin:2px 0 0;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--ink)}
+.cl-tr small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.cl-badge{font-family:var(--sans);font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;background:#e8e4da;color:#5b5a56}
+.k-up .cl-badge{background:#e3f3e9;color:#1f7a47}.k-down .cl-badge{background:#fbe5e2;color:#b3352b}
+.k-top .cl-badge{background:#fbf0d2;color:#8a6410}.k-swing .cl-badge{background:#fdebd9;color:#b35b12}
 .cl-live-admin{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-family:var(--sans);font-size:14.5px;color:var(--ink)}
 .cl-live{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;font-family:var(--sans);font-size:14.5px;color:#2f8a57}
 .cl-live i{width:9px;height:9px;border-radius:50%;background:#2f8a57;animation:clPulse 2s ease-out infinite}
@@ -3339,7 +3357,9 @@ const CLEAN_ERR = {
   'old-worker': 'ตัวกลางบน Cloudflare ยังเป็นรุ่นเก่า — รอ Cloudflare อัปเดตอัตโนมัติสักครู่ หรือคัดลอกโค้ดจาก cloudflare/worker.js ไปวางแล้วกด Deploy',
   'empty': 'เชื่อมเอกสารแล้ว แต่ยังไม่มีวันที่กรอกคะแนนครบทั้ง 6 ระดับ'
 };
-const cleanKeep = m => ({ asOf: m.asOf, rank: m.rank || '', w1: m.w1 || '', w2: m.w2 || '', w3: m.w3 || '', w4: m.w4 || '', w5: m.w5 || '', days: Array.isArray(m.days) ? m.days.join(',') : (m.days || ''), notes: m.notes || '' });
+const cleanKeep = m => Object.assign({ asOf: m.asOf, rank: m.rank || '', w1: m.w1 || '', w2: m.w2 || '', w3: m.w3 || '', w4: m.w4 || '', w5: m.w5 || '' },
+  [1, 2, 3, 4, 5].some(k => m['c' + k]) ? { c1: m.c1 || '', c2: m.c2 || '', c3: m.c3 || '', c4: m.c4 || '', c5: m.c5 || '' } : {},
+  { days: Array.isArray(m.days) ? m.days.join(',') : (m.days || ''), notes: m.notes || '' });
 const cleanSame = (a, b) => !!a && !!b && JSON.stringify(cleanKeep(a)) === JSON.stringify(cleanKeep(b));
 function cleanData() {
   const list = (SITE.cleanMonths || []).filter(m => m && m.asOf).map(m => ({ m, idx: SITE.cleanMonths.indexOf(m), live: false }));
@@ -3354,10 +3374,57 @@ function cleanData() {
     const days = Array.isArray(m.days) ? m.days : String(m.days || '').split(',').map(Number);
     return { m, idx, live, stored, key: m.asOf.slice(0, 7), label: `${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`,
       short: `${TH_MONTHS[d.getMonth()]} ${String(be(d)).slice(2)}`, month: parseRanks(m.rank),
-      weeks: ranges.map((range, i) => ({ i, range, ranks: parseRanks(m['w' + (i + 1)]), days: +days[i] || 0 })) };
+      weeks: ranges.map((range, i) => ({ i, range, ranks: parseRanks(m['w' + (i + 1)]), cum: parseRanks(m['c' + (i + 1)]), days: +days[i] || 0 })) };
   });
 }
-const CLEAN = { key: '', period: '', off: new Set() };
+const CLEAN = { key: '', period: '', off: new Set(), sort: 'rank' };
+/* แนวโน้มอัตโนมัติ: วิเคราะห์จากอันดับในกราฟ (ไม่ใช้คะแนน) */
+const TREND_KIND = { top: ['ยอดเยี่ยม', '★'], up: ['ดีขึ้น', '▲'], down: ['ลดลง', '▼'], steady: ['คงที่', '–'], swing: ['ขึ้นลง', '↕'] };
+function cleanTrends(series) {
+  const pts = series.slice(-8), n = pts.length;
+  if (n < 2) return null;
+  return CLEAN_LEVELS.map((l, i) => {
+    const r = pts.map(p => p.ranks[i]), first = r[0], last = r[n - 1], best = Math.min(...r), worst = Math.max(...r), range = worst - best;
+    const avg = r.reduce((a, b) => a + b, 0) / n, xm = (n - 1) / 2;
+    const slope = r.reduce((s, y, k) => s + (k - xm) * (y - avg), 0) / r.reduce((s, y, k) => s + (k - xm) ** 2, 0);
+    let streak = 0; for (let k = n - 1; k > 0 && r[k] < r[k - 1]; k--) streak++;
+    const kind = worst <= 2 ? 'top' : range >= 3 && Math.abs(last - first) <= range - 2 ? 'swing'
+      : range <= 1 || (range <= 2 && Math.abs(slope) < 0.5) ? 'steady' : slope < 0 && last < first ? 'up' : slope > 0 && last > first ? 'down' : 'steady';
+    return { l, i, r, first, last, best, worst, range, avg, slope, streak, kind };
+  });
+}
+function cleanTrendHTML(series, unit) {
+  const t = cleanTrends(series);
+  if (!t) return '';
+  const pts = series.slice(-8), last = pts[pts.length - 1], partial = last.days && last.days < 5;
+  const span = (a, b) => a === b ? `อันดับ ${a}` : `อันดับ ${a}–${b}`;
+  const say = x => ({
+    top: `อยู่${span(x.best, x.worst)}ทุก${unit} รักษามาตรฐานได้ดีเยี่ยม`,
+    up: `ดีขึ้นจากอันดับ ${x.first} เป็น ${x.last}${x.streak >= 2 ? ` · ดีขึ้นต่อเนื่อง ${x.streak} ${unit}` : ''}`,
+    down: `ลดลงจากอันดับ ${x.first} เป็น ${x.last} ควรติดตาม`,
+    steady: x.range ? `ค่อนข้างคงที่ อยู่ช่วง${span(x.best, x.worst)}` : `อยู่อันดับ ${x.best} ทุก${unit}`,
+    swing: `ขึ้นลงไม่สม่ำเสมอ อยู่ระหว่าง${span(x.best, x.worst)}`
+  })[x.kind];
+  const minAvg = Math.min(...t.map(x => x.avg)), leaders = t.filter(x => x.avg - minAvg < 0.01);
+  const imp = t.filter(x => x.first > x.last).sort((a, b) => (b.first - b.last) - (a.first - a.last) || a.slope - b.slope)[0];
+  const watch = t.filter(x => x.last > x.first).sort((a, b) => (b.last - b.first) - (a.last - a.first) || b.slope - a.slope)[0];
+  const steady = t.filter(x => x.kind !== 'top').sort((a, b) => a.range - b.range || a.avg - b.avg)[0];
+  const fmtAvg = v => (Math.round(v * 10) / 10).toLocaleString('th-TH');
+  const path = x => x.r.join(' → ');
+  const summary = [
+    `<li><b>ภาพรวมทำได้ดีที่สุด:</b> ${leaders.map(x => x.l).join(', ')} (อันดับเฉลี่ย ${fmtAvg(minAvg)})</li>`,
+    imp ? `<li><b>พัฒนาขึ้นมากที่สุด:</b> ${imp.l} (${path(imp)})</li>` : '',
+    watch ? `<li><b>ควรติดตาม:</b> ${watch.l} (${path(watch)})</li>` : '',
+    steady && steady.range <= 1 ? `<li><b>สม่ำเสมอที่สุด:</b> ${steady.l} (${span(steady.best, steady.worst)})</li>` : ''
+  ].join('');
+  return `<div class="cl-trend" aria-labelledby="clTrend">
+      <h3 id="clTrend">${icon('trend', 18)} แนวโน้ม · คำนวณอัตโนมัติ</h3>
+      <p class="sub">วิเคราะห์จากอันดับ ${pts.length} ${unit}ล่าสุด (${esc(pts[0].label)} – ${esc(last.label)})${partial ? ` · ${unit}ล่าสุดมีข้อมูล ${last.days} วัน ผลอาจเปลี่ยนได้` : ''}</p>
+      <ul class="cl-trend-sum">${summary}</ul>
+      <div class="cl-trend-grid">${t.map(x => `<div class="cl-tr k-${x.kind}"><i class="cl-sw" style="background:${CLEAN_COLORS[x.i]}"></i>
+        <div><h4>${x.l} <span class="cl-badge">${TREND_KIND[x.kind][1]} ${TREND_KIND[x.kind][0]}</span></h4><p>${esc(say(x))}</p><small>${esc(path(x))}</small></div></div>`).join('')}</div>
+    </div>`;
+}
 function renderClean() {
   const box = $('#cleanBox'); if (!box) return;
   const data = cleanData();
@@ -3382,20 +3449,26 @@ function renderClean() {
   CLEAN.period = per.id;
   // อันดับครั้งก่อน (ไว้ดูว่าขึ้นหรือลง)
   const ci = data.indexOf(cur);
-  let prev = null;
-  if (per.id === 'month') prev = ci > 0 ? data[ci - 1].month : null;
-  else {
+  let prev = null, prevTxt = 'ครั้งก่อน';
+  if (per.id === 'month') {
+    const ws = cur.weeks.filter(w => w.ranks), pw = ws.length > 1 ? ws[ws.length - 2] : null;
+    if (pw && pw.cum) { prev = pw.cum; prevTxt = `อันดับรวมเมื่อจบสัปดาห์ที่ ${pw.i + 1}`; }
+    else if (ci > 0) { prev = data[ci - 1].month; prevTxt = `เดือน${TH_MONTHS_LONG[parseDate(data[ci - 1].m.asOf).getMonth()]}`; }
+  } else {
     for (let k = per.i - 1; k >= 0 && !prev; k--) prev = cur.weeks[k].ranks;
     for (let j = ci - 1; j >= 0 && !prev; j--) { const w = data[j].weeks.filter(x => x.ranks); if (w.length) prev = w[w.length - 1].ranks; }
   }
-  const rows = CLEAN_LEVELS.map((l, i) => ({ l, i, r: per.ranks[i], d: prev ? prev[i] - per.ranks[i] : null })).sort((a, b) => a.r - b.r || a.i - b.i);
-  const moveTag = d => d == null ? '' : d > 0 ? `<span class="cl-move up">▲ ${d}</span>` : d < 0 ? `<span class="cl-move down">▼ ${-d}</span>` : '<span class="cl-move">คงที่</span>';
+  if (per.id !== 'month' && prev) prevTxt = 'สัปดาห์ก่อน';
+  const rows = CLEAN_LEVELS.map((l, i) => ({ l, i, r: per.ranks[i], p: prev ? prev[i] : null, d: prev ? prev[i] - per.ranks[i] : null })).sort((a, b) => a.r - b.r || a.i - b.i);
+  const byMove = prev && CLEAN.sort === 'move';
+  const tableRows = byMove ? rows.slice().sort((a, b) => b.d - a.d || a.r - b.r || a.i - b.i) : rows;
+  const moveTag = (d, p) => d == null ? '' : `<span class="cl-move${d > 0 ? ' up' : d < 0 ? ' down' : ''}" title="เทียบกับ${esc(prevTxt)}: อันดับ ${p}">${d > 0 ? `▲ ${d}` : d < 0 ? `▼ ${-d}` : '– คงที่'}</span>`;
   const best = rows.filter(x => x.d > 0).sort((a, b) => b.d - a.d)[0];
   const podium = rows.filter(x => x.r <= 3);
   const ord = podium.length === 3 && new Set(podium.map(x => x.r)).size === 3 ? [podium[1], podium[0], podium[2]] : podium;
 
   // กราฟอันดับรายสัปดาห์ (ต่อกันทุกเดือน)
-  const pts = data.flatMap(x => x.weeks.filter(w => w.ranks).map(w => ({ label: `${x.short} ส.${w.i + 1}`, ranks: w.ranks })));
+  const pts = data.flatMap(x => x.weeks.filter(w => w.ranks).map(w => ({ label: `${x.short} ส.${w.i + 1}`, ranks: w.ranks, days: w.days })));
   const series = pts.length ? pts : data.filter(x => x.month).map(x => ({ label: x.short, ranks: x.month }));
   const narrow = window.innerWidth < 700, W = narrow ? 380 : 720, H = narrow ? 260 : 300, L = narrow ? 60 : 70, R = narrow ? 14 : 20, T = 16, B = 40, n = series.length;
   const X = k => n < 2 ? (L + W - R) / 2 : L + k * (W - L - R) / (n - 1), Y = r => T + (r - 1) * (H - T - B) / 5;
@@ -3416,15 +3489,16 @@ function renderClean() {
     <section class="cl-sec" aria-labelledby="clTop">
       <h2 id="clTop">ระดับชั้นสะอาดที่สุด</h2>
       <p class="sub">${esc(per.label === 'ทั้งเดือน' ? 'ประจำเดือน' + cur.label : `${per.label} (${per.sub}) · ${cur.label}`)}</p>
-      <div class="cl-podium" style="grid-template-columns:repeat(${Math.min(ord.length, 4)},minmax(0,1fr))">${ord.map(x => `<div class="cl-pod r${x.r}"><div class="cl-medal">${x.r}</div><h3>${x.l}</h3><p>${levelFull(x.l)}</p>${x.r === 1 ? `<span class="cl-tag">${icon('trophy', 14)} สะอาดที่สุด</span>` : ''}</div>`).join('')}</div>
-      ${best ? `<div class="cl-improved">${icon('trend', 20)}<span><b>พัฒนาขึ้นมากที่สุด:</b> ${best.l} ขึ้นมา ${best.d} อันดับจากครั้งก่อน</span></div>` : ''}
+      <div class="cl-podium" style="grid-template-columns:repeat(${Math.min(ord.length, 4)},minmax(0,1fr))">${ord.map(x => `<div class="cl-pod r${x.r}"><div class="cl-medal">${x.r}</div><h3>${x.l}</h3><p>${levelFull(x.l)}</p>${x.r === 1 ? `<span class="cl-tag">${icon('trophy', 14)} สะอาดที่สุด</span>` : ''}${moveTag(x.d, x.p)}</div>`).join('')}</div>
+      ${best ? `<div class="cl-improved">${icon('trend', 20)}<span><b>พัฒนาขึ้นมากที่สุด:</b> ${best.l} ขึ้นมา ${best.d} อันดับ (จากอันดับ ${best.p} เป็น ${best.r}) เทียบกับ${esc(prevTxt)}</span></div>` : ''}
     </section>
 
     ${cleanShow('cleanTable') ? `<section class="cl-sec" aria-labelledby="clTable">
       <h2 id="clTable">ตารางอันดับ</h2>
-      <p class="sub">เรียงจากอันดับ 1 · คะแนนเท่ากันได้อันดับเดียวกัน${prev ? ' · ลูกศรเทียบกับครั้งก่อน' : ''}</p>
-      <div class="cl-table">${rows.map(x => `<div class="cl-row${x.r <= 3 ? ' top' : ''}"><span class="cl-rank">${x.r}${rows.filter(y => y.r === x.r).length > 1 ? '<small>=</small>' : ''}</span>
-        <i class="cl-sw" style="background:${CLEAN_COLORS[x.i]}"></i><span class="cl-name"><h3>${x.l}</h3><p>${levelFull(x.l)}</p></span>${moveTag(x.d)}</div>`).join('')}</div>
+      <p class="sub">คะแนนเท่ากันได้อันดับเดียวกัน${prev ? ` · ▲ ขึ้น ▼ ลง เทียบกับ${esc(prevTxt)}` : ''}</p>
+      ${prev ? `<div class="cl-seg" role="group" aria-label="เรียงตาราง"><button type="button" data-clean-sort="rank" aria-pressed="${!byMove}">เรียงตามอันดับ</button><button type="button" data-clean-sort="move" aria-pressed="${byMove}">▲▼ เรียงตามพัฒนาการ</button></div>` : ''}
+      <div class="cl-table">${tableRows.map(x => `<div class="cl-row${x.r <= 3 ? ' top' : ''}"><span class="cl-rank">${x.r}${rows.filter(y => y.r === x.r).length > 1 ? '<small>=</small>' : ''}</span>
+        <i class="cl-sw" style="background:${CLEAN_COLORS[x.i]}"></i><span class="cl-name"><h3>${x.l}</h3><p>${levelFull(x.l)}</p></span>${moveTag(x.d, x.p)}</div>`).join('')}</div>
     </section>` : ''}
 
     ${cleanShow('cleanChart') ? `<section class="cl-sec" aria-labelledby="clChart">
@@ -3432,6 +3506,7 @@ function renderClean() {
       <p class="sub">แตะระดับชั้นเพื่อซ่อนหรือแสดงเส้น · ยิ่งอยู่สูงยิ่งอันดับดี</p>
       <div class="cl-chart"><div class="cl-lvs">${CLEAN_LEVELS.map((l, i) => `<button type="button" class="cl-lv" data-clean-lv="${l}" aria-pressed="${!CLEAN.off.has(l)}"><i style="background:${CLEAN_COLORS[i]}"></i>${l}</button>`).join('')}</div>
         <div>${svg}${n < 2 ? '<p class="cl-hint">กราฟจะเป็นเส้นเมื่อมีข้อมูลตั้งแต่ 2 สัปดาห์ขึ้นไป</p>' : ''}</div></div>
+      ${cleanTrendHTML(series, pts.length ? 'สัปดาห์' : 'เดือน')}
     </section>` : ''}
 
     ${cleanShow('cleanNotes', 'ซ่อน') && notes.length ? `<section class="cl-sec" aria-labelledby="clNotes">
@@ -3819,6 +3894,8 @@ function bind() {
     if (clM) { CLEAN.key = clM.dataset.cleanMonth; CLEAN.period = ''; renderClean(); }
     const clP = e.target.closest('[data-clean-period]');
     if (clP) { CLEAN.period = clP.dataset.cleanPeriod; renderClean(); }
+    const clS = e.target.closest('[data-clean-sort]');
+    if (clS) { CLEAN.sort = clS.dataset.cleanSort; renderClean(); }
     const clL = e.target.closest('[data-clean-lv]');
     if (clL) { const l = clL.dataset.cleanLv; CLEAN.off.has(l) ? CLEAN.off.delete(l) : CLEAN.off.add(l); renderClean(); }
     const calBtn = e.target.closest('[data-cal]');
