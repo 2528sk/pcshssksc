@@ -37,7 +37,7 @@ const LEVELS = ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
 const EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic' };
 const FB_CATS = ['ไอเดีย', 'แจ้งปัญหา', 'ชื่นชม', 'อื่น ๆ'];
 const FB_MAX_FILES = 3;
-const VERSION = 5;
+const VERSION = 6;
 const te = new TextEncoder();
 
 export default {
@@ -55,6 +55,9 @@ export default {
     if (request.method === 'GET' && url.pathname === '/track') {
       if (!env.GITHUB_TOKEN) return json(fail('not-ready'));
       try { return json(await track(url, env)); } catch (e) { return json(fail(e.code || 'server')); }
+    }
+    if (request.method === 'GET' && url.pathname === '/clean') {
+      try { return json(await cleanFromDoc(url, env)); } catch (e) { return json(fail('doc-format', String((e && e.message) || e))); }
     }
     if (request.method === 'GET') {
       const info = { ok: true, app: 'pcshssk-inbox', v: VERSION, repo: REPO, branch: BRANCH };
@@ -320,3 +323,122 @@ function rand(n) {
   const a = 'abcdefghjkmnpqrstuvwxyz23456789', b = crypto.getRandomValues(new Uint8Array(n));
   return [...b].map(x => a[x % a.length]).join('');
 }
+
+/* ---------- ห้องเรียนสะอาด: อ่านตารางคะแนนจาก Google เอกสาร แล้วส่งกลับ "เฉพาะอันดับ" ----------
+   เอกสารต้องแชร์แบบ "ทุกคนที่มีลิงก์" · ไม่ส่งคะแนนดิบออกไป · เก็บผลไว้ 60 วินาที ไม่ให้ดึงจาก Google ถี่เกินไป */
+const CLEAN_TTL = 60, CLEAN_MEMO = new Map();
+async function cleanFromDoc(url, env) {
+  const id = String(url.searchParams.get('doc') || ''), ttl = env && env.CLEAN_TTL != null ? +env.CLEAN_TTL : CLEAN_TTL;
+  if (!/^[\w-]{20,100}$/.test(id)) return fail('bad-doc');
+  const memo = CLEAN_MEMO.get(id);
+  if (memo && Date.now() - memo.at < ttl * 1000) return memo.out;
+  const cache = typeof caches !== 'undefined' && caches.default ? caches.default : null;   // ใช้ได้เมื่อมีโดเมนของตัวเอง
+  const key = `https://pcshssk-inbox.cache/clean/${id}`;
+  if (cache) { const hit = await cache.match(key); if (hit) return hit.json(); }
+  let res;
+  try { res = await fetch(`https://docs.google.com/document/d/${id}/export?format=html`, { redirect: 'follow' }); }
+  catch (e) { return fail('doc-fetch'); }
+  if ([401, 403, 404].includes(res.status)) return fail('doc-private');
+  if (!res.ok) return fail('doc-fetch', 'HTTP ' + res.status);
+  const html = await res.text();
+  const out = parseCleanDoc(html);
+  if (!out) return fail(/accounts\.google\.com|ServiceLogin|signin/i.test(html) ? 'doc-private' : 'doc-format');
+  Object.assign(out, { ok: true, v: VERSION, fetchedAt: new Date().toISOString() });
+  CLEAN_MEMO.set(id, { at: Date.now(), out });
+  if (cache) await cache.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${ttl}` } }));
+  return out;
+}
+// <clean-parser>
+const TH_MON_L = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const TH_MON_S = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const TH_WD = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์'], TH_WD_S = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.'];
+function htmlText(s) {
+  return s.replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .split('\n').map(l => l.replace(/[ \t ​]+/g, ' ').trim()).filter(Boolean).join('\n');
+}
+/* ตารางทั้งหมดในเอกสาร เป็นตาราง 2 มิติ (ขยายช่องที่ผสานเซลล์ colspan/rowspan ให้ครบ) */
+function htmlTables(html) {
+  const out = [];
+  for (const tm of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
+    const grid = []; let r = 0;
+    for (const rm of tm[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      grid[r] = grid[r] || []; let c = 0;
+      for (const cm of rm[1].matchAll(/<t[dh]\b([^>]*)>([\s\S]*?)<\/t[dh]>/gi)) {
+        while (grid[r][c] !== undefined) c++;
+        const cs = +((cm[1].match(/colspan="(\d+)"/i) || [])[1] || 1), rs = +((cm[1].match(/rowspan="(\d+)"/i) || [])[1] || 1);
+        const t = htmlText(cm[2]);
+        for (let i = 0; i < rs; i++) { grid[r + i] = grid[r + i] || []; for (let j = 0; j < cs; j++) grid[r + i][c + j] = { t, merged: i > 0 || j > 0 }; }
+        c += cs;
+      }
+      r++;
+    }
+    out.push(grid.map(row => Array.from(row, x => x || { t: '', merged: false })));
+  }
+  return out;
+}
+/* คอลัมน์ไหนเป็นสัปดาห์ที่เท่าไร และเป็นวันที่กี่ของสัปดาห์ (จากหัวตาราง "สัปดาห์ที่ N") */
+function weekColumns(grid) {
+  const weekOf = [];
+  grid.forEach(row => row.forEach((x, c) => { const m = x.t.match(/สัปดาห์ที่\s*(\d+)/); if (m && weekOf[c] === undefined) weekOf[c] = +m[1]; }));
+  const cols = [], seen = {};
+  weekOf.forEach((w, c) => { if (w >= 1 && w <= 6) { seen[w] = (seen[w] || 0); cols.push({ c, w, d: seen[w]++ }); } });
+  return cols;
+}
+function parseCleanDoc(html) {
+  const tables = htmlTables(html);
+  const lvOf = x => { const m = x && x.t.replace(/\s+/g, '').match(/^ม\.?([1-6])$/); return m ? +m[1] : 0; };
+  const score = tables.find(g => new Set(g.map(row => lvOf(row[0])).filter(Boolean)).size === 6);
+  if (!score) return null;
+  const rows = [1, 2, 3, 4, 5, 6].map(n => score.find(row => lvOf(row[0]) === n));
+  const cols = weekColumns(score);
+  if (!cols.length) return null;
+  // เดือน/ปี จากหัวเอกสาร (เช่น "ประจำเดือน ธันวาคม · ปี พ.ศ. 2569") ไม่มีก็ใช้เดือนปัจจุบัน (เวลาไทย)
+  let M = -1, Y = 0;
+  for (const g of tables) for (const row of g) for (const x of row) {
+    if (M < 0) { const i = TH_MON_L.indexOf(x.t.trim()); if (i >= 0) M = i; }
+    if (!Y) { const y = x.t.trim().match(/^(?:พ\.ศ\.\s*)?(25\d\d)$/); if (y) Y = +y[1] - 543; }
+  }
+  const now = new Date(Date.now() + 7 * 3600e3);
+  if (M < 0) M = now.getUTCMonth();
+  if (!Y) Y = now.getUTCFullYear();
+  // สัปดาห์ที่ 1 เริ่มวันจันทร์ที่ครอบวันที่ 1 (ถ้าวันที่ 1 เป็นเสาร์/อาทิตย์ เริ่มวันจันทร์ถัดไป) — ตรงกับหน้าเว็บ
+  const wd = new Date(Date.UTC(Y, M, 1)).getUTCDay(), start = wd === 6 ? 3 : wd === 0 ? 2 : 1 - (wd - 1);
+  const dateOf = (w, d) => new Date(Date.UTC(Y, M, start + 7 * (w - 1) + d));
+  const iso = dt => dt.toISOString().slice(0, 10);
+  const num = t => { t = String(t || '').trim(); return /^\d+(\.\d+)?$/.test(t) ? +t : null; };
+  const ranks = tot => tot.map(x => 1 + tot.filter(y => y > x).length).join(',');
+  const week = {}, month = [0, 0, 0, 0, 0, 0], days = {};
+  let last = null, nDays = 0;
+  for (const { c, w, d } of cols) {
+    const v = rows.map(row => num(row && row[c] && row[c].t));
+    if (!v.every(x => x !== null)) continue;            // นับเฉพาะวันที่กรอกครบทั้ง 6 ระดับ (วันหยุดใส่ - จะไม่นับ)
+    week[w] = week[w] || [0, 0, 0, 0, 0, 0];
+    v.forEach((x, i) => { week[w][i] += x; month[i] += x; });
+    days[w] = (days[w] || 0) + 1; nDays++;
+    const dt = dateOf(w, d); if (!last || dt > last) last = dt;
+  }
+  const out = { title: htmlText((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || ''), month: `${Y}-${String(M + 1).padStart(2, '0')}`,
+    asOf: last ? iso(last) : '', rank: nDays ? ranks(month) : '', days: [1, 2, 3, 4, 5].map(w => days[w] || 0) };
+  [1, 2, 3, 4, 5].forEach(w => { out['w' + w] = week[w] ? ranks(week[w]) : ''; });
+  // บันทึกประจำวัน: ตารางที่แถวขึ้นต้นด้วยชื่อวัน (จันทร์–ศุกร์) และหัวตารางเป็นสัปดาห์
+  const notes = [];
+  for (const g of tables) {
+    if (g === score) continue;
+    const nc = weekColumns(g); if (!nc.length) continue;
+    g.forEach(row => {
+      const di = TH_WD.indexOf((row[0] && row[0].t || '').replace(/^วัน/, '').trim()); if (di < 0) return;
+      nc.forEach(({ c, w }) => {
+        const x = row[c]; if (!x || x.merged || !x.t) return;
+        const dt = dateOf(w, di);
+        x.t.split('\n').map(l => l.trim()).filter(l => l && !/^[-–—]$/.test(l)).forEach(l =>
+          notes.push({ at: iso(dt), line: `${TH_WD_S[di]} ${dt.getUTCDate()} ${TH_MON_S[dt.getUTCMonth()]} — ${l}` }));
+      });
+    });
+  }
+  notes.sort((a, b) => a.at.localeCompare(b.at));
+  out.notes = notes.map(n => n.line).join('\n');
+  return out;
+}
+// </clean-parser>

@@ -308,6 +308,11 @@ button{font:inherit;color:inherit}
 .cl-admin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;margin-bottom:28px;background:#fff6e9;border:1.5px dashed var(--orange)}
 .cl-admin b{font-family:var(--sans);font-size:15px;color:var(--orange-dk)}
 .cl-admin .spacer{flex:1}
+.cl-live-admin{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-family:var(--sans);font-size:14.5px;color:var(--ink)}
+.cl-live{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;font-family:var(--sans);font-size:14.5px;color:#2f8a57}
+.cl-live i{width:9px;height:9px;border-radius:50%;background:#2f8a57;animation:clPulse 2s ease-out infinite}
+@keyframes clPulse{0%{box-shadow:0 0 0 0 rgba(47,138,87,.55)}70%{box-shadow:0 0 0 9px rgba(47,138,87,0)}100%{box-shadow:0 0 0 0 rgba(47,138,87,0)}}
+@media (prefers-reduced-motion:reduce){.cl-live i{animation:none}}
 .cl-tog{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--sans);font-size:14.5px;color:var(--ink);cursor:pointer}
 .cl-tog i{width:28px;height:16px;border-radius:9px;background:#c7ccd6;position:relative;transition:background .15s;flex:none}
 .cl-tog i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -3307,12 +3312,49 @@ function cleanWeekRanges(asOf) {   // สัปดาห์ จ.–ศ. ขอ�
     return `${a.getDate()} ${TH_MONTHS[a.getMonth()]} – ${b.getDate()} ${TH_MONTHS[b.getMonth()]}`;
   });
 }
+/* ข้อมูลสดจาก Google เอกสาร (ผ่านตัวกลาง Cloudflare ซึ่งส่งกลับมาเฉพาะอันดับ ไม่มีคะแนน) */
+const CLEAN_LIVE = { data: null, err: '', at: 0, busy: false };
+const cleanDocId = () => driveId(SITE.cleanDoc || '');
+const cleanPageOpen = () => { const pg = $('.page[data-page="clean"]'); return !!pg && !pg.hidden; };
+async function loadCleanLive() {
+  const id = cleanDocId(), base = inboxBase();
+  if (!id || !base || CLEAN_LIVE.busy || !(cleanOn() || EDITING)) return;
+  CLEAN_LIVE.busy = true;
+  try {
+    const r = await fetch(`${base}/clean?doc=${encodeURIComponent(id)}`, { cache: 'no-store' });
+    const j = await r.json();
+    if (j && j.ok && 'rank' in j) { CLEAN_LIVE.data = j.asOf ? j : null; CLEAN_LIVE.err = j.asOf ? '' : 'empty'; }
+    else CLEAN_LIVE.err = j && j.app === 'pcshssk-inbox' ? 'old-worker' : (j && j.error) || 'error';
+  } catch (e) { CLEAN_LIVE.err = 'network'; }
+  if (CLEAN_ERR[CLEAN_LIVE.err]) CLEAN_LIVE.data = null;   // ตั้งค่าไม่ถูก → กลับไปใช้ข้อมูลที่บันทึกไว้ในเว็บ (เน็ตหลุดชั่วคราว → ใช้ข้อมูลล่าสุดต่อ)
+  CLEAN_LIVE.busy = false; CLEAN_LIVE.at = Date.now();
+  if (cleanPageOpen()) renderClean();
+}
+setInterval(() => { if (!document.hidden && cleanPageOpen()) loadCleanLive(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && cleanPageOpen() && Date.now() - CLEAN_LIVE.at > 30000) loadCleanLive(); });
+const CLEAN_ERR = {
+  'doc-private': 'เปิด Google เอกสารไม่ได้ — ตั้งค่าแชร์เป็น “ทุกคนที่มีลิงก์” ก่อน',
+  'doc-format': 'อ่านตารางในเอกสารไม่ได้ — ต้องมีแถว ม.1–ม.6 และหัวตาราง “สัปดาห์ที่ 1, 2, …”',
+  'bad-doc': 'ลิงก์ Google เอกสารไม่ถูกต้อง',
+  'old-worker': 'ตัวกลางบน Cloudflare ยังเป็นรุ่นเก่า — รอ Cloudflare อัปเดตอัตโนมัติสักครู่ หรือคัดลอกโค้ดจาก cloudflare/worker.js ไปวางแล้วกด Deploy',
+  'empty': 'เชื่อมเอกสารแล้ว แต่ยังไม่มีวันที่กรอกคะแนนครบทั้ง 6 ระดับ'
+};
+const cleanKeep = m => ({ asOf: m.asOf, rank: m.rank || '', w1: m.w1 || '', w2: m.w2 || '', w3: m.w3 || '', w4: m.w4 || '', w5: m.w5 || '', days: Array.isArray(m.days) ? m.days.join(',') : (m.days || ''), notes: m.notes || '' });
+const cleanSame = (a, b) => !!a && !!b && JSON.stringify(cleanKeep(a)) === JSON.stringify(cleanKeep(b));
 function cleanData() {
-  return (SITE.cleanMonths || []).filter(m => m && m.asOf).slice().sort((a, b) => a.asOf.localeCompare(b.asOf)).map(m => {
+  const list = (SITE.cleanMonths || []).filter(m => m && m.asOf).map(m => ({ m, idx: SITE.cleanMonths.indexOf(m), live: false }));
+  const L = CLEAN_LIVE.data;
+  if (L && L.asOf) {   // ข้อมูลสดแทนเดือนเดียวกันที่บันทึกไว้
+    const k = list.findIndex(x => x.m.asOf.slice(0, 7) === L.asOf.slice(0, 7));
+    const stored = k >= 0 ? list.splice(k, 1)[0] : null;
+    list.push({ m: L, idx: stored ? stored.idx : -1, live: true, stored: stored && stored.m });
+  }
+  return list.sort((a, b) => a.m.asOf.localeCompare(b.m.asOf)).map(({ m, idx, live, stored }) => {
     const d = parseDate(m.asOf), ranges = cleanWeekRanges(m.asOf);
-    return { m, idx: SITE.cleanMonths.indexOf(m), key: m.asOf.slice(0, 7), label: `${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`,
+    const days = Array.isArray(m.days) ? m.days : String(m.days || '').split(',').map(Number);
+    return { m, idx, live, stored, key: m.asOf.slice(0, 7), label: `${TH_MONTHS_LONG[d.getMonth()]} ${be(d)}`,
       short: `${TH_MONTHS[d.getMonth()]} ${String(be(d)).slice(2)}`, month: parseRanks(m.rank),
-      weeks: ranges.map((range, i) => ({ i, range, ranks: parseRanks(m['w' + (i + 1)]) })) };
+      weeks: ranges.map((range, i) => ({ i, range, ranks: parseRanks(m['w' + (i + 1)]), days: +days[i] || 0 })) };
   });
 }
 const CLEAN = { key: '', period: '', off: new Set() };
@@ -3325,12 +3367,16 @@ function renderClean() {
         .map(([k, t, def]) => `<button type="button" class="cl-tog" data-clean-set="${k}" data-def="${def}" aria-pressed="${cleanShow(k, def)}"><i></i>${t}</button>`).join('')}
       <span class="spacer"></span>
       <button type="button" class="btn btn-sm" data-cms-add="clean">${icon('plus', 15)} เพิ่มเดือน</button>
+      ${cleanDocId() ? `<p class="cl-live-admin">${CLEAN_LIVE.data && !CLEAN_LIVE.err ? `${icon('check', 15)} เชื่อมกับ Google เอกสารแล้ว · อ่านล่าสุด ${new Date(CLEAN_LIVE.at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.`
+          : CLEAN_LIVE.err ? `${icon('info', 15)} ${esc(CLEAN_ERR[CLEAN_LIVE.err] || 'เชื่อมต่อ Google เอกสารไม่ได้ชั่วคราว — แสดงข้อมูลที่บันทึกไว้ในเว็บแทน')}` : 'กำลังอ่าน Google เอกสาร…'}
+        ${CLEAN_LIVE.data && !cleanSame(CLEAN_LIVE.data, (SITE.cleanMonths || []).find(m => m && m.asOf && m.asOf.slice(0, 7) === CLEAN_LIVE.data.asOf.slice(0, 7))) ? `<button type="button" class="btn btn-sm btn-ghost" data-clean-snap>${icon('save', 15)} บันทึกสำรองลงเว็บ</button>` : ''}</p>`
+        : `<p class="cl-live-admin">${icon('info', 15)} ยังไม่ได้เชื่อม Google เอกสาร — ใส่ลิงก์ได้ที่ เมนูแก้ไข › ตั้งค่า › “ลิงก์ Google เอกสารคะแนนห้องเรียนสะอาด”</p>`}
     </div>` : '';
   if (!data.length) { box.innerHTML = admin + '<p class="empty">ยังไม่มีข้อมูลอันดับ</p>'; return; }
   const cur = data.find(x => x.key === CLEAN.key) || data[data.length - 1];
   CLEAN.key = cur.key;
   const periods = [...(cur.month ? [{ id: 'month', label: 'ทั้งเดือน', ranks: cur.month }] : []),
-    ...cur.weeks.filter(w => w.ranks).map(w => ({ id: 'w' + (w.i + 1), label: `สัปดาห์ที่ ${w.i + 1}`, sub: w.range, ranks: w.ranks, i: w.i }))];
+    ...cur.weeks.filter(w => w.ranks).map(w => ({ id: 'w' + (w.i + 1), label: `สัปดาห์ที่ ${w.i + 1}`, sub: w.range + (w.days && w.days < 5 ? ` · ${w.days} วัน` : ''), ranks: w.ranks, i: w.i }))];
   if (!periods.length) { box.innerHTML = admin + `<p class="empty">${esc(cur.label)} ยังไม่มีข้อมูลอันดับ ${EDITING && cur.idx >= 0 ? editChip('clean', cur.idx) : ''}</p>`; return; }
   const per = periods.find(x => x.id === CLEAN.period) || periods[0];
   CLEAN.period = per.id;
@@ -3366,6 +3412,7 @@ function renderClean() {
     <div class="cl-chips" role="group" aria-label="เลือกช่วงเวลา">${periods.map(x => `<button type="button" class="cl-chip" data-clean-period="${x.id}" aria-pressed="${x === per}">${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</button>`).join('')}
       ${EDITING && cur.idx >= 0 ? editChip('clean', cur.idx) : ''}</div>
 
+    ${cur.live ? `<p class="cl-live"><i aria-hidden="true"></i>อัปเดตอัตโนมัติ · ข้อมูลถึง ${esc(fmtLong(cur.m.asOf))}</p>` : ''}
     <section class="cl-sec" aria-labelledby="clTop">
       <h2 id="clTop">ระดับชั้นสะอาดที่สุด</h2>
       <p class="sub">${esc(per.label === 'ทั้งเดือน' ? 'ประจำเดือน' + cur.label : `${per.label} (${per.sub}) · ${cur.label}`)}</p>
@@ -3392,7 +3439,7 @@ function renderClean() {
       <ul class="cl-notes">${notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     </section>` : ''}
 
-    <p class="cl-foot">${icon('info', 16)} ประกาศเฉพาะอันดับ ไม่เปิดเผยคะแนน · ข้อมูลถึงวันที่ ${fmtLong(cur.m.asOf)}</p>`;
+    <p class="cl-foot">${icon('info', 16)} ประกาศเฉพาะอันดับ ไม่เปิดเผยคะแนน · ข้อมูลถึงวันที่ ${fmtLong(cur.m.asOf)}${cur.live ? ' · อัปเดตอัตโนมัติจากตารางคะแนนของผู้ตรวจ' : ''}</p>`;
 }
 /* ---------- ปฏิทินรายเดือน ---------- */
 const CAL_CATS = { 'กิจกรรม': 'act', 'วิชาการ / สอบ': 'exam', 'วันหยุด / วันสำคัญ': 'hol' };
@@ -3642,6 +3689,7 @@ function route() {
   else if ($('#viewFrame iframe')) $('#viewFrame').innerHTML = '';
   if (!$(`.page[data-page="${page}"]`)) page = 'notfound';
   if (page === 'clean' && !cleanOn() && !EDITING) page = 'notfound';   // ซ่อนไว้: เห็นเฉพาะผู้ดูแล
+  if (page === 'clean' && Date.now() - CLEAN_LIVE.at > 30000) setTimeout(loadCleanLive, 0);
   $$('.page').forEach(el => { el.hidden = el.dataset.page !== page; });
   fitLines($(`.page[data-page="${page}"]`));
   setTimeout(refit, 700); setTimeout(refit, 2500);
@@ -4110,6 +4158,7 @@ const SECTIONS = {
       { k: 'links.constitution', label: 'ลิงก์ธรรมนูญสภานักเรียน', type: 'url' },
       { k: 'links.school', label: 'เว็บไซต์โรงเรียน', type: 'url', hint: 'แสดงในเมนู "เกี่ยวกับเรา" ท้ายเว็บ และหน้าติดต่อเรา' },
       { k: 'cleanVisible', label: 'หน้าห้องเรียนสะอาด', type: 'select', options: ['ซ่อน', 'แสดง'], hint: 'ซ่อน = เห็นเฉพาะผู้ดูแลที่ล็อกอินอยู่ · เปิด/ปิดตาราง กราฟ และบันทึก ได้ที่หน้าห้องเรียนสะอาดโดยตรง' },
+      { k: 'cleanDoc', label: 'ลิงก์ Google เอกสารคะแนนห้องเรียนสะอาด (อัปเดตอัตโนมัติ)', type: 'url', hint: 'แชร์เอกสารแบบ “ทุกคนที่มีลิงก์” · เว็บอ่านตารางคะแนนจากเอกสารนี้ทุกครั้งที่มีคนเปิดหน้า แล้วแสดงเฉพาะอันดับ (ไม่แสดงคะแนน) · เว้นว่าง = กรอกอันดับเองรายเดือน' },
       { k: 'calHolidays', label: 'วันหยุดราชการในปฏิทินกิจกรรม', type: 'select', options: ['แสดง', 'ไม่แสดง'], hint: 'ใส่วันหยุดที่วันที่ตายตัวและวันหยุดชดเชยให้อัตโนมัติ · วันหยุดทางพุทธศาสนา (มาฆบูชา วิสาขบูชา ฯลฯ) ให้เพิ่มเองเป็นกิจกรรมประเภท "วันหยุด / วันสำคัญ"' },
       { k: 'credit', label: 'ข้อความขอบคุณท้ายเว็บ', type: 'text' }
     ] },
@@ -4586,6 +4635,17 @@ document.addEventListener('click', e => {
     if (SECTIONS[sec] && SECTIONS[sec].single) return openDrawer({ type: 'form', sec, idx: null, focus: sec === 'settings' ? key : null });
     const idx = sec === 'news' ? SITE.news.findIndex(n => n.id === key) : +key;
     if (idx >= 0) openDrawer({ type: 'form', sec, idx });
+    return;
+  }
+  const clSnap = e.target.closest('[data-clean-snap]');
+  if (clSnap && CLEAN_LIVE.data) {   // เก็บผลจาก Google เอกสารไว้ในเว็บด้วย (ถ้าเอกสารถูกล้างเพื่อเริ่มเดือนใหม่ ประวัติยังอยู่)
+    e.preventDefault();
+    const L = CLEAN_LIVE.data, key = L.asOf.slice(0, 7);
+    commit(() => {
+      SITE.cleanMonths = SITE.cleanMonths || [];
+      const i = SITE.cleanMonths.findIndex(m => m && m.asOf && m.asOf.slice(0, 7) === key);
+      if (i >= 0) SITE.cleanMonths[i] = cleanKeep(L); else SITE.cleanMonths.push(cleanKeep(L));
+    }, 'บันทึกสำรองแล้ว ✓', `ห้องเรียนสะอาด: บันทึกผลจาก Google เอกสาร (ถึง ${L.asOf})`);
     return;
   }
   const clSet = e.target.closest('[data-clean-set]');
