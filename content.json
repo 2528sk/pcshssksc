@@ -45,6 +45,19 @@
   "opportunities": [],
   "library": [
     {
+      "title": "การศึกษาเปรียบเทียบประสิทธิภาพของไส้กรองแบบไม่ปรับสภาพกับแบบปรับสภาพด้วย น้ำปูนใส กลีเซอรอล และผงถ่านกัมมันต์ (Comparative Study of Non-Impregnated and Triple-Impregnated Filter Media (Limewater, Glycerol, and Activated Carbon)",
+      "type": "โครงงาน",
+      "level": "ม.5",
+      "subject": "โครงงาน, ฟิสิกส์",
+      "grade": "",
+      "year": "2568",
+      "cover": "",
+      "url": "https://drive.google.com/file/d/1lYQfeO5GpPzPBiW90vpljV_FPVxXtFlO/view?usp=drivesdk",
+      "desc": "",
+      "author": "",
+      "points": ""
+    },
+    {
       "title": "แว่นตาอัจฉริยะตรวจจับข้อความสำหรับผู้พิการทางสายตา",
       "type": "นวัตกรรม",
       "level": "ม.4",
@@ -602,7 +615,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1797421359252,
+  "_updated": 1797424659965,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
