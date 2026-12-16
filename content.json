@@ -129,13 +129,13 @@
       "type": "โครงงาน",
       "subject": "โครงงาน, ชีววิทยา",
       "grade": "ม.3",
-      "year": "2569",
+      "year": "2568",
       "cover": "",
       "url": "https://drive.google.com/file/d/1cVi-Ed8r_ZyxgBYtXQt0RIWBqkqqq7GP/view?usp=drivesdk",
       "desc": "",
       "author": "คณะกรรมการนักเรียน",
       "points": "",
-      "level": "ม.3"
+      "level": "ม.2"
     },
     {
       "title": "การศึกษาประสิทธิภาพการดูดซับเสียงของแผ่นดูดซับเสียงจากเส้นใยปาล์มและเส้นใยมะพร้าว Sound absorption efficiency of acoustic panels made from oil palm fiber and coir fiber",
@@ -615,7 +615,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1797424751446,
+  "_updated": 1797424773408,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
