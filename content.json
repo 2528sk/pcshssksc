@@ -155,13 +155,13 @@
       "type": "โครงงาน",
       "subject": "โครงงาน, ชีววิทยา",
       "grade": "ม.3",
-      "year": "2569",
+      "year": "2568",
       "cover": "",
       "url": "https://drive.google.com/file/d/1Md2260Vm-G7an-8GUqSeM3bNEQuSaxKW/view?usp=drivesdk",
       "desc": "",
       "author": "คณะกรรมการนักเรียน",
       "points": "",
-      "level": "ม.3"
+      "level": "ม.2"
     },
     {
       "title": "การเปรียบเทียบประสิทธิภาพความคงทนของสีย้อมผ้าจากธรรมชาติ ( Comparative Analysis of the Performance and Fastness of Natural Fabric Dyes )",
@@ -615,7 +615,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1797424909991,
+  "_updated": 1797424943882,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
