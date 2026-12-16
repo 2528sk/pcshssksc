@@ -308,6 +308,8 @@ button{font:inherit;color:inherit}
 .cl-admin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;margin-bottom:28px;background:#fff6e9;border:1.5px dashed var(--orange)}
 .cl-admin b{font-family:var(--sans);font-size:15px;color:var(--orange-dk)}
 .cl-admin .spacer{flex:1}
+.update-bar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;background:var(--navy);color:#fff;font-family:var(--sans);font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.update-bar button{border:0;background:var(--orange);color:#fff;font-family:var(--sans);font-size:15px;font-weight:600;padding:6px 14px;cursor:pointer}
 .cl-seg{display:inline-flex;margin:0 0 14px;border:1px solid var(--line);background:#fff}
 .cl-seg button{border:0;background:none;padding:8px 14px;font-family:var(--sans);font-size:15px;color:var(--navy);cursor:pointer}
 .cl-seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
@@ -3330,6 +3332,25 @@ function cleanWeekRanges(asOf) {   // สัปดาห์ จ.–ศ. ขอ�
     return `${a.getDate()} ${TH_MONTHS[a.getMonth()]} – ${b.getDate()} ${TH_MONTHS[b.getMonth()]}`;
   });
 }
+/* เว็บมีรุ่นใหม่ขณะที่หน้านี้เปิดค้างไว้ → แจ้งให้โหลดใหม่ (เฉพาะบน Vercel ที่มี version.json) */
+const BUILD = ($('meta[name="build"]') || {}).content || '';
+let NEW_BUILD = false;
+async function checkBuild() {
+  if (!BUILD || NEW_BUILD) return;
+  try {
+    const j = await (await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    if (!j.build || j.build === BUILD) return;
+    NEW_BUILD = true;
+    const bar = document.createElement('div');
+    bar.className = 'update-bar'; bar.setAttribute('role', 'status');
+    bar.innerHTML = `${icon('info', 18)}<span>เว็บไซต์มีการอัปเดต</span><button type="button">โหลดใหม่</button>`;
+    bar.querySelector('button').addEventListener('click', () => location.reload());
+    document.body.appendChild(bar);
+  } catch (e) { /* ออฟไลน์ ไม่เป็นไร */ }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkBuild(); });
+window.addEventListener('pageshow', e => { if (e.persisted) checkBuild(); });
+setInterval(() => { if (!document.hidden) checkBuild(); }, 5 * 60 * 1000);
 /* ข้อมูลสดจาก Google เอกสาร (ผ่านตัวกลาง Cloudflare ซึ่งส่งกลับมาเฉพาะอันดับ ไม่มีคะแนน) */
 const CLEAN_LIVE = { data: null, err: '', at: 0, busy: false };
 const cleanDocId = () => driveId(SITE.cleanDoc || '');
@@ -3453,6 +3474,7 @@ function renderClean() {
   if (per.id === 'month') {
     const ws = cur.weeks.filter(w => w.ranks), pw = ws.length > 1 ? ws[ws.length - 2] : null;
     if (pw && pw.cum) { prev = pw.cum; prevTxt = `อันดับรวมเมื่อจบสัปดาห์ที่ ${pw.i + 1}`; }
+    else if (cur.live && cur.stored && cur.stored.asOf < cur.m.asOf && parseRanks(cur.stored.rank)) { prev = parseRanks(cur.stored.rank); prevTxt = `อันดับรวมเมื่อ ${fmtTiny(cur.stored.asOf)}`; }   // ตัวกลางรุ่นเก่ายังไม่ส่งอันดับสะสม
     else if (ci > 0) { prev = data[ci - 1].month; prevTxt = `เดือน${TH_MONTHS_LONG[parseDate(data[ci - 1].m.asOf).getMonth()]}`; }
   } else {
     for (let k = per.i - 1; k >= 0 && !prev; k--) prev = cur.weeks[k].ranks;

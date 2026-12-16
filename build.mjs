@@ -9,6 +9,7 @@ import path from 'node:path';
 
 const SITE_URL = 'https://pcshssksc.vercel.app';
 const OUT = 'dist';
+const BUILD = String(process.env.VERCEL_GIT_COMMIT_SHA || Date.now().toString(36)).slice(0, 12);
 const SKIP = new Set(['dist', 'cloudflare', 'node_modules', 'build.mjs', 'vercel.json', 'README.md']);
 // หน้าที่ไม่ต้องให้ Google เก็บ
 const NO_INDEX = new Set(['article', 'view', 'notfound']);
@@ -50,7 +51,7 @@ for (let m; (m = re.exec(html));) {
 function setTag(doc, re, tag) { return re.test(doc) ? doc.replace(re, tag) : doc.replace('</head>', tag + '\n</head>'); }
 function render({ urlPath, title, desc, image, type = 'website', noindex = false }) {
   const url = SITE_URL + (urlPath === '/' ? '/' : encodeURI(urlPath));
-  let doc = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/" data-path-routing>');
+  let doc = html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<base href="/" data-path-routing>\n<meta name="build" content="${BUILD}">`);
   doc = doc.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   doc = setTag(doc, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
   doc = setTag(doc, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(url)}">`);
@@ -95,6 +96,9 @@ for (const n of content.news || []) {
   sitemap.push({ loc: `${SITE_URL}/news/${encodeURI(n.id)}`, pri: '0.6', lastmod: /^\d{4}-\d{2}-\d{2}$/.test(n.date || '') ? n.date : '' });
   articles++;
 }
+
+// ---------- รุ่นของเว็บ: หน้าที่เปิดค้างไว้จะรู้ว่ามีอัปเดตแล้ว ----------
+fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ build: BUILD }));
 
 // ---------- 4) sitemap.xml ----------
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
