@@ -45,6 +45,19 @@
   "opportunities": [],
   "library": [
     {
+      "title": "การเปรียบเทียบประสิทธิภาพของสารเคลือบกระดาษโดยใช้ไขมันจากถั่วเหลือง ถั่วลิสง และมะพร้าวร่วมกับไคโตซาน (Comparative Study on the Properties of Paper Coatings Based Soybean, Peanut and Coconut Waxes Combined with chitosan)",
+      "type": "โครงงาน",
+      "level": "ม.5",
+      "subject": "โครงงาน, เคมี",
+      "grade": "",
+      "year": "2568",
+      "cover": "",
+      "url": "https://drive.google.com/file/d/13dzr_HMyEZWsPbvYZuWsGPlENVml1h8E/view?usp=drivesdk",
+      "desc": "",
+      "author": "",
+      "points": ""
+    },
+    {
       "title": "การศึกษาเปรียบเทียบประสิทธิภาพของไส้กรองแบบไม่ปรับสภาพกับแบบปรับสภาพด้วย น้ำปูนใส กลีเซอรอล และผงถ่านกัมมันต์ (Comparative Study of Non-Impregnated and Triple-Impregnated Filter Media (Limewater, Glycerol, and Activated Carbon)",
       "type": "โครงงาน",
       "level": "ม.5",
@@ -615,7 +628,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1797425243262,
+  "_updated": 1797425410313,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
