@@ -168,13 +168,13 @@
       "type": "โครงงาน",
       "subject": "โครงงาน, ชีววิทยา",
       "grade": "ม.3",
-      "year": "2569",
+      "year": "2568",
       "cover": "",
       "url": "https://drive.google.com/file/d/1QZFxLUwq3pMSiCMkNzGp-ypQH83f-8sB/view?usp=drivesdk",
       "desc": "",
       "author": "คณะกรรมการนักเรียน",
       "points": "",
-      "level": "ม.3"
+      "level": "ม.2"
     },
     {
       "title": "การเปรียบเทียบประสิทธิภาพการดูดซับน้ำมันโดยใช้ใยกาบกล้วยและใยมะพร้าว (Comparison of oil absorption efficiency using banana sheath and coconut fiber)",
@@ -615,7 +615,7 @@
       "url": "#"
     }
   ],
-  "_updated": 1797424971352,
+  "_updated": 1797424994189,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
