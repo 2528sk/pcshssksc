@@ -586,6 +586,7 @@ button{font:inherit;color:inherit}
 .leader-msg{margin-top:36px;background:var(--navy);color:#fff;padding:40px 44px;position:relative}
 .leader-msg p{font-size:clamp(19px,2vw,23px);line-height:1.85}
 .leader-msg .by{margin-top:18px;font-size:16px;color:var(--peach)}
+.leader-msg .qmark-end{text-align:right;font-size:90px;height:34px;margin-top:6px}
 
 /* ---------- committees ---------- */
 .committees{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
@@ -600,14 +601,15 @@ button{font:inherit;color:inherit}
 .c-lead.c-empty{font-style:italic;color:var(--orange-dk)}
 .c-team{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 .c-members{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 16px}
-.c-members li{display:flex;align-items:center;gap:12px;min-width:0}
+.c-members li{display:flex;align-items:flex-start;gap:12px;min-width:0}
 .c-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#dfe6f1;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--line)}
-.c-members li.lead .c-av{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--orange)}
+.c-members li.m-lead .c-av{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--orange)}
 .c-av img,.c-av svg{display:block;width:100%;height:100%;object-fit:cover}
-.c-mi{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.c-mi{min-width:0;display:flex;flex-direction:column;line-height:1.35;padding-top:2px}
+.nm{white-space:nowrap}
 .c-mi b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--navy)}
 .c-mi small{font-family:var(--sans);font-size:13px;color:var(--muted)}
-.c-members li.lead small{color:var(--orange-dk);font-weight:500}
+.c-members li.m-lead small{color:var(--orange-dk);font-weight:500}
 .join{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--peach);padding:32px 36px}
 .join h3{font-size:26px;color:var(--navy)}
 .join p{color:var(--navy-dk);margin-top:4px}
@@ -1302,7 +1304,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   <section class="hello">
     <div class="container narrow">
       <h2><span data-edit="home.helloTitle">สวัสดี!</span> <span class="wave" aria-hidden="true">👋</span></h2>
-      <p class="lead" data-edit="home.helloText">ยินดีต้อนรับสู่เว็บไซต์สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — พื้นที่กลางที่รวบรวมข่าวสาร กิจกรรม และบริการต่าง ๆ สำหรับนักเรียนทุกคน สภานักเรียนคือองค์กรตัวแทนนักเรียน ที่ทำหน้าที่รับฟังความคิดเห็น ประสานงานกับคุณครูและฝ่ายบริหาร และร่วมกันทำให้ชีวิตในโรงเรียนของเราดีขึ้นทุกวัน</p>
+      <p class="lead" data-edit="home.helloText">ยินดีต้อนรับสู่เว็บไซต์สภานักเรียน โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว — พื้นที่กลางที่รวบรวมข่าวสาร กิจกรรม และบริการต่าง ๆ สำหรับนักเรียนทุกคน สภานักเรียนคือองค์กรตัวแทนนักเรียน ที่ทำหน้าที่รับฟังความคิดเห็น ประสานงานกับคุณครู และฝ่ายบริหาร และร่วมกันทำให้ชีวิตในโรงเรียนของเราดีขึ้นทุกวัน</p>
     </div>
   </section>
 
@@ -1409,7 +1411,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     <div class="container mission-grid">
       <div>
         <h2 class="display" data-edit="home.missionTitle">ทุกคนมีที่ยืน<br>ที่ จภ.สระแก้ว</h2>
-        <p data-edit="home.missionText">สภานักเรียนมุ่งมั่นที่จะเสริมพลังให้นักเรียนทุกคน ด้วยการเคารพเสียงและบทบาทที่แตกต่างของแต่ละคน เราตั้งใจสร้างสภาพแวดล้อมที่อบอุ่นและเกื้อกูลกัน ทั้งในห้องเรียนและในหอพัก ให้ทุกคนได้ค้นพบสิ่งที่ตัวเองรักผ่านชุมนุม โครงการ และกิจกรรมที่หลากหลาย และร่วมกันสร้างชุมชนที่ทุกคนสามารถสร้างการเปลี่ยนแปลงที่มีความหมายได้</p>
+        <p data-edit="home.missionText">สภานักเรียนมุ่งมั่นที่จะเสริมพลังให้นักเรียนทุกคน ด้วยการเคารพเสียง และบทบาทที่แตกต่างของแต่ละคน เราตั้งใจสร้างสภาพแวดล้อมที่อบอุ่น และเกื้อกูลกัน ทั้งในห้องเรียน และในหอพัก ให้ทุกคนได้ค้นพบสิ่งที่ตัวเองรักผ่านชุมนุม โครงการ และกิจกรรมที่หลากหลาย และร่วมกันสร้างชุมชนที่ทุกคนสามารถสร้างการเปลี่ยนแปลงที่มีความหมายได้</p>
         <a class="btn btn-block" href="#/about"><span data-edit="home.missionBtn">รู้จักเรามากขึ้น</span></a>
       </div>
       <!-- ภาพประกอบ: เปลี่ยนเป็นรูปจริงได้ -->
@@ -1464,7 +1466,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   <section class="section tint">
     <div class="container">
       <div class="section-head">
-        <div><p class="kicker" data-edit="home.newsKicker">ล่าสุดจากสภานักเรียน</p><h2 data-edit="home.newsTitle">ข่าวสารและกิจกรรม</h2></div>
+        <div><p class="kicker" data-edit="home.newsKicker">ล่าสุดจากสภานักเรียน</p><h2 data-edit="home.newsTitle">ข่าวสาร และกิจกรรม</h2></div>
         <a class="link-arrow" href="#/news">ดูข่าวทั้งหมด <i data-icon="arrow" data-size="18"></i></a>
       </div>
       <div class="cards" id="homeNews"></div>
@@ -1474,7 +1476,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   <section class="section alt" id="homeOppsWrap" hidden>
     <div class="container">
       <div class="section-head">
-        <div><p class="kicker" data-edit="home.oppsKicker">ศูนย์รวมข้อมูลและสิทธิประโยชน์</p><h2 data-edit="home.oppsTitle">เปิดรับสมัครอยู่ตอนนี้</h2></div>
+        <div><p class="kicker" data-edit="home.oppsKicker">ศูนย์รวมข้อมูล และสิทธิประโยชน์</p><h2 data-edit="home.oppsTitle">เปิดรับสมัครอยู่ตอนนี้</h2></div>
         <a class="link-arrow" href="#/opportunities">ดูประกาศทั้งหมด <i data-icon="arrow" data-size="18"></i></a>
       </div>
       <div class="opps" id="homeOpps"></div>
@@ -1506,13 +1508,13 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 </section>
 
 <!-- =========================================================
-     เกี่ยวกับเรา — พันธกิจและเป้าหมาย
+     เกี่ยวกับเรา — พันธกิจ และเป้าหมาย
      ========================================================= -->
-<section class="page" data-page="about" data-title="พันธกิจและเป้าหมาย" hidden>
+<section class="page" data-page="about" data-title="พันธกิจ และเป้าหมาย" hidden>
   <header class="page-hero">
     <div class="container">
       <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>เกี่ยวกับเรา</span></nav>
-      <h1>พันธกิจและเป้าหมาย</h1>
+      <h1>พันธกิจ และเป้าหมาย</h1>
       <p data-edit="about.intro">สภานักเรียนคือเสียงของนักเรียนทุกคน เราทำงานเพื่อเชื่อมความคิดเห็นของนักเรียนเข้ากับการพัฒนาโรงเรียน อย่างสร้างสรรค์ โปร่งใส และเป็นประชาธิปไตย</p>
     </div>
   </header>
@@ -1526,7 +1528,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     <div class="container split">
       <p class="label">พันธกิจ</p>
       <ol class="numbered">
-        <li data-edit="about.m1">รับฟังและเป็นตัวแทนความคิดเห็นของนักเรียนอย่างเท่าเทียม และนำเสนอต่อโรงเรียนอย่างสร้างสรรค์</li>
+        <li data-edit="about.m1">รับฟัง และเป็นตัวแทนความคิดเห็นของนักเรียนอย่างเท่าเทียม และนำเสนอต่อโรงเรียนอย่างสร้างสรรค์</li>
         <li data-edit="about.m2">จัดกิจกรรมที่ส่งเสริมความสามัคคี ความคิดสร้างสรรค์ และจิตวิญญาณของนักวิทยาศาสตร์</li>
         <li data-edit="about.m3">ส่งเสริมวิถีประชาธิปไตยในโรงเรียน ผ่านการเลือกตั้ง การประชุม และการมีส่วนร่วมของทุกคน</li>
         <li data-edit="about.m4">ดูแลคุณภาพชีวิตของนักเรียน ทั้งในห้องเรียน ในหอพัก และในทุกพื้นที่ของโรงเรียน</li>
@@ -1552,9 +1554,9 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
         <ul class="ticks duties">
           <li><i data-icon="check" data-size="18"></i><span data-edit="about.d1">ประชุมสภานักเรียนอย่างสม่ำเสมอ และเผยแพร่สรุปผลการประชุมให้ทุกคนรับทราบ</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-edit="about.d2">ประสานงานระหว่างนักเรียน ครูที่ปรึกษา และฝ่ายบริหารโรงเรียน</span></li>
-          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d3">วางแผนและดำเนินกิจกรรมตามปฏิทินของโรงเรียน</span></li>
-          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d4">บริหารงบประมาณกิจกรรมอย่างคุ้มค่าและเปิดเผย</span></li>
-          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d5">รับเรื่องร้องเรียนและข้อเสนอแนะ พร้อมติดตามผลอย่างเป็นระบบ</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d3">วางแผน และดำเนินกิจกรรมตามปฏิทินของโรงเรียน</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d4">บริหารงบประมาณกิจกรรมอย่างคุ้มค่า และเปิดเผย</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-edit="about.d5">รับเรื่องร้องเรียน และข้อเสนอแนะ พร้อมติดตามผลอย่างเป็นระบบ</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-edit="about.d6">จัดการเลือกตั้งคณะกรรมการสภานักเรียนประจำปีการศึกษา</span></li>
         </ul>
         <div class="cta-row" style="margin-top:34px">
@@ -1616,7 +1618,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 <section class="page" data-page="news" data-title="ข่าวสภานักเรียน" hidden>
   <header class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าวและกิจกรรม</span></nav>
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าว และกิจกรรม</span></nav>
       <h1>ข่าวสภานักเรียน</h1>
       <p data-edit="news.intro">ประกาศ ความเคลื่อนไหว และสรุปการประชุมล่าสุดจากสภานักเรียน</p>
     </div>
@@ -1673,7 +1675,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 <section class="page" data-page="events" data-title="ปฏิทินกิจกรรม" hidden>
   <header class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าวและกิจกรรม</span></nav>
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าว และกิจกรรม</span></nav>
       <h1>ปฏิทินกิจกรรม</h1>
       <p data-edit="events.intro">กิจกรรมทั้งหมดของสภานักเรียนตลอดปีการศึกษา กด “เพิ่มลงปฏิทิน” เพื่อบันทึกลง Google Calendar ของคุณได้เลย</p>
     </div>
@@ -1834,7 +1836,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
     <div class="container">
       <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>บริการออนไลน์</span></nav>
       <h1>บริการออนไลน์</h1>
-      <p data-edit="apps.intro">เว็บแอปและแบบฟอร์มที่สภานักเรียนทำขึ้นเพื่อให้ชีวิตในโรงเรียนสะดวกขึ้น</p>
+      <p data-edit="apps.intro">เว็บแอป และแบบฟอร์มที่สภานักเรียนทำขึ้นเพื่อให้ชีวิตในโรงเรียนสะดวกขึ้น</p>
     </div>
   </header>
   <section class="section">
@@ -1890,7 +1892,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 <section class="page" data-page="gallery" data-title="ภาพกิจกรรม" hidden>
   <header class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าวและกิจกรรม</span></nav>
+      <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><span>ข่าว และกิจกรรม</span></nav>
       <h1 data-edit="gallery.title">ภาพกิจกรรม</h1>
       <p data-edit="gallery.intro">ภาพบรรยากาศกิจกรรมต่าง ๆ ของสภานักเรียน แตะที่รูปเพื่อดูภาพขนาดใหญ่</p>
     </div>
@@ -1917,11 +1919,11 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
 </section>
 
 <!-- ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน -->
-<section class="page" data-page="opportunities" data-title="ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน" hidden>
+<section class="page" data-page="opportunities" data-title="ศูนย์รวมข้อมูล และสิทธิประโยชน์นักเรียน" hidden>
   <header class="page-hero">
     <div class="container">
       <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/projects">โครงการ</a></nav>
-      <h1 data-edit="opp.title">ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน</h1>
+      <h1 data-edit="opp.title">ศูนย์รวมข้อมูล และสิทธิประโยชน์นักเรียน</h1>
       <p data-edit="opp.intro">ประกาศรวมกิจกรรมทางวิชาการ การแข่งขัน ค่าย ทุนการศึกษา และกิจกรรมของมหาวิทยาลัย ไว้ในที่เดียว อัปเดตโดยสภานักเรียน</p>
     </div>
   </header>
@@ -1958,7 +1960,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
       <ol class="how">
         <li><span class="how-ic"><i data-icon="pencil" data-size="24"></i></span><h3 data-edit="sum.s1t">ทำสรุป</h3><p data-edit="sum.s1d">สรุปเนื้อหาวิชาไหนก็ได้ หรือรวบรวมแนวข้อสอบ ให้อ่านแล้วเข้าใจง่าย</p></li>
         <li><span class="how-ic"><i data-icon="upload" data-size="24"></i></span><h3 data-edit="sum.s2t">ส่งผ่านเว็บไซต์</h3><p data-edit="sum.s2d">อัปโหลดไฟล์ PDF หรือรูปภาพสรุปของคุณผ่านแบบฟอร์มด้านล่างได้เลย</p></li>
-        <li><span class="how-ic"><i data-icon="check" data-size="24"></i></span><h3 data-edit="sum.s3t">ตรวจและเผยแพร่</h3><p data-edit="sum.s3d">ทีมสภานักเรียนตรวจความถูกต้อง แล้วนำขึ้นคลังความรู้ให้ทุกคนได้ใช้</p></li>
+        <li><span class="how-ic"><i data-icon="check" data-size="24"></i></span><h3 data-edit="sum.s3t">ตรวจ และเผยแพร่</h3><p data-edit="sum.s3d">ทีมสภานักเรียนตรวจความถูกต้อง แล้วนำขึ้นคลังความรู้ให้ทุกคนได้ใช้</p></li>
         <li><span class="how-ic"><i data-icon="star" data-size="24"></i></span><h3 data-edit="sum.s4t">สะสมแต้ม รับรางวัล</h3><p data-edit="sum.s4d">ทุกสรุปที่เผยแพร่จะได้รับแต้ม เมื่อครบเป้าหมายรับรางวัลเลย</p></li>
       </ol>
       <div class="goal" id="pointsGoal"></div>
@@ -1968,7 +1970,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
           <h2 data-edit="sum.formTitle">ส่งสรุปของฉัน</h2>
           <p data-edit="sum.formIntro">อัปโหลดไฟล์สรุปของคุณที่หน้านี้ได้เลย ทีมสภานักเรียนจะตรวจ แล้วนำขึ้นคลังความรู้ให้เพื่อน ๆ ได้ใช้</p>
           <ul class="ticks">
-            <li><i data-icon="lock" data-size="18"></i><span data-edit="sum.f1">ไฟล์ที่ส่งเข้ามาจะเห็นเฉพาะทีมสภานักเรียน จนกว่าจะตรวจและเลือกเผยแพร่</span></li>
+            <li><i data-icon="lock" data-size="18"></i><span data-edit="sum.f1">ไฟล์ที่ส่งเข้ามาจะเห็นเฉพาะทีมสภานักเรียน จนกว่าจะตรวจ และเลือกเผยแพร่</span></li>
             <li><i data-icon="file" data-size="18"></i><span data-edit="sum.f2">รับไฟล์ PDF และรูปภาพ สูงสุด 10 ไฟล์ต่อครั้ง ขนาดรวมไม่เกิน 10 MB</span></li>
             <li><i data-icon="star" data-size="18"></i><span data-edit="sum.f3">ใช้ชื่อเดิมทุกครั้งที่ส่ง แต้มจะรวมกันในทำเนียบนักสรุปให้อัตโนมัติ</span></li>
           </ul>
@@ -2027,8 +2029,8 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
   <header class="page-hero">
     <div class="container">
       <nav class="crumbs" aria-label="เส้นทาง"><a href="#/">หน้าแรก</a><span>/</span><a href="#/projects">โครงการ</a></nav>
-      <h1 data-edit="lib.title">แหล่งรวมไฟล์สรุปเนื้อหาและคลังโครงงาน</h1>
-      <p data-edit="lib.intro">รวบรวมแนวข้อสอบ ไฟล์สรุปเนื้อหา โครงงาน และนวัตกรรมของรุ่นพี่ไว้ในที่เดียว ทุกไฟล์มาจากเพื่อนและพี่ ๆ ที่ร่วมแบ่งปันผ่านโครงการ “ทุกสรุปมีค่า”</p>
+      <h1 data-edit="lib.title">แหล่งรวมไฟล์สรุปเนื้อหา คลังโครงงาน และนวัตกรรม</h1>
+      <p data-edit="lib.intro">รวบรวมแนวข้อสอบ ไฟล์สรุปเนื้อหา โครงงาน และนวัตกรรมของรุ่นพี่ไว้ในที่เดียว ทุกไฟล์มาจากเพื่อน และพี่ ๆ ที่ร่วมแบ่งปันผ่านโครงการ “ทุกสรุปมีค่า”</p>
     </div>
   </header>
   <section class="section">
@@ -2041,7 +2043,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
       <div class="filters lib-filters lib-levels" id="libLevels" role="group" aria-label="กรองตามระดับชั้น"></div>
       <div class="libs" id="libList"></div>
       <div class="join">
-        <div><h3 data-edit="lib.ctaTitle">มีสรุปดี ๆ อยากแบ่งปัน?</h3><p data-edit="lib.ctaText">ส่งมาเลย ได้ทั้งช่วยเพื่อนและสะสมแต้มกับโครงการ “ทุกสรุปมีค่า”</p></div>
+        <div><h3 data-edit="lib.ctaTitle">มีสรุปดี ๆ อยากแบ่งปัน?</h3><p data-edit="lib.ctaText">ส่งมาเลย ได้ทั้งช่วยเพื่อน และสะสมแต้มกับโครงการ “ทุกสรุปมีค่า”</p></div>
         <a class="btn" href="#/summaries">ส่งสรุปของฉัน <i data-icon="arrow" data-size="18"></i></a>
       </div>
     </div>
@@ -2069,7 +2071,7 @@ body.cms-saving,body.cms-saving *{cursor:progress!important}
         <div class="socials" id="footSocials"></div>
       </div>
       <div><h4>เกี่ยวกับเรา</h4><ul class="foot-links">
-        <li><a href="#/about">พันธกิจและเป้าหมาย</a></li><li><a href="#/leaders">คณะกรรมการ</a></li><li><a href="#/advisors">คณะครูที่ปรึกษา</a></li><li><a href="#/committees">ฝ่ายงาน</a></li><li><a href="#" id="footConstitution">ธรรมนูญสภานักเรียน</a></li>
+        <li><a href="#/about">พันธกิจ และเป้าหมาย</a></li><li><a href="#/leaders">คณะกรรมการ</a></li><li><a href="#/advisors">คณะครูที่ปรึกษา</a></li><li><a href="#/committees">ฝ่ายงาน</a></li><li><a href="#" id="footConstitution">ธรรมนูญสภานักเรียน</a></li>
       </ul></div>
       <div><h4>สำหรับนักเรียน</h4><ul class="foot-links">
         <li><a href="#/news">ข่าวสภานักเรียน</a></li><li><a href="#/events">ปฏิทินกิจกรรม</a></li><li><a href="#/gallery">ภาพกิจกรรม</a></li><li><a href="#/opportunities">ศูนย์รวมโอกาส</a></li><li><a href="#/library">คลังความรู้</a></li><li><a href="#/resources">แหล่งข้อมูล</a></li><li><a href="#/apps">บริการออนไลน์</a></li>
@@ -2130,13 +2132,13 @@ const SITE = {
 
   /* โครงการของสภานักเรียน (แสดงในหน้าแรกและหน้าโครงการ) */
   projects: [
-    { title: 'ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน', icon: 'megaphone',
+    { title: 'ศูนย์รวมข้อมูล และสิทธิประโยชน์นักเรียน', icon: 'megaphone',
       desc: 'ประกาศรวมกิจกรรมทางวิชาการ การแข่งขัน ค่าย ทุนการศึกษา และกิจกรรมของมหาวิทยาลัย ผ่านเว็บสภา',
       link: '#/opportunities', linkLabel: 'ดูประกาศทั้งหมด' },
     { title: 'ทุกสรุปมีค่า', icon: 'star',
       desc: 'นักเรียนคนใดที่ทำสรุปแล้วนำมาแบ่งปันความรู้ให้ผู้อื่นผ่านเว็บสภา จะได้สะสมแต้ม เมื่อแต้มถึงเป้าหมายที่กำหนดไว้จะได้รับรางวัล',
       link: '#/summaries', linkLabel: 'ร่วมสะสมแต้ม' },
-    { title: 'แหล่งรวมไฟล์สรุปเนื้อหาและคลังโครงงาน', icon: 'book',
+    { title: 'แหล่งรวมไฟล์สรุปเนื้อหา คลังโครงงาน และนวัตกรรม', icon: 'book',
       desc: 'รวบรวมแนวข้อสอบ ไฟล์สรุปเนื้อหา และรวบรวมโครงงานของรุ่นพี่ไว้ในที่เดียว',
       link: '#/library', linkLabel: 'เข้าคลังความรู้' }
   ],
@@ -2153,7 +2155,7 @@ const SITE = {
     submitUrl: '#',
     rules: [
       'ส่งไฟล์สรุปเนื้อหาหรือแนวข้อสอบที่ทำเอง ผ่านแบบฟอร์มของสภานักเรียน',
-      'สรุปที่ผ่านการตรวจและเผยแพร่ในคลังความรู้จะได้รับแต้ม',
+      'สรุปที่ผ่านการตรวจ และเผยแพร่ในคลังความรู้จะได้รับแต้ม',
       'แต้มสะสมของทุกคนแสดงในทำเนียบนักสรุปบนหน้านี้'
     ],
     rewards: ['รางวัลสำหรับผู้ที่สะสมแต้มถึงเป้าหมาย จะประกาศให้ทราบเร็ว ๆ นี้']
@@ -2181,7 +2183,7 @@ const SITE = {
 
   links: { constitution: '#', school: 'https://www.pcshssk.ac.th' },
 
-  credit: 'ขอขอบคุณฝ่ายสารสนเทศและเทคโนโลยี สภานักเรียน ที่ดูแลเว็บไซต์นี้',
+  credit: 'ขอขอบคุณฝ่ายสารสนเทศ และเทคโนโลยี สภานักเรียน ที่ดูแลเว็บไซต์นี้',
 
   /* คณะกรรมการ — 2 คนแรกจะแสดงเป็นประธานและรองประธาน */
   leaders: [
@@ -2191,7 +2193,7 @@ const SITE = {
     { name: 'ชื่อ–นามสกุล', role: 'เหรัญญิก', grade: 'ชั้น ม.__', photo: '' },
     { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายกิจกรรม', grade: 'ชั้น ม.__', photo: '' },
     { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายวิชาการ', grade: 'ชั้น ม.__', photo: '' },
-    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายหอพักและสวัสดิการ', grade: 'ชั้น ม.__', photo: '' },
+    { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายหอพัก และสวัสดิการ', grade: 'ชั้น ม.__', photo: '' },
     { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายประชาสัมพันธ์', grade: 'ชั้น ม.__', photo: '' },
     { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายสารสนเทศฯ', grade: 'ชั้น ม.__', photo: '' },
     { name: 'ชื่อ–นามสกุล', role: 'หัวหน้าฝ่ายระเบียบวินัยฯ', grade: 'ชั้น ม.__', photo: '' },
@@ -2200,18 +2202,18 @@ const SITE = {
   ],
   /* คณะครูที่ปรึกษา (แก้ได้ที่แผงจัดการ → คณะครูที่ปรึกษา) */
   advisors: [],
-  leaderQuote: 'เรารู้สึกเป็นเกียรติและภาคภูมิใจที่ได้เป็นตัวแทนของนักเรียนทุกคน ในโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว',
+  leaderQuote: 'เรารู้สึกเป็นเกียรติ และภาคภูมิใจที่ได้เป็นตัวแทนของนักเรียนทุกคน ในโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สระแก้ว',
   leaderMessage: 'ตลอดปีการศึกษานี้ เราตั้งใจจะเป็นสภานักเรียนที่ “ฟังมากกว่าพูด” ทุกข้อเสนอแนะที่ส่งมาจะถูกนำเข้าที่ประชุม และเราจะรายงานความคืบหน้ากลับมาให้ทุกคนรู้ เพราะโรงเรียนนี้เป็นของพวกเราทุกคน',
 
   committees: [
-    { name: 'ฝ่ายบริหารและเลขานุการ', icon: 'clipboard', desc: 'หัวใจของการประสานงาน ดูแลการประชุม เอกสาร และการติดต่อกับครูที่ปรึกษาและฝ่ายบริหารโรงเรียน', tasks: ['จัดเตรียมวาระและบันทึกการประชุม', 'เผยแพร่สรุปผลการประชุม', 'ดูแลงบประมาณร่วมกับเหรัญญิก'], lead: 'ชื่อ–นามสกุล' },
-    { name: 'ฝ่ายกิจกรรม', icon: 'star', desc: 'วางแผนและจัดกิจกรรมสำคัญตลอดปี ตั้งแต่วันสำคัญทางศาสนาและชาติ ไปจนถึงกีฬาสีและงานส่งท้ายปี', tasks: ['กีฬาสีภายใน', 'กิจกรรมวันสำคัญ', 'งานส่งท้ายปีเก่า ต้อนรับปีใหม่'], lead: 'ชื่อ–นามสกุล' },
-    { name: 'ฝ่ายวิชาการ', icon: 'book', desc: 'สนับสนุนการเรียนของเพื่อน ๆ ผ่านโครงการพี่สอนน้อง คลังสรุปบทเรียน และกิจกรรมเตรียมสอบ', tasks: ['โครงการติวพี่สอนน้อง', 'คลังสรุปบทเรียนและข้อสอบเก่า', 'สนับสนุนการแข่งขันวิชาการและโครงงาน'], lead: 'ชื่อ–นามสกุล' },
-    { name: 'ฝ่ายหอพักและสวัสดิการ', icon: 'home', desc: 'ดูแลคุณภาพชีวิตในโรงเรียนประจำ เป็นตัวกลางรับฟังเรื่องหอพัก อาหาร และสิ่งอำนวยความสะดวก', tasks: ['รับเรื่องและติดตามปัญหาในหอพัก', 'สำรวจความพึงพอใจด้านอาหาร', 'กิจกรรมผ่อนคลายช่วงสอบ'], lead: 'ชื่อ–นามสกุล' },
-    { name: 'ฝ่ายประชาสัมพันธ์', icon: 'megaphone', desc: 'สื่อสารข่าวสารของสภานักเรียนให้ถึงทุกคน ทั้งประกาศตอนเช้า โซเชียลมีเดีย และบอร์ดประชาสัมพันธ์', tasks: ['ประกาศหน้าเสาธงตอนเช้า', 'ดูแลเพจและบัญชีโซเชียล', 'ออกแบบสื่อประชาสัมพันธ์'], lead: 'ชื่อ–นามสกุล' },
-    { name: 'ฝ่ายสารสนเทศและเทคโนโลยี', icon: 'code', desc: 'ดูแลเว็บไซต์ ระบบออนไลน์ และข้อมูลของสภานักเรียน ให้ใช้งานง่ายและปลอดภัย', tasks: ['ดูแลเว็บไซต์สภานักเรียน', 'พัฒนาเว็บแอปบริการนักเรียน', 'จัดระบบเลือกตั้งออนไลน์'], lead: 'ชื่อ–นามสกุล' },
-    { name: 'ฝ่ายระเบียบวินัยและความปลอดภัย', icon: 'shield', desc: 'ร่วมสร้างบรรยากาศที่ปลอดภัยและเคารพกัน ผ่านการรณรงค์และการทำงานร่วมกับคุณครู', tasks: ['รณรงค์ต่อต้านการกลั่นแกล้ง', 'ดูแลความเรียบร้อยในกิจกรรม', 'เสนอแนะการปรับปรุงระเบียบ'], lead: 'ชื่อ–นามสกุล' },
-    { name: 'ฝ่ายจิตอาสาและสิ่งแวดล้อม', icon: 'leaf', desc: 'ชวนกันทำสิ่งดี ๆ ให้โรงเรียนและชุมชน พร้อมขับเคลื่อนโรงเรียนสีเขียวที่ใส่ใจสิ่งแวดล้อม', tasks: ['กิจกรรมจิตอาสาในชุมชน', 'โครงการคัดแยกขยะ', 'ปลูกและดูแลพื้นที่สีเขียว'], lead: 'ชื่อ–นามสกุล' }
+    { name: 'ฝ่ายบริหาร และเลขานุการ', icon: 'clipboard', desc: 'หัวใจของการประสานงาน ดูแลการประชุม เอกสาร และการติดต่อกับครูที่ปรึกษา และฝ่ายบริหารโรงเรียน', tasks: ['จัดเตรียมวาระ และบันทึกการประชุม', 'เผยแพร่สรุปผลการประชุม', 'ดูแลงบประมาณร่วมกับเหรัญญิก'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายกิจกรรม', icon: 'star', desc: 'วางแผน และจัดกิจกรรมสำคัญตลอดปี ตั้งแต่วันสำคัญทางศาสนา และชาติ ไปจนถึงกีฬาสี และงานส่งท้ายปี', tasks: ['กีฬาสีภายใน', 'กิจกรรมวันสำคัญ', 'งานส่งท้ายปีเก่า ต้อนรับปีใหม่'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายวิชาการ', icon: 'book', desc: 'สนับสนุนการเรียนของเพื่อน ๆ ผ่านโครงการพี่สอนน้อง คลังสรุปบทเรียน และกิจกรรมเตรียมสอบ', tasks: ['โครงการติวพี่สอนน้อง', 'คลังสรุปบทเรียน และข้อสอบเก่า', 'สนับสนุนการแข่งขันวิชาการ และโครงงาน'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายหอพัก และสวัสดิการ', icon: 'home', desc: 'ดูแลคุณภาพชีวิตในโรงเรียนประจำ เป็นตัวกลางรับฟังเรื่องหอพัก อาหาร และสิ่งอำนวยความสะดวก', tasks: ['รับเรื่อง และติดตามปัญหาในหอพัก', 'สำรวจความพึงพอใจด้านอาหาร', 'กิจกรรมผ่อนคลายช่วงสอบ'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายประชาสัมพันธ์', icon: 'megaphone', desc: 'สื่อสารข่าวสารของสภานักเรียนให้ถึงทุกคน ทั้งประกาศตอนเช้า โซเชียลมีเดีย และบอร์ดประชาสัมพันธ์', tasks: ['ประกาศหน้าเสาธงตอนเช้า', 'ดูแลเพจ และบัญชีโซเชียล', 'ออกแบบสื่อประชาสัมพันธ์'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายสารสนเทศ และเทคโนโลยี', icon: 'code', desc: 'ดูแลเว็บไซต์ ระบบออนไลน์ และข้อมูลของสภานักเรียน ให้ใช้งานง่าย และปลอดภัย', tasks: ['ดูแลเว็บไซต์สภานักเรียน', 'พัฒนาเว็บแอปบริการนักเรียน', 'จัดระบบเลือกตั้งออนไลน์'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายระเบียบวินัย และความปลอดภัย', icon: 'shield', desc: 'ร่วมสร้างบรรยากาศที่ปลอดภัย และเคารพกัน ผ่านการรณรงค์ และการทำงานร่วมกับคุณครู', tasks: ['รณรงค์ต่อต้านการกลั่นแกล้ง', 'ดูแลความเรียบร้อยในกิจกรรม', 'เสนอแนะการปรับปรุงระเบียบ'], lead: 'ชื่อ–นามสกุล' },
+    { name: 'ฝ่ายจิตอาสา และสิ่งแวดล้อม', icon: 'leaf', desc: 'ชวนกันทำสิ่งดี ๆ ให้โรงเรียน และชุมชน พร้อมขับเคลื่อนโรงเรียนสีเขียวที่ใส่ใจสิ่งแวดล้อม', tasks: ['กิจกรรมจิตอาสาในชุมชน', 'โครงการคัดแยกขยะ', 'ปลูก และดูแลพื้นที่สีเขียว'], lead: 'ชื่อ–นามสกุล' }
   ],
 
   /* หมวดหมู่ข่าว: ประกาศ / กิจกรรม / รายงานการประชุม  (link = ปุ่มเพิ่มเติมท้ายข่าว) */
@@ -2219,8 +2221,8 @@ const SITE = {
     { id: 'recruit-2-2569', date: '2026-11-20', category: 'ประกาศ', image: '',
       title: 'เปิดรับสมัครทีมงานสภานักเรียน ภาคเรียนที่ 2/2569',
       excerpt: 'อยากมีส่วนร่วมพัฒนาโรงเรียนของเรา? มาเป็นทีมงานสภานักเรียนกัน! เปิดรับนักเรียนทุกระดับชั้น ทุกฝ่ายงาน ไม่ต้องมีประสบการณ์',
-      body: ['สภานักเรียนเปิดรับสมัครทีมงานเพิ่มเติมสำหรับภาคเรียนที่ 2 ปีการศึกษา 2569 เพื่อร่วมกันวางแผนและขับเคลื่อนกิจกรรมต่าง ๆ ภายในโรงเรียน ไม่ว่าคุณจะถนัดงานออกแบบ งานเขียน งานเทคโนโลยี หรือชอบประสานงาน ก็มีที่ให้คุณได้แสดงศักยภาพ',
-             ['ฝ่ายกิจกรรม', 'ฝ่ายประชาสัมพันธ์', 'ฝ่ายสารสนเทศและเทคโนโลยี', 'ฝ่ายจิตอาสาและสิ่งแวดล้อม'],
+      body: ['สภานักเรียนเปิดรับสมัครทีมงานเพิ่มเติมสำหรับภาคเรียนที่ 2 ปีการศึกษา 2569 เพื่อร่วมกันวางแผน และขับเคลื่อนกิจกรรมต่าง ๆ ภายในโรงเรียน ไม่ว่าคุณจะถนัดงานออกแบบ งานเขียน งานเทคโนโลยี หรือชอบประสานงาน ก็มีที่ให้คุณได้แสดงศักยภาพ',
+             ['ฝ่ายกิจกรรม', 'ฝ่ายประชาสัมพันธ์', 'ฝ่ายสารสนเทศ และเทคโนโลยี', 'ฝ่ายจิตอาสา และสิ่งแวดล้อม'],
              'สมัครได้ผ่านหน้าติดต่อเรา (เลือกหัวข้อ “สมัครเป็นทีมงานสภานักเรียน”) หรือแวะมาคุยกับเราที่ห้องสภานักเรียนในช่วงพักกลางวัน'],
       link: { label: 'สมัครเลย', href: '#/contact/join' } },
     { id: 'meeting-3-2569', date: '2026-11-13', category: 'รายงานการประชุม', image: '',
@@ -2233,19 +2235,19 @@ const SITE = {
       title: 'เตรียมพร้อมกีฬาสีภายใน ปีการศึกษา 2569',
       excerpt: 'เปิดรับสมัครสตาฟ ผู้นำเชียร์ และทีมออกแบบสแตนด์ มาร่วมสร้างความทรงจำครั้งสำคัญของปีนี้ด้วยกัน',
       body: ['กีฬาสีภายในกำลังจะกลับมาอีกครั้ง! ฝ่ายกิจกรรมเปิดรับสมัครเพื่อน ๆ ที่อยากร่วมเป็นส่วนหนึ่งของงาน ทั้งสตาฟประจำสนาม ผู้นำเชียร์ และทีมออกแบบสแตนด์',
-             'รายละเอียดการแบ่งสี ตารางการแข่งขัน และกติกาจะประกาศให้ทราบผ่านเว็บไซต์และโซเชียลมีเดียของสภานักเรียน'],
+             'รายละเอียดการแบ่งสี ตารางการแข่งขัน และกติกาจะประกาศให้ทราบผ่านเว็บไซต์ และโซเชียลมีเดียของสภานักเรียน'],
       link: { label: 'ดูปฏิทินกิจกรรม', href: '#/events' } },
     { id: 'idea-box', date: '2026-07-03', category: 'กิจกรรม', image: '',
       title: 'เปิดตัวกล่องไอเดียออนไลน์ ส่งข้อเสนอแนะได้ตลอดเวลา',
       excerpt: 'ไม่ต้องรอประชุม! ส่งไอเดียหรือข้อเสนอแนะถึงสภานักเรียนได้ทุกเมื่อ เลือกได้ว่าจะระบุตัวตนหรือไม่',
       body: ['สภานักเรียนเปิดช่องทางรับความคิดเห็นแบบออนไลน์ เพื่อให้ทุกคนส่งไอเดียหรือข้อเสนอแนะได้ง่ายขึ้น โดยสามารถเลือกส่งแบบไม่ระบุตัวตนได้',
-             'ทุกข้อเสนอจะถูกรวบรวมและนำเข้าพิจารณาในที่ประชุมสภานักเรียน พร้อมแจ้งผลกลับผ่านช่องทางประชาสัมพันธ์'],
+             'ทุกข้อเสนอจะถูกรวบรวม และนำเข้าพิจารณาในที่ประชุมสภานักเรียน พร้อมแจ้งผลกลับผ่านช่องทางประชาสัมพันธ์'],
       link: { label: 'ไปที่บริการออนไลน์', href: '#/apps' } },
     { id: 'cabinet-2569', date: '2026-05-29', category: 'ประกาศ', image: '',
       title: 'แนะนำคณะกรรมการสภานักเรียน ปีการศึกษา 2569',
       excerpt: 'ทำความรู้จักทีมงานผู้ทำหน้าที่เป็นตัวแทนของนักเรียนทุกคนในปีการศึกษานี้',
-      body: ['ขอแนะนำคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569 ที่จะทำหน้าที่เป็นตัวแทนและเป็นกระบอกเสียงให้กับนักเรียนทุกคน',
-             'ดูรายชื่อและบทบาทของคณะกรรมการแต่ละคนได้ที่หน้า “ทำความรู้จักคณะกรรมการ”'],
+      body: ['ขอแนะนำคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569 ที่จะทำหน้าที่เป็นตัวแทน และเป็นกระบอกเสียงให้กับนักเรียนทุกคน',
+             'ดูรายชื่อ และบทบาทของคณะกรรมการแต่ละคนได้ที่หน้า “ทำความรู้จักคณะกรรมการ”'],
       link: { label: 'ดูรายชื่อคณะกรรมการ', href: '#/leaders' } },
     { id: 'election-2569', date: '2026-03-06', category: 'ประกาศ', image: '',
       title: 'ประกาศผลการเลือกตั้งประธานสภานักเรียน ปีการศึกษา 2569',
@@ -2257,15 +2259,15 @@ const SITE = {
 
   /* กิจกรรม — end ใส่เมื่อเป็นกิจกรรมหลายวัน */
   events: [
-    { date: '2026-12-04', title: 'กิจกรรมเนื่องในวันพ่อแห่งชาติ', time: '07:30–09:00 น.', place: 'ลานกิจกรรมหน้าเสาธง', desc: 'ร่วมแสดงความกตัญญูและรำลึกถึงพระคุณของพ่อ' },
+    { date: '2026-12-04', title: 'กิจกรรมเนื่องในวันพ่อแห่งชาติ', time: '07:30–09:00 น.', place: 'ลานกิจกรรมหน้าเสาธง', desc: 'ร่วมแสดงความกตัญญู และรำลึกถึงพระคุณของพ่อ' },
     { date: '2026-12-24', title: 'งานส่งท้ายปีเก่า ต้อนรับปีใหม่ 2570', time: '16:00–20:00 น.', place: 'หอประชุมโรงเรียน', desc: 'การแสดงจากนักเรียน กิจกรรมจับสลากแลกของขวัญ และซุ้มอาหาร' },
-    { date: '2027-01-08', title: 'กิจกรรมวันเด็กแห่งชาติ', time: '08:30–15:30 น.', place: 'ภายในโรงเรียน', desc: 'ฐานกิจกรรมวิทยาศาสตร์และเกมสนุก ๆ ที่พี่ ๆ สภานักเรียนเตรียมไว้' },
+    { date: '2027-01-08', title: 'กิจกรรมวันเด็กแห่งชาติ', time: '08:30–15:30 น.', place: 'ภายในโรงเรียน', desc: 'ฐานกิจกรรมวิทยาศาสตร์ และเกมสนุก ๆ ที่พี่ ๆ สภานักเรียนเตรียมไว้' },
     { date: '2027-01-21', end: '2027-01-22', title: 'กีฬาสีภายใน ปีการศึกษา 2569', time: 'ทั้งวัน', place: 'สนามกีฬาโรงเรียน', desc: 'การแข่งขันกีฬา ขบวนพาเหรด และการแสดงสแตนด์เชียร์' },
-    { date: '2027-02-12', title: 'Valentine’s Post — ส่งการ์ดถึงเพื่อน', time: 'ตลอดวัน', place: 'หน้าห้องสภานักเรียน', desc: 'เขียนการ์ดขอบคุณหรือให้กำลังใจเพื่อนและคุณครู แล้วให้ทีมงานไปส่งให้' },
+    { date: '2027-02-12', title: 'Valentine’s Post — ส่งการ์ดถึงเพื่อน', time: 'ตลอดวัน', place: 'หน้าห้องสภานักเรียน', desc: 'เขียนการ์ดขอบคุณหรือให้กำลังใจเพื่อน และคุณครู แล้วให้ทีมงานไปส่งให้' },
     { date: '2027-02-24', title: 'เลือกตั้งประธานสภานักเรียน ปีการศึกษา 2570', time: '08:00–16:00 น.', place: 'หน่วยเลือกตั้งภายในโรงเรียน', desc: 'ออกมาใช้สิทธิ์ เลือกผู้แทนที่ใช่สำหรับปีหน้า' },
     { date: '2026-11-12', title: 'ประชุมสภานักเรียน ครั้งที่ 3/2569', time: '16:30–18:00 น.', place: 'ห้องสภานักเรียน', desc: 'ประชุมคณะกรรมการประจำเดือน' },
-    { date: '2026-08-18', end: '2026-08-21', title: 'สัปดาห์วิทยาศาสตร์แห่งชาติ', time: 'ทั้งวัน', place: 'อาคารเรียน', desc: 'นิทรรศการและการแข่งขันทักษะวิทยาศาสตร์' },
-    { date: '2026-06-11', title: 'พิธีไหว้ครู ปีการศึกษา 2569', time: '08:30–11:00 น.', place: 'หอประชุมโรงเรียน', desc: 'พิธีแสดงความเคารพและขอบคุณคุณครู' }
+    { date: '2026-08-18', end: '2026-08-21', title: 'สัปดาห์วิทยาศาสตร์แห่งชาติ', time: 'ทั้งวัน', place: 'อาคารเรียน', desc: 'นิทรรศการ และการแข่งขันทักษะวิทยาศาสตร์' },
+    { date: '2026-06-11', title: 'พิธีไหว้ครู ปีการศึกษา 2569', time: '08:30–11:00 น.', place: 'หอประชุมโรงเรียน', desc: 'พิธีแสดงความเคารพ และขอบคุณคุณครู' }
   ],
 
   /* แหล่งข้อมูล — type: PDF / Google Form / ลิงก์ */
@@ -2273,32 +2275,31 @@ const SITE = {
     { id: 'study', title: 'การเรียน', icon: 'cap', desc: 'ตารางเรียน ปฏิทินการศึกษา และตารางสอบ', items: [
       { title: 'ตารางเรียนรายห้อง', desc: 'ภาคเรียนที่ 2/2569', type: 'PDF', icon: 'calendar', url: '#' },
       { title: 'ปฏิทินการศึกษา', desc: 'ปีการศึกษา 2569', type: 'PDF', icon: 'calendar', url: '#' },
-      { title: 'ตารางสอบกลางภาคและปลายภาค', desc: 'อัปเดตก่อนช่วงสอบ', type: 'PDF', icon: 'file', url: '#' }
+      { title: 'ตารางสอบกลางภาค และปลายภาค', desc: 'อัปเดตก่อนช่วงสอบ', type: 'PDF', icon: 'file', url: '#' }
     ]},
     { id: 'dorm', title: 'ชีวิตในหอพัก', icon: 'bed', desc: 'ข้อมูลสำหรับชีวิตในโรงเรียนประจำ', items: [
       { title: 'ระเบียบหอพัก', desc: 'ฉบับปรับปรุงล่าสุด', type: 'PDF', icon: 'file', url: '#' },
       { title: 'ตารางกิจวัตรประจำวัน', desc: 'เวลาตื่น เรียน กิจกรรม และพักผ่อน', type: 'PDF', icon: 'clock', url: '#' },
       { title: 'เมนูอาหารประจำสัปดาห์', desc: 'อัปเดตทุกวันจันทร์', type: 'ลิงก์', icon: 'utensils', url: '#' }
     ]},
-    { id: 'forms', title: 'ระเบียบและแบบฟอร์ม', icon: 'form', desc: 'แบบฟอร์มที่นักเรียนใช้บ่อย', items: [
-      { title: 'ระเบียบการแต่งกาย', desc: 'เครื่องแบบนักเรียนและชุดกิจกรรม', type: 'PDF', icon: 'file', url: '#' },
-      { title: 'แบบฟอร์มขอใช้สถานที่', desc: 'สำหรับจัดกิจกรรมของชุมนุมและห้องเรียน', type: 'Google Form', icon: 'form', url: '#' },
+    { id: 'forms', title: 'ระเบียบ และแบบฟอร์ม', icon: 'form', desc: 'แบบฟอร์มที่นักเรียนใช้บ่อย', items: [
+      { title: 'ระเบียบการแต่งกาย', desc: 'เครื่องแบบนักเรียน และชุดกิจกรรม', type: 'PDF', icon: 'file', url: '#' },
+      { title: 'แบบฟอร์มขอใช้สถานที่', desc: 'สำหรับจัดกิจกรรมของชุมนุม และห้องเรียน', type: 'Google Form', icon: 'form', url: '#' },
       { title: 'แบบเสนอโครงการกิจกรรม', desc: 'เสนอโครงการให้สภานักเรียนพิจารณา', type: 'Google Form', icon: 'form', url: '#' }
     ]},
-    { id: 'guides', title: 'คู่มือ', icon: 'book', desc: 'คู่มือสำหรับนักเรียนใหม่และพี่รหัส', items: [
+    { id: 'guides', title: 'คู่มือ', icon: 'book', desc: 'คู่มือสำหรับนักเรียนใหม่ และพี่รหัส', items: [
       { title: 'คู่มือนักเรียนใหม่', desc: 'ทุกอย่างที่ควรรู้ในปีแรก', type: 'PDF', icon: 'book', url: '#' },
       { title: 'คู่มือพี่รหัส–น้องรหัส', desc: 'แนวทางการดูแลน้อง ๆ', type: 'PDF', icon: 'users', url: '#' },
-      { title: 'ธรรมนูญสภานักเรียน', desc: 'โครงสร้างและข้อบังคับของสภานักเรียน', type: 'PDF', icon: 'clipboard', url: '#' }
+      { title: 'ธรรมนูญสภานักเรียน', desc: 'โครงสร้าง และข้อบังคับของสภานักเรียน', type: 'PDF', icon: 'clipboard', url: '#' }
     ]}
   ],
 
   apps: [
-    { title: 'จองห้องและสถานที่', icon: 'door', desc: 'จองห้องประชุม ห้องกิจกรรม และพื้นที่ต่าง ๆ ในโรงเรียนผ่านระบบออนไลน์', url: '#' },
+    { title: 'จองห้อง และสถานที่', icon: 'door', desc: 'จองห้องประชุม ห้องกิจกรรม และพื้นที่ต่าง ๆ ในโรงเรียนผ่านระบบออนไลน์', url: '#' },
     { title: 'กล่องข้อเสนอแนะ', icon: 'message', desc: 'ส่งไอเดียหรือแจ้งปัญหาถึงสภานักเรียน เลือกส่งแบบไม่ระบุตัวตนได้', url: '#/feedback' },
     { title: 'เรื่องประกาศตอนเช้า', icon: 'megaphone', desc: 'ย้อนดูเรื่องที่ประกาศหน้าเสาธงในแต่ละวัน เผื่อพลาดไป', url: '#' },
-    { title: 'ยืม–คืนอุปกรณ์', icon: 'box', desc: 'ยืมอุปกรณ์ของสภานักเรียน เช่น ลำโพง ไมโครโฟน และอุปกรณ์กีฬา', url: '#' },
     { title: 'ของหาย ได้คืน', icon: 'search', desc: 'แจ้งของหาย หรือตามหาเจ้าของของที่เก็บได้', url: '#' },
-    { title: 'แบบสำรวจความคิดเห็น', icon: 'chart', desc: 'ร่วมโหวตและตอบแบบสำรวจ เพื่อให้สภานักเรียนตัดสินใจจากเสียงของทุกคน', url: '#' }
+    { title: 'แบบสำรวจความคิดเห็น', icon: 'chart', desc: 'ร่วมโหวต และตอบแบบสำรวจ เพื่อให้สภานักเรียนตัดสินใจจากเสียงของทุกคน', url: '#' }
   ]
 };
 
@@ -2415,6 +2416,8 @@ const VIEW = { oppCat: 'ทั้งหมด', oppWhen: 'open', libType: 'ท�
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* ชื่อคน: ขึ้นบรรทัดใหม่ได้เฉพาะตรงช่องว่าง (ไม่ฉีกกลางชื่อหรือนามสกุล) */
+const nameHTML = n => String(n || '').trim().split(/\s+/).map(w => `<span class="nm">${esc(w)}</span>`).join(' ');
 const icon = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const cleanUrl = u => /^\s*(javascript|vbscript|data):/i.test(String(u || '')) ? '#' : String(u || '').trim();
 const hasLink = u => !!u && cleanUrl(u) !== '#';
@@ -2492,22 +2495,22 @@ function navItems() {
   return [
     { label: 'หน้าแรก', href: '#/', group: 'home' },
     { label: 'เกี่ยวกับเรา', group: 'about', items: [
-      { label: 'พันธกิจและเป้าหมาย', href: '#/about' },
+      { label: 'พันธกิจ และเป้าหมาย', href: '#/about' },
       { label: 'ทำความรู้จักคณะกรรมการ', href: '#/leaders' },
       { label: 'คณะครูที่ปรึกษา', href: '#/advisors' },
       { label: 'ฝ่ายงาน', href: '#/committees' },
       { label: 'ธรรมนูญสภานักเรียน', href: (SITE.links || {}).constitution, ext: true },
       ...(hasLink((SITE.links || {}).school) ? [{ label: 'เว็บไซต์โรงเรียน', href: SITE.links.school, ext: true }] : [])
     ]},
-    { label: 'ข่าวและกิจกรรม', group: 'news', items: [
+    { label: 'ข่าว และกิจกรรม', group: 'news', items: [
       { label: 'ข่าวสภานักเรียน', href: '#/news' },
       { label: 'ปฏิทินกิจกรรม', href: '#/events' },
       { label: 'ภาพกิจกรรม', href: '#/gallery' }
     ]},
     { label: 'โครงการ', group: 'projects', items: [
-      { label: 'ศูนย์รวมข้อมูลและสิทธิประโยชน์', href: '#/opportunities' },
+      { label: 'ศูนย์รวมข้อมูล และสิทธิประโยชน์', href: '#/opportunities' },
       { label: 'ทุกสรุปมีค่า', href: '#/summaries' },
-      { label: 'คลังสรุปและโครงงาน', href: '#/library' },
+      { label: 'คลังสรุป โครงงาน และนวัตกรรม', href: '#/library' },
       ...(cleanOn() || EDITING ? [{ label: 'ห้องเรียนสะอาด' + (cleanOn() ? '' : ' (ซ่อนอยู่)'), href: '#/clean' }] : []),
       { label: 'โครงการทั้งหมด', href: '#/projects' }
     ]},
@@ -2663,9 +2666,11 @@ function teamOf(p) {
   return guessTeam(p && p.role);
 }
 const isTeamLead = p => /^หัวหน้า/.test(String(p.role || '').trim());
+const ROLE_ORDER = ['ประธาน', 'รองประธาน', 'เลขานุการ', 'ผู้ช่วยเลขานุการ', 'เหรัญญิก', 'ผู้ช่วยเหรัญญิก'];
+const roleRank = p => { const r = String(p.role || '').trim(), i = ROLE_ORDER.findIndex(k => r.startsWith(k)); return isTeamLead(p) ? -1 : i < 0 ? 99 : i; };
 function teamMembers(ci) {
   const list = (SITE.leaders || []).filter(p => p && p.name && teamOf(p) === ci);
-  return [...list.filter(isTeamLead), ...list.filter(p => !isTeamLead(p))];
+  return list.map((p, i) => ({ p, i })).sort((a, b) => roleRank(a.p) - roleRank(b.p) || a.i - b.i).map(x => x.p);
 }
 function teamRoleShort(role) {
   role = String(role || '').trim();
@@ -2675,7 +2680,7 @@ function teamRoleShort(role) {
 }
 function committeeTeam(c, ci) {
   const ms = teamMembers(ci);
-  if (ms.length) return `<div class="c-team"><ul class="c-members">${ms.map(p => `<li${isTeamLead(p) ? ' class="lead"' : ''}><span class="c-av">${p.photo ? `<img ${imgAttrs(p.photo, '')}>` : silhouette(isTeamLead(p))}</span><span class="c-mi"><b>${esc(p.name)}</b><small>${esc(teamRoleShort(p.role))}</small></span></li>`).join('')}</ul></div>`;
+  if (ms.length) return `<div class="c-team"><ul class="c-members">${ms.map(p => `<li${isTeamLead(p) ? ' class="m-lead"' : ''}><span class="c-av">${p.photo ? `<img ${imgAttrs(p.photo, '')}>` : silhouette(isTeamLead(p))}</span><span class="c-mi"><b>${nameHTML(p.name)}</b><small>${esc(teamRoleShort(p.role))}</small></span></li>`).join('')}</ul></div>`;
   const lead = String(c.lead || '').trim();
   if (lead && lead !== LEAD_PLACEHOLDER) return `<p class="c-lead">หัวหน้าฝ่าย: ${esc(lead)}</p>`;
   return EDITING ? `<p class="c-lead c-empty">ยังไม่มีสมาชิกในฝ่ายนี้ · ตั้งได้ที่การ์ดสมาชิกในหน้าคณะกรรมการ (ช่อง "ฝ่าย")</p>` : '';
@@ -2791,15 +2796,15 @@ function renderStatic() {
   const nameList = heads.map((p, i) => `<span class="qb-name">${i && i === heads.length - 1 ? 'และ ' : ''}${esc(p.name)}</span>`).join(' ');
   const headRoles = [...new Set(heads.map(p => String(p.role || '').trim()).filter(Boolean))];
   $('#homeQuote').textContent = SITE.leaderQuote || '';
-  $('#homeQuoteBy').innerHTML = heads.length ? `${nameList}<small>${esc(headRoles.join('และ'))} ปีการศึกษา ${esc(SITE.academicYear)}</small>` : '';
+  $('#homeQuoteBy').innerHTML = heads.length ? `${nameList}<small>${esc(headRoles.join(' และ'))} ปีการศึกษา ${esc(SITE.academicYear)}</small>` : '';
 
   // leaders
-  $('#leadersSub').textContent = `คณะกรรมการสภานักเรียน ปีการศึกษา ${SITE.academicYear} ผู้ทำหน้าที่เป็นตัวแทนและกระบอกเสียงของนักเรียนทุกคน`;
+  $('#leadersSub').textContent = `คณะกรรมการสภานักเรียน ปีการศึกษา ${SITE.academicYear} ผู้ทำหน้าที่เป็นตัวแทน และกระบอกเสียงของนักเรียนทุกคน`;
   $('#leadersTitle').textContent = `คณะกรรมการนักเรียน ประจำปีการศึกษา ${SITE.academicYear}`;   // ปีเปลี่ยนตาม "ปีการศึกษาปัจจุบัน" ในหน้าแก้ไข
   $('#featuredLeaders').innerHTML = LG.big.map((i, k) => person(SITE.leaders[i], true, i, k, LG.big.length)).join('');
   $('#people').innerHTML = LG.small.map((i, k) => person(SITE.leaders[i], false, i, k, LG.small.length)).join('')
     + (EDITING ? `<button type="button" class="person add-person" data-cms-add="leaders">${icon('plus', 28)}เพิ่มสมาชิกสภา</button>` : '');
-  $('#leaderMsg').innerHTML = SITE.leaderMessage ? `<span class="qmark" aria-hidden="true" style="font-size:90px;height:36px">“</span><p>${esc(SITE.leaderMessage)}</p>${pres ? `<p class="by">— ${esc(pres.name)}, ${esc(pres.role)}</p>` : ''}` : '';
+  $('#leaderMsg').innerHTML = SITE.leaderMessage ? `<span class="qmark" aria-hidden="true" style="font-size:90px;height:36px">“</span><p>${esc(SITE.leaderMessage)}</p><span class="qmark qmark-end" aria-hidden="true">”</span>${pres ? `<p class="by">— ${nameHTML(pres.name)}, ${esc(pres.role)}</p>` : ''}` : '';
   $('#leaderMsg').hidden = !SITE.leaderMessage;
 
   // advisors
@@ -2951,7 +2956,7 @@ function libCard(x) {
     ${subs.length ? `<p class="lib-subjects">${subs.map(v => `<button type="button" class="lib-subj" data-lib-subj="${esc(v)}" aria-label="ดูไฟล์วิชา${esc(v)}ทั้งหมด">${esc(v)}</button>`).join('')}</p>` : ''}
     ${meta.length ? `<p class="lib-meta">${meta.map(esc).join(' · ')}</p>` : ''}
     ${x.desc ? `<p class="lib-desc">${esc(x.desc)}</p>` : ''}
-    ${who ? `<p class="lib-author">${icon('users', 15)}โดย ${esc(who)}</p>` : ''}
+    ${who ? `<p class="lib-author">${icon('users', 15)}<span>โดย ${nameHTML(who)}</span></p>` : ''}
     ${Array.isArray(x.files) && x.files.length > 1 ? `<p class="lib-files">${x.files.map((fl, i) => `<a ${linkAttrs(fl.url)}>${icon(/\.pdf$/i.test(fl.url || '') ? 'file' : isImgUrl(fl.url) ? 'image' : 'link', 14)}${/^https?:/i.test(fl.url || '') ? 'ลิงก์' : 'ไฟล์ ' + (i + 1)}</a>`).join('')}</p>` : ''}
     ${hasLink(x.url) || cov ? `<div class="lib-btns">${hasLink(x.url) ? `<a class="btn btn-sm" ${linkAttrs(x.url)}>เปิดไฟล์${Array.isArray(x.files) && x.files.length > 1 ? 'แรก' : ''} ${icon('external', 15)}</a>` : ''}${cov && !hasLink(x.url) ? `<button type="button" class="btn btn-sm" data-lightbox="lib:${i}" data-index="0">${icon('image', 15)} ดู${t === 'นวัตกรรม' ? 'โปสเตอร์' : 'ภาพปก'}</button>` : ''}</div>` : ''}
   </article>`;
@@ -2993,7 +2998,7 @@ function pointsBoard() {
 function renderPoints() {
   const P = SITE.points || {}, target = Math.max(1, Math.round(+P.target) || 100);
   const rules = P.rules || [], rewards = P.rewards || [];
-  $('#pointsGoal').innerHTML = `${editChip('points', 0, 'แก้ไขกติกาและรางวัล')}
+  $('#pointsGoal').innerHTML = `${editChip('points', 0, 'แก้ไขกติกา และรางวัล')}
     <div class="goal-num"><span>เป้าหมาย</span><b>${target}</b><span>แต้ม</span></div>
     <div class="goal-body">
       ${rules.length ? `<h3>กติกา</h3><ul class="ticks">${rules.map(r => `<li>${icon('check', 18)}<span>${esc(r)}</span></li>`).join('')}</ul>` : ''}
@@ -3080,7 +3085,7 @@ function subErrMsg(e) {
   const c = (e && (e.code || e.name || e.message)) || '';
   if (/^(not-ready|github-token|github-access|repo-empty|bad-origin)$/.test(c)) return 'ระบบรับสรุปยังตั้งค่าไม่เสร็จ กรุณาแจ้งสภานักเรียน';
   return ({
-    missing: 'กรุณากรอกชื่อและชื่อสรุป', 'no-files': 'กรุณาแนบไฟล์สรุปอย่างน้อย 1 ไฟล์', 'too-many-files': `แนบได้สูงสุด ${SUB_MAX_FILES} ไฟล์ต่อครั้ง`,
+    missing: 'กรุณากรอกชื่อ และชื่อสรุป', 'no-files': 'กรุณาแนบไฟล์สรุปอย่างน้อย 1 ไฟล์', 'too-many-files': `แนบได้สูงสุด ${SUB_MAX_FILES} ไฟล์ต่อครั้ง`,
     'too-large': 'ไฟล์รวมกันใหญ่เกิน 10 MB — ลองเอาบางไฟล์ออก หรือวางลิงก์ Google Drive แทน', 'bad-file': 'มีไฟล์ที่ไม่ใช่ PDF หรือรูปภาพ กรุณาตรวจสอบอีกครั้ง',
     'daily-limit': 'วันนี้มีการส่งสรุปเข้ามาเยอะมากแล้ว ลองใหม่พรุ่งนี้นะ', AbortError: 'ใช้เวลานานเกินไป ลองส่งใหม่ หรือลดขนาดไฟล์'
   })[c] || (/TypeError|fetch|network|load failed|github-network/i.test(c) ? (navigator.onLine === false ? 'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง' : 'ส่งไม่สำเร็จ ติดต่อระบบรับเรื่องไม่ได้ ลองใหม่อีกครั้ง ถ้ายังไม่ได้กรุณาแจ้งสภานักเรียน') : 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือแจ้งสภานักเรียน');
@@ -3548,7 +3553,7 @@ const fmtTiny = iso => { const d = parseDate(iso); return `${d.getDate()} ${TH_M
 const TH_HOLIDAYS = [
   ['01-01', 'วันขึ้นปีใหม่'], ['01-16', 'วันครู', 1], ['04-06', 'วันจักรี'], ['04-13', 'วันสงกรานต์'], ['04-14', 'วันสงกรานต์'], ['04-15', 'วันสงกรานต์'],
   ['05-04', 'วันฉัตรมงคล'], ['06-03', 'วันเฉลิมพระชนมพรรษาสมเด็จพระราชินี'], ['07-28', 'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว'],
-  ['08-12', 'วันแม่แห่งชาติ'], ['10-13', 'วันนวมินทรมหาราช'], ['10-23', 'วันปิยมหาราช'], ['12-05', 'วันชาติและวันพ่อแห่งชาติ'], ['12-10', 'วันรัฐธรรมนูญ'], ['12-31', 'วันสิ้นปี']
+  ['08-12', 'วันแม่แห่งชาติ'], ['10-13', 'วันนวมินทรมหาราช'], ['10-23', 'วันปิยมหาราช'], ['12-05', 'วันชาติ และวันพ่อแห่งชาติ'], ['12-10', 'วันรัฐธรรมนูญ'], ['12-31', 'วันสิ้นปี']
 ];
 const HOLI_CACHE = {};
 function holidaysOf(y) {
@@ -3823,7 +3828,7 @@ function buildIndex() {
   const pages = [
     ['หน้าแรก', 'ยินดีต้อนรับ สภานักเรียน', '#/'],
     ['กล่องข้อเสนอแนะ', 'ส่งไอเดีย แจ้งปัญหา ชื่นชม ไม่ระบุตัวตน ติดตามเรื่อง เสียงของนักเรียน', '#/feedback'],
-    ['พันธกิจและเป้าหมาย', 'วิสัยทัศน์ พันธกิจ ค่านิยม บทบาทหน้าที่ ประชาธิปไตย', '#/about'],
+    ['พันธกิจ และเป้าหมาย', 'วิสัยทัศน์ พันธกิจ ค่านิยม บทบาทหน้าที่ ประชาธิปไตย', '#/about'],
     ['ทำความรู้จักคณะกรรมการ', 'ประธาน รองประธาน เลขานุการ เหรัญญิก', '#/leaders'],
     ['คณะครูที่ปรึกษา', 'ครูที่ปรึกษาสภานักเรียน อาจารย์ที่ปรึกษา', '#/advisors'],
     ['ข่าวสภานักเรียน', 'ประกาศ ข่าว รายงานการประชุม', '#/news'],
@@ -3834,7 +3839,7 @@ function buildIndex() {
     ['บริการออนไลน์', 'เว็บแอป จองห้อง ข้อเสนอแนะ', '#/apps'],
     ['ติดต่อเรา', 'อีเมล ห้องสภานักเรียน โซเชียล ส่งข้อความ', '#/contact'],
     ['โครงการของสภานักเรียน', 'นโยบาย โครงการ', '#/projects'],
-    ['ศูนย์รวมข้อมูลและสิทธิประโยชน์นักเรียน', 'กิจกรรมวิชาการ การแข่งขัน ค่าย ทุนการศึกษา มหาวิทยาลัย', '#/opportunities'],
+    ['ศูนย์รวมข้อมูล และสิทธิประโยชน์นักเรียน', 'กิจกรรมวิชาการ การแข่งขัน ค่าย ทุนการศึกษา มหาวิทยาลัย', '#/opportunities'],
     ['ทุกสรุปมีค่า', 'สะสมแต้ม ส่งสรุป รางวัล ทำเนียบนักสรุป', '#/summaries'],
     ['คลังความรู้', 'ไฟล์สรุปเนื้อหา แนวข้อสอบ โครงงาน นวัตกรรม', '#/library']
   ].concat(cleanOn() ? [['ห้องเรียนสะอาด ห้องเรียนคุณภาพ', 'อันดับความสะอาดห้องเรียน ม.1–ม.6 ประจำเดือน', '#/clean']] : [])
@@ -4178,8 +4183,8 @@ function errMsg(e) {
   const c = String((e && (e.code || e.message)) || e || ''), st = e && e.status;
   if (c === 'crop-external') return 'ครอปรูปจากลิงก์ภายนอกไม่ได้ — ดาวน์โหลดรูปแล้วกด “อัปโหลดรูป” แทน';
   if (/^inbox-/.test(c)) return ({
-    'inbox-url': 'ยังไม่ได้ใส่ลิงก์ระบบรับสรุป — ไปที่ จัดการเว็บไซต์ → ทุกสรุปมีค่า: กติกาและรางวัล',
-    'inbox-network': 'เชื่อมต่อตัวกลางบน Cloudflare ไม่ได้ — ตรวจสอบลิงก์ .workers.dev ว่าถูกต้องและกด Deploy แล้ว',
+    'inbox-url': 'ยังไม่ได้ใส่ลิงก์ระบบรับสรุป — ไปที่ จัดการเว็บไซต์ → ทุกสรุปมีค่า: กติกา และรางวัล',
+    'inbox-network': 'เชื่อมต่อตัวกลางบน Cloudflare ไม่ได้ — ตรวจสอบลิงก์ .workers.dev ว่าถูกต้อง และกด Deploy แล้ว',
     'inbox-bad': 'ลิงก์ระบบรับสรุปไม่ใช่ตัวกลางของเว็บนี้ — ตรวจสอบว่าวางโค้ดจาก cloudflare/worker.js แล้วกด Deploy',
     'inbox-repo-access': `โทเคน GitHub ของผู้ดูแลยังเข้า repo เก็บสรุปไม่ได้ — ไปที่ GitHub → Settings → Developer settings → Fine-grained tokens → เลือกโทเคนของเว็บ → Edit → Repository access → เพิ่ม ${(INBOX.info && INBOX.info.repo || 'repo เก็บสรุป').split('/').pop()} แล้วกด Update`,
     'inbox-repo-empty': 'repo เก็บสรุปยังว่างอยู่ — เข้า repo นั้นใน GitHub แล้วเพิ่มไฟล์ README สักไฟล์',
