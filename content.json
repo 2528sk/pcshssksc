@@ -612,19 +612,13 @@
       "url": "https://docs.google.com/document/d/1LLjGz492IGtNgua85XRIyaY_-9UYnBi6S9byO_YwcgA/edit?usp=drivesdk"
     },
     {
-      "title": "ของหาย ได้คืน",
-      "icon": "search",
-      "desc": "แจ้งของหาย หรือตามหาเจ้าของของที่เก็บได้",
-      "url": "#"
-    },
-    {
       "title": "แบบสำรวจความคิดเห็น",
       "icon": "chart",
       "desc": "ร่วมโหวต และตอบแบบสำรวจ เพื่อให้สภานักเรียนตัดสินใจจากเสียงของทุกคน",
       "url": "#"
     }
   ],
-  "_updated": 1797481654504,
+  "_updated": 1797482052560,
   "calHolidays": "แสดง",
   "cleanVisible": "ซ่อน",
   "cleanTable": "แสดง",
